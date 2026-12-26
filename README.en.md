@@ -4,7 +4,7 @@
 
 ![Cultivera (农厨纪元) project cover](assets/brand/cover.png)
 
-> `main` tracks 4.x, and `Legacy` retains 3.9.9. Keep your original world and upgrade only a copy on the same Minecraft and loader versions. Machinera 4.0.0 [backs up and migrates the copy](https://github.com/spectrum527/Machinera/blob/v4.0.0/tools/migration/README.md) on first opening a 3.2.5 or 3.9.9 save.
+> `main` tracks 4.x, and `Legacy` retains 3.9.9. Keep your original world and upgrade only a copy on the same Minecraft and loader versions. Machinera 4.0.0 [backs up and migrates the copy](https://github.com/Alexme9125/Machinera/blob/v4.0.0/tools/migration/README.md) on first opening a 3.2.5 or 3.9.9 save.
 
 Cultivera (`cvera`) is the farming, food-processing, and brewing addon of the Era tech mod ecosystem, connecting crop cultivation, automated cooking, and barrel aging to Machinera's FE power grid and pipes. Version `4.1.0` includes five crops, nine machines, and food containers in the base mod, expanding to fourteen machines when Farmer's Delight is installed.
 

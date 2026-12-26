@@ -5,7 +5,7 @@ modId="cvera"
 version="${version}"
 displayName="Cultivera (农厨纪元)"
 authors="Alex9125"
-displayURL="https://github.com/spectrum527/Cultivera"
+displayURL="https://github.com/Alexme9125/Cultivera"
 description="Crops, electric kitchens and food processing for the Era ecosystem."
 
 [[dependencies.cvera]]

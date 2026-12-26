@@ -4,7 +4,7 @@
 
 ![农厨纪元 (Cultivera) 项目封面](assets/brand/cover.png)
 
-> `main` 分支仅维护 4.x，3.9.9 保留在 `Legacy` 分支。升级旧存档前请先保留原档，仅在相同 Minecraft 与加载器版本的副本上升级。机电纪元 4.0.0 首次打开 3.2.5 或 3.9.9 世界时会[自动备份并迁移](https://github.com/spectrum527/Machinera/blob/v4.0.0/tools/migration/README.md)。
+> `main` 分支仅维护 4.x，3.9.9 保留在 `Legacy` 分支。升级旧存档前请先保留原档，仅在相同 Minecraft 与加载器版本的副本上升级。机电纪元 4.0.0 首次打开 3.2.5 或 3.9.9 世界时会[自动备份并迁移](https://github.com/Alexme9125/Machinera/blob/v4.0.0/tools/migration/README.md)。
 
 农厨纪元（Cultivera，Mod ID：`cvera`）是纪元（Era）科技模组生态的农业种植、食品加工与酿造扩展模组，将作物培育、厨房烹饪与酒窖酿造接入机电纪元（Machinera）的 FE 电网与管道系统。当前版本为 `4.1.0`，基础内容包含五种作物、九台机器及配套容器；安装农夫乐事（Farmer's Delight）后可使用全部十四台机器。
 
