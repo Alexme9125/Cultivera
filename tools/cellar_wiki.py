@@ -136,7 +136,7 @@ def pages(book):
             ),
             _section(
                 "opening", t("提前开阀会得到什么", "Opening the valve early"),
-                text("原料到齐后自动封桶。达到目标品质会自动装瓶。以木桶酿典藏为例，第 8 分钟开阀取标准，第 12 分钟开阀取佳品。想继续陈酿，要在开阀前决定。",
+                text("原料到齐后自动封桶。达到目标品质会自动装瓶。以酒桶酿典藏为例，第 8 分钟开阀取标准，第 12 分钟开阀取佳品。想继续陈酿，要在开阀前决定。",
                      "The barrel seals once all inputs are ready and bottles automatically at the target grade. For a Reserve batch in a wooden barrel, opening at minute eight yields Standard and opening at minute twelve yields Premium. Opening ends aging."),
                 dict(type="callout", style="warning", title=t("首轮未满", "Before the first round ends"),
                      text=t("中止只退玻璃瓶。已投入的水、原料和木片或冰都会损失。", "Aborting returns only the glass bottles. Water, ingredients and any chips or ice are lost.")),
@@ -188,12 +188,12 @@ def pages(book):
                        ([book.name(crop), flavor(first), flavor(second)]
                         for crop, (first, second) in FLAVORS.items())),
                 text("玉米和蜜秆粱都能选出焦糖香，合计有 19 种原料风味。风味与多汁、耐挂等分型独立，同一株葡萄可以兼有耐挂和花香。",
-                     "Corn and honey sorghum share caramel, giving 19 distinct ingredient flavors. Flavor is independent of traits such as Juicy and Late Ripening. A vine can be both late-ripening and floral."),
+                     "Corn and honey sorghum share caramel, so there are 19 distinct ingredient flavors in total. Flavor is independent of traits such as Juicy and Late Ripening. A vine can be both late-ripening and floral."),
             ),
             _section(
                 "line", t("固定风味与扩种", "Stabilizing a line"),
                 text(f"未稳定的植株已经能收获带风味的作物。想批量制种，在{frames}中连续保留目标风味三代，并分别固定生长、产量和抗性以及分型。",
-                     f"Harvest flavored produce as soon as the trait appears. For bulk seed production, retain the desired flavor for three generations on crop sticks. Stabilize growth, yield, resistance and form as well. See {frames}."),
+                     f"Harvest flavored produce as soon as the trait appears. For bulk seed production, retain the desired flavor for three generations on crop sticks. Stabilize growth, gain, resistance and form as well. See {frames}."),
                 text("只有一方稳定时，后代优先继承该亲本的风味。两个不同风味都稳定时，以主亲本为准。田间授粉以母株为主亲本。两种风味都没稳定时，记得逐株检查后代。",
                      "A stable flavor takes priority. If both parents have different stable flavors, the primary parent decides. The mother is primary in the field. Inspect the offspring individually when neither flavor is stable."),
                 shelf(t("十种可选育风味的作物", "Crops with flavor traits"), crops),
@@ -426,17 +426,17 @@ def pages(book):
             ),
             _section(
                 "concentrate", t("按乙醇用途选择模式", "Choosing the rectifier mode"),
-                text(f"精馏机以 16 FE/t 运行。直馏每次用 250 mB 原酒，耗时 80 刻，耗电 {pass_cost:,} FE。提浓每次用 1,000 mB 原酒，耗时 480 刻，耗电 {6 * pass_cost:,} FE。",
+                text(f"精馏机以 16 FE/t 运行。直接精馏每次用 250 mB 原酒，耗时 80 刻，耗电 {pass_cost:,} FE。提浓每次用 1,000 mB 原酒，耗时 480 刻，耗电 {6 * pass_cost:,} FE。",
                      f"The rectifier draws 16 FE/t. A direct pass takes 250 mB of brew and {pass_cost:,} FE over 80 ticks. Concentrating takes 1,000 mB and {6 * pass_cost:,} FE over 480 ticks."),
-                _table(t(("每桶原酒", "直馏乙醇", "提浓得烈酒"), ("Per bucket", "Ethanol directly", "Spirit first")),
+                _table(t(("每桶原酒", "直接精馏得乙醇", "提浓得工业烈酒"), ("Per bucket", "Ethanol directly", "Spirit first")),
                        ([kind, f"{dose * 4} mB", f"{outputs[key, 'SPIRIT']} mB"]
                         for kind, dose, key in zip(kinds, direct, types))),
-                text("工业烈酒只能精馏，不能再次提浓。每 125 mB 工业烈酒经 80 刻精馏得到 100 mB 乙醇。以谷物酒为例，1,000 mB 原酒先提浓成 375 mB 工业烈酒，再精馏三次得 300 mB 乙醇，比直馏多 60 mB。",
+                text("工业烈酒只能精馏，不能再次提浓。每 125 mB 工业烈酒经 80 刻精馏得到 100 mB 乙醇。以谷物酒为例，1,000 mB 原酒先提浓成 375 mB 工业烈酒，再精馏三次得 300 mB 乙醇，比直接精馏多 60 mB。",
                      "Industrial spirit can only be rectified. A pass takes 125 mB of spirit and gives 100 mB of ethanol in 80 ticks. For example, 1,000 mB of grain wine yields 375 mB of spirit. Three more passes give 300 mB of ethanol, 60 mB more than the direct route."),
             ),
             _section(
                 "power", t("一套设备能供多少电", "Power from one line"),
-                text(f"按普通配方每批 1,000 mB 原酒计算，酿造和四次直馏合计耗电 {cost:,} FE。半流质发电机每刻消耗 1 mB 乙醇，发出 96 FE。下表按各一台未升级的设备连续生产计算，农场、抽水和物流另计。",
+                text(f"按普通配方每批 1,000 mB 原酒计算，酿造和四次直接精馏合计耗电 {cost:,} FE。半流质发电机每刻消耗 1 mB 乙醇，发出 96 FE。下表按各一台未升级的设备连续生产计算，农场、抽水和物流另计。",
                      f"For a standard 1,000 mB batch, brewing plus four direct passes costs {cost:,} FE. The generator burns 1 mB of ethanol per tick for 96 FE. These figures assume one unupgraded machine per stage running continuously, before farming, pumping and transport."),
                 _table(t(("原料", "每批净电量", "平均净功率"), ("Input", "Net per batch", "Net output")),
                        ([item, f"{dose * 4 * 96 - cost:,} FE", f"{(dose * 4 * 96 - cost) / 320:g} FE/t"]
@@ -449,7 +449,7 @@ def pages(book):
                 "medium", t("环保纪元的培养液", "Culture medium from Ecolera"),
                 text("安装环保纪元后，酿酒机开工时会检查培养液槽。有足够的培养液时会为本批预留 50 mB，原酒增产 20%。不足 50 mB 时按普通配方生产并保留余液。中途补液从下一批生效，精馏和提浓都不会重复增产。",
                      "With Ecolera installed, the brewer reserves 50 mB of culture medium at the start for 20% more brew. If less is available, the batch runs normally and leaves the remainder. Refills during a run apply to the next batch. Neither rectification nor concentration repeats this bonus."),
-                text("增产后每批葡萄酿出 1,200 mB 工业果酒。直馏四次先得 160 mB 乙醇，剩下的 200 mB 原酒可留到下一批。连续酿五批，正好能直馏 24 次，合计得到 960 mB 乙醇。",
+                text("增产后每批葡萄酿出 1,200 mB 工业果酒。直接精馏四次先得 160 mB 乙醇，剩下的 200 mB 原酒可留到下一批。连续酿五批，正好能直接精馏 24 次，合计得到 960 mB 乙醇。",
                      "A boosted grape batch produces 1,200 mB of fruit wine. Four direct passes yield 160 mB of ethanol and leave 200 mB of brew for the next batch. Five batches supply 24 passes for 960 mB of ethanol in total."),
                 text("增产后要持续烧满 6 台半流质发电机，可用 5 台工业酿酒机加工蜜秆粱，再接 6 台精馏机。每 320 刻共需 40 份蜜秆粱、5,000 mB 水和 250 mB 培养液，最终产出 1,920 mB 乙醇。按菌种培育机每 100 mB 耗 800 FE 计，平均净功率为 433.75 FE/t。",
                      "For six generators at full load, run five boosted brewers on honey sorghum with six rectifiers. Every 320 ticks the line takes 40 stalks, 5,000 mB of water and 250 mB of medium for 1,920 mB of ethanol. At the culture incubator's default 800 FE per 100 mB, net output averages 433.75 FE/t."),

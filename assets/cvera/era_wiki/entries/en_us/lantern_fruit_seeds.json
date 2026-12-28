@@ -1,9 +1,9 @@
 {
   "id": "lantern_fruit_seeds",
   "category": "production",
-  "order": 27,
+  "order": 25,
   "title": "Lantern Fruit Seeds",
-  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "summary": "Hybrid seeds for lantern fruit. Support the vine with a fence or rope, and sneak while shearing to save seed.",
   "icon": "cvera:lantern_fruit_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To breed §<link;cvera:lantern_fruit#overview;Lantern Fruit>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+          "text": "Obtain §<link;cvera:lantern_fruit#overview;Lantern Fruit> through field pollination, then stabilize its §<link;mhera:crop_seed_bag#overview;Seed Bag> on crop sticks before planting on farmland. Put a wooden fence beside the plant or a Farmer's Delight rope above it so growth does not stall at stage 3. Pick loose fruit by hand, shear while standing for a §<link;cvera:hanging_lantern_fruit#overview;Hanging Lantern Fruit>, and sneak while shearing when you want to save a seed bag."
         },
         {
           "type": "paragraph",

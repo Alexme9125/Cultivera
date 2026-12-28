@@ -3,7 +3,7 @@
   "category": "production",
   "order": 18,
   "title": "金香穗",
-  "summary": "成熟的金色花穗能酿出带果香的啤酒。",
+  "summary": "成熟的金色花穗能酿出果香啤酒，与青露果合酿可得青露白啤。",
   "icon": "cvera:golden_hops",
   "tags": [
     "种植与收获"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "把 1 份花穗和 3 份小麦放进§<link;cvera:barrel#overview;酒桶>，再配 4 个玻璃瓶和 1,000 mB 水，酿成§<link;cvera:bottle_wine_fruit_beer_young#overview;果香啤酒>。要酿佳品或典藏酒，可在开酿前选好陈酿轮数。"
+          "text": "把 1 份花穗和 3 份小麦放进§<link;cvera:barrel#overview;酒桶>，再配 4 个玻璃瓶和 1,000 mB 水，可酿成§<link;cvera:bottle_wine_fruit_beer_young#overview;果香啤酒>。先放入 2 份§<link;cvera:dewberry#overview;青露果>再加入上述原料，则能合酿§<link;cvera:bottle_wine_dewberry_ale_young#overview;青露白啤>。要酿佳品或典藏酒，可在开酿前选好陈酿轮数。"
         },
         {
           "type": "paragraph",

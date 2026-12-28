@@ -123,7 +123,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Corn and honey sorghum share caramel, giving 19 distinct ingredient flavors. Flavor is independent of traits such as Juicy and Late Ripening. A vine can be both late-ripening and floral."
+          "text": "Corn and honey sorghum share caramel, so there are 19 distinct ingredient flavors in total. Flavor is independent of traits such as Juicy and Late Ripening. A vine can be both late-ripening and floral."
         }
       ]
     },
@@ -133,7 +133,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Harvest flavored produce as soon as the trait appears. For bulk seed production, retain the desired flavor for three generations on crop sticks. Stabilize growth, yield, resistance and form as well. See §<link;mhera:crop_breeding#overview;Breeding on crop sticks>."
+          "text": "Harvest flavored produce as soon as the trait appears. For bulk seed production, retain the desired flavor for three generations on crop sticks. Stabilize growth, gain, resistance and form as well. See §<link;mhera:crop_breeding#overview;Breeding on crop sticks>."
         },
         {
           "type": "paragraph",

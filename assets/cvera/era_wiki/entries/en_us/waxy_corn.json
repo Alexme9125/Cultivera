@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 315,
   "title": "Waxy Corn",
-  "summary": "Sticky kernels selected for porridge and cakes.",
+  "summary": "Sticky kernels selected for porridge, cakes, and whiskey mash.",
   "icon": "cvera:waxy_corn",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Cook two ears with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two servings of §<link;cvera:bowl_waxy_corn_porridge#overview;Waxy Corn Porridge>. Mix with sugar for §<link;cvera:waxy_batter#overview;Waxy Corn Batter>."
+          "text": "Cook two ears with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two servings of §<link;cvera:bowl_waxy_corn_porridge#overview;Waxy Corn Porridge>, or mix with sugar for §<link;cvera:waxy_batter#overview;Waxy Corn Batter>. Four ears can also replace ordinary §<link;cvera:corn#overview;Corn> in a §<link;cvera:barrel#overview;Barrel> to brew §<link;cvera:bottle_mash_corn_whiskey_young#overview;corn mash>. Keep one corn variety per batch."
         },
         {
           "type": "paragraph",

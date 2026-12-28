@@ -3,7 +3,7 @@
   "category": "production",
   "order": 24,
   "title": "金香穗种子",
-  "summary": "杂交作物的种子，野生植株不会掉落这种种子。",
+  "summary": "金香穗的杂交种子，需通过田间授粉与选育获得，藤蔓需要栅栏或绳索支撑。",
   "icon": "cvera:golden_hops_seeds",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "培育§<link;cvera:golden_hops#overview;金香穗>要先用§<link;cvera:pollination_brush#overview;采粉刷>给田里的母株授粉。从种子袋中选育出稳定品系后，可以种回田里。留种时请保留种子袋里的品系记录。"
+          "text": "通过田间授粉得到后代§<link;mhera:crop_seed_bag#overview;种子袋>并在作物架上选育稳定后，才能种回耕地培育§<link;cvera:golden_hops#overview;金香穗>。它是爬藤作物，根部旁边要有木栅栏，或正上方挂农夫乐事的绳索，否则长到第 3 阶段就会停住。成熟后空手采收花穗，根部留在原位退回第 4 阶段；需要更多种子时用剪刀留种或切到批量制种。"
         },
         {
           "type": "paragraph",

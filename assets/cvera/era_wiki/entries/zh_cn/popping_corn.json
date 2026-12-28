@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 316,
   "title": "爆裂玉米",
-  "summary": "爆裂品系的玉米适合直接加热。",
+  "summary": "爆裂品系的玉米，适合烤爆米花，也能酿造玉米酒醪。",
   "icon": "cvera:popping_corn",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在营火上烤一根爆裂玉米，可以得到一份§<link;cvera:popcorn#overview;爆米花>。普通§<link;cvera:corn#overview;玉米>烤出来是§<link;cvera:roasted_corn#overview;烤玉米>。"
+          "text": "在营火上烤一根爆裂玉米，可以得到一份§<link;cvera:popcorn#overview;爆米花>，普通§<link;cvera:corn#overview;玉米>烤出来是§<link;cvera:roasted_corn#overview;烤玉米>。用 4 根也能替代普通玉米在§<link;cvera:barrel#overview;酒桶>中酿造§<link;cvera:bottle_mash_corn_whiskey_young#overview;玉米酒醪>，同一批只用一种玉米。"
         },
         {
           "type": "paragraph",

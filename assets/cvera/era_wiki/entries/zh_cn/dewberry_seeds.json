@@ -3,7 +3,7 @@
   "category": "production",
   "order": 23,
   "title": "青露果种子",
-  "summary": "杂交作物的种子，野生植株不会掉落这种种子。",
+  "summary": "青露果的杂交种子，野生植株不会掉落，种回耕地后需要藤蔓支架。",
   "icon": "cvera:dewberry_seeds",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "培育§<link;cvera:dewberry#overview;青露果>要先用§<link;cvera:pollination_brush#overview;采粉刷>给田里的母株授粉。从种子袋中选育出稳定品系后，可以种回田里。留种时请保留种子袋里的品系记录。"
+          "text": "培育§<link;cvera:dewberry#overview;青露果>要先用§<link;cvera:pollination_brush#overview;采粉刷>在田间授粉，再把得到的§<link;mhera:crop_seed_bag#overview;种子袋>种到作物架上选育稳定。种回耕地或沃土耕地后，需在旁边紧挨着立一格木栅栏，或在正上方架一根农夫乐事的绳索，否则藤蔓会停在第 3 阶段。成熟后空手右键反复采摘，植株会退回第 4 阶段继续结果，留种或扩种请保留稳定品系的种子袋。"
         },
         {
           "type": "paragraph",

@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 318,
   "title": "酿造高粱",
-  "summary": "每批酒醪只用三份的酿造品系。",
+  "summary": "每批酿酒只用三份的高粱品系。",
   "icon": "cvera:brewing_sorghum",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:barrel#overview;酒桶>中加入 3 份酿造高粱、4 个玻璃瓶和 1,000 mB 水，产出与 4 份普通§<link;cvera:sorghum#overview;高粱>相同。两种原料不能混用。陈酿后用§<link;cvera:distiller#overview;蒸馏机>制成§<link;cvera:bottle_wine_sorghum_spirit_young#overview;高粱烧>。"
+          "text": "在§<link;cvera:barrel#overview;酒桶>中加入 3 份酿造高粱、4 个玻璃瓶和 1,000 mB 水，产出与 4 份普通§<link;cvera:sorghum#overview;高粱>相同，两种高粱不能混用，陈酿后用§<link;cvera:distiller#overview;蒸馏机>制成§<link;cvera:bottle_wine_sorghum_spirit_young#overview;高粱烧>。在§<link;cvera:industrial_brewer#overview;工业酿酒机>中，3 份酿造高粱加 1,000 mB 水也能产出 1,000 mB §<link;cvera:industrial_grain_wine#overview;工业谷物酒>。"
         },
         {
           "type": "paragraph",

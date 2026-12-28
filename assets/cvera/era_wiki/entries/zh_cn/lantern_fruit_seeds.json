@@ -1,9 +1,9 @@
 {
   "id": "lantern_fruit_seeds",
   "category": "production",
-  "order": 27,
+  "order": 25,
   "title": "灯笼果种子",
-  "summary": "杂交作物的种子，野生植株不会掉落这种种子。",
+  "summary": "灯笼果的杂交种子，需在藤蔓旁立木栅栏或架绳索，留种时要潜行剪取。",
   "icon": "cvera:lantern_fruit_seeds",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "培育§<link;cvera:lantern_fruit#overview;灯笼果>要先用§<link;cvera:pollination_brush#overview;采粉刷>给田里的母株授粉。从种子袋中选育出稳定品系后，可以种回田里。留种时请保留种子袋里的品系记录。"
+          "text": "先在田间授粉并把§<link;mhera:crop_seed_bag#overview;种子袋>放上作物架选育稳定，再种回耕地培育§<link;cvera:lantern_fruit#overview;灯笼果>。植株旁边需要紧挨木栅栏，或正上方架农夫乐事的绳索，缺少支撑会停在第 3 阶段。成熟后空手采散果，站直用剪刀会取下§<link;cvera:hanging_lantern_fruit#overview;灯笼果串>，想留下一袋种子必须潜行使用剪刀。"
         },
         {
           "type": "paragraph",

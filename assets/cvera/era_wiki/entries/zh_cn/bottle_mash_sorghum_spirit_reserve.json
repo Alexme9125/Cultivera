@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "每批投入 4 粒§<link;cvera:sorghum#overview;高粱>，并配 4 个空玻璃瓶和 1,000 mB 水。目标品质选“典藏”，共酿 3 轮。用§<link;cvera:barrel#overview;酒桶>需要 18,000 刻（15 分钟），用§<link;cvera:iron_barrel#overview;铁皮酒桶>需要 13,500 刻（11 分 15 秒）。"
+          "text": "每批投入 4 粒§<link;cvera:sorghum#overview;高粱>，并配 4 个空玻璃瓶和 1,000 mB 水。目标品质选“典藏”，共酿 3 轮。用§<link;cvera:barrel#overview;酒桶>需要 18,000 刻（15 分钟），用§<link;cvera:iron_barrel#overview;铁皮酒桶>需要 13,500 刻（11 分 15 秒）。每批也可以改用 3 份§<link;cvera:brewing_sorghum#overview;酿造高粱>。两种高粱不能混用，用水量和产出的酒醪都相同。"
         },
         {
           "type": "paragraph",
-          "text": "取出 4 瓶同品质、同风味和工艺的酒醪，用§<link;cvera:distiller#overview;蒸馏机>制成 2 瓶§<link;cvera:bottle_wine_sorghum_spirit_reserve#overview;高粱烧（典藏）>并收回 2 个空瓶。"
+          "text": "取出 4 瓶品质、风味和工艺一致的酒醪，用§<link;cvera:distiller#overview;蒸馏机>制成 2 瓶§<link;cvera:bottle_wine_sorghum_spirit_reserve#overview;高粱烧（典藏）>并收回 2 个空瓶。"
         },
         {
           "type": "paragraph",

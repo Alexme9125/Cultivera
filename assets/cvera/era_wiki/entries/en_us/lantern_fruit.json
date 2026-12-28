@@ -3,7 +3,7 @@
   "category": "production",
   "order": 21,
   "title": "Lantern Fruit",
-  "summary": "A glowing fruit that can be eaten fresh.",
+  "summary": "A glowing fruit to eat fresh, hang in clusters for light, or brew into wine.",
   "icon": "cvera:lantern_fruit",
   "tags": [
     "Growing and harvesting"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use shears on a ripe plant to collect a §<link;cvera:hanging_lantern_fruit#overview;Hanging Lantern Fruit> for lighting. Loose fruits cannot be reassembled into a new cluster."
+          "text": "Use shears on a ripe plant to collect a §<link;cvera:hanging_lantern_fruit#overview;Hanging Lantern Fruit> for lighting; loose fruits cannot be reassembled into a new cluster. Ferment four fruits with four glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> to brew §<link;cvera:bottle_wine_lantern_wine_young#overview;lantern fruit wine>."
         },
         {
           "type": "paragraph",

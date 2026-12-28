@@ -3,7 +3,7 @@
   "category": "production",
   "order": 15,
   "title": "Pearl Millet",
-  "summary": "A pale grain that needs threshing before cooking.",
+  "summary": "A pale grain that can be brewed directly or threshed for porridge and industrial brewing.",
   "icon": "cvera:pearl_millet",
   "tags": [
     "Growing and harvesting"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Thresh the heads in the crafting grid for §<link;cvera:millet_grain#overview;Threshed Millet>. Save seed bags of the line to expand the field."
+          "text": "Ferment four portions with four empty glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> for §<link;cvera:bottle_wine_millet_wine_young#overview;pearl millet wine>, which a §<link;cvera:distiller#overview;Distiller> turns into §<link;cvera:bottle_wine_millet_spirit_young#overview;pearl millet spirit>. Thresh the heads in the crafting grid for §<link;cvera:millet_grain#overview;Threshed Millet> to cook porridge or brew in an §<link;cvera:industrial_brewer#overview;Industrial Brewer>. Save seed bags of the line to expand the field."
         },
         {
           "type": "paragraph",

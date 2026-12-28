@@ -158,7 +158,7 @@ ARTICLES = {
             "随身餐瓶可装 8,000 mB 果蔬汁、酱料或粥，每次喝下去都会把饱食度和饱和度一次性补满。",
             "合成餐瓶时必须使用完全排空的{mhera:fluid_cell}。做好后，用{mhera:canner}的灌装模式往里注入一种果汁、酱料或粥就能使用。想换别的食物时必须先把瓶里剩下的液体排空，各种酒类也不能装进餐瓶。",
             "只要饱食度低于 20，长按右键就能喝。餐瓶会分别计算补满饱食度和补满饱和度所需的液体量，按较多的一项一次性扣除，并按整数 mB 向上取整。如果里面的液体带有特殊效果（比如粥或金苹果汁），用量会按 250 mB 一整份向上取整。比如饱食度 14、饱和度 5 时，喝苹果汁要消耗 1,563 mB。剩下的液体不够一次性补满时不会饮用；饱食度已经满到 20 时，就算饱和度见底也不能单独补。",
-            "安装 Curios 后，把餐瓶放进“首饰”栏的功能槽就能自动进食。外观槽只显示餐瓶。手持餐瓶时，潜行右键可开关自动进食。原料的增益和负面效果都会保留。",
+            "安装 Curios 后，把餐瓶放进“头部”栏的功能槽就能自动进食。外观槽只显示餐瓶。手持餐瓶时，潜行右键可开关自动进食。原料的增益和负面效果都会保留。",
         ),
         (
             "Holds 8,000 mB of juice, purée, or porridge, and refills both hunger and saturation to full in one drink.",
@@ -221,7 +221,7 @@ ARTICLES.update(
                 "先用{food_processor}把牛排打成{bottle/sauce/minecraft/cooked_beef|牛肉酱}，再把 250 mB 牛肉酱、1 根{corn}和 1 份农夫乐事面团一起送进{mhera:chemical_reaction_pool}，一次可以拌出 2 份肉饼馅。把肉饼馅放上营火烤熟，每份能烤出一块{corn_beef_patty}。",
             ),
             (
-                "A filling mixed from corn, wheat dough, and beef purée, making two patties per batch.",
+                "A filling mixed from corn, wheat dough, and beef purée. One batch makes two patties.",
                 "Blend steak into {bottle/sauce/minecraft/cooked_beef|beef purée} in a {food_processor}. Combine 250 mB of that purée, 1 ear of {corn}, and 1 Farmer's Delight wheat dough in a {mhera:chemical_reaction_pool} for two portions of mix. Cook each portion over a campfire to make a {corn_beef_patty}.",
             ),
         ),
@@ -231,7 +231,7 @@ ARTICLES.update(
                 "先用{food_processor}把两串葡萄打成 250 mB {bottle/sauce/cvera/grape|葡萄酱}，再连同 2 份农夫乐事面团送进{mhera:chemical_reaction_pool}，就能得到 2 个生坯。把每个生坯放在营火上烤熟，就能做出{grape_roll}。",
             ),
             (
-                "Wheat dough folded with grape purée, making two rolls per batch.",
+                "Wheat dough folded with grape purée. One batch makes two rolls.",
                 "Blend 2 grapes into 250 mB of {bottle/sauce/cvera/grape|grape purée} in a {food_processor}. Combine the purée with 2 Farmer's Delight wheat dough in a {mhera:chemical_reaction_pool} to prepare two portions of roll dough, then bake each one over a campfire for a {grape_roll}.",
             ),
         ),
@@ -242,7 +242,7 @@ ARTICLES.update(
             ),
             (
                 "Roasted corn that restores 5 hunger and 6 saturation.",
-                "Roast an ear of {corn} over a campfire for 600 ticks (30 seconds), or cook it faster in an {electric_skillet} with Farmer's Delight or Cookery installed. You can also seal it into {can/cvera/roasted_corn}, or press it for juice by adding 125 mB of water per ear.",
+                "Roast an ear of {corn} over a campfire for 600 ticks (30 seconds), or cook it faster in an {electric_skillet} with Farmer's Delight or Kaleidoscope Cookery installed. You can also seal it into {can/cvera/roasted_corn}, or press it for juice by adding 125 mB of water per ear.",
             ),
         ),
         "sorghum_flatbread": (
@@ -251,7 +251,7 @@ ARTICLES.update(
                 "把{sorghum_dough}放到营火上烤 600 刻（30 秒）就能做成高粱饼。烤好后除了直接吃，还可以装成{can/cvera/sorghum_flatbread}，或者送进{food_processor}打成{bottle/sauce/cvera/sorghum_flatbread|高粱饼酱}。",
             ),
             (
-                "Flatbread baked from sorghum dough, restoring 5 hunger and 5 saturation.",
+                "Flatbread baked from sorghum dough. Each piece restores 5 hunger and 5 saturation.",
                 "Bake {sorghum_dough} over a campfire for 600 ticks (30 seconds) to make a flatbread. You can eat it as is, seal it into {can/cvera/sorghum_flatbread}, or blend it into {bottle/sauce/cvera/sorghum_flatbread|sorghum flatbread purée} in a {food_processor}.",
             ),
         ),
@@ -272,7 +272,7 @@ ARTICLES.update(
             ),
             (
                 "A savory patty that restores 6 hunger and 7 saturation.",
-                "Cook {corn_beef_patty_mix} over a campfire for 600 ticks (30 seconds) or in an {electric_skillet}. Each portion of mix cooks into one patty, giving two patties per batch of mix.",
+                "Cook {corn_beef_patty_mix} over a campfire for 600 ticks (30 seconds) or in an {electric_skillet}. Each portion of mix cooks into one patty, for two patties per batch.",
             ),
         ),
         "grape_roll": (
@@ -329,28 +329,28 @@ MACHINES = {
         (
             "把农夫乐事的厨锅菜和森罗厨房的汤菜煮好，按份盛出。",
             "把厨锅放在{kitchen_base}上，点选右侧的菜谱。同一种食材可以叠放。例如做农夫乐事的番茄酱，放 4 个番茄和 2 只碗就能连续做两锅。自由烹饪时，农夫乐事菜谱使用前两排，每格取一份。",
-            "煮森罗厨房的汤菜时，从正面送入一桶汤底，或从厨锅左侧接入管道，每锅消耗 1,000 mB。鱼桶要放进汤底桶槽，空桶从右侧退回。做糖葫芦时，在餐具格放入对应的串，每份糖浆用一串。",
+            "煮森罗厨房的汤菜时，从正面送入一桶汤底，或从厨锅左侧接入管道，每锅消耗 1,000 mB。鱼桶要放进汤底桶槽，空桶从右侧退回。做糖葫芦时，在餐具格放入对应的串，每份成品用一串。",
             "上方进食材，左侧送碗或花盆，底座下方出餐。预设会等原料、餐具和输出空间都足够再开工。自由烹饪时，未盛出的菜留在锅内。换菜谱前请先盛完。",
             "金色角标表示模糊配方。左键点用料图标增加一份，右键减少一份，最多九份。配比会随预设保存。森罗厨房 1.7 会把品质记在成品上，1.8 根据品质增加份数。多备几只碗可以避免停机。",
         ),
         (
             "Cooks Farmer's Delight meals and Kaleidoscope Cookery soups and serves them in portions.",
             "Place the pot on a {kitchen_base} and select a recipe on the right. A stack of four tomatoes and two bowls makes two batches of Farmer's Delight tomato sauce. In free cooking, use the first two rows for Farmer's Delight, one unit per slot.",
-            "For Cookery soups, supply a bucket from the front or pipe 1,000 mB of the matching fluid into the left side of the pot per batch. Insert fish buckets directly. Empty buckets leave on the right. For syrup, supply one matching skewer per portion in the container slot.",
+            "For Kaleidoscope Cookery soups, supply a bucket from the front or pipe 1,000 mB of the matching fluid into the left side of the pot per batch. Insert fish buckets directly. Empty buckets leave on the right. For candied skewers cooked in syrup, supply one matching skewer per portion in the container slot.",
             "Feed ingredients from above, bowls or flower pots from the left, and extract meals below the base. Presets wait for supplies and output space. Free cooking holds unserved meals in the pot. Serve them before changing recipes.",
-            "Gold corners mark flexible recipes. Left-click an ingredient preview to add a unit or right-click to remove one, up to nine total. The pot saves your ratio. Cookery 1.7 stores quality on the meal. In 1.8 higher quality yields more servings, so keep extra bowls ready.",
+            "Gold corners mark flexible recipes. Left-click an ingredient preview to add a unit or right-click to remove one, up to nine total. The pot saves your ratio. Kaleidoscope Cookery 1.7 stores quality on the meal. In 1.8 higher quality yields more servings, so keep extra bowls ready.",
         ),
     ),
     "electric_board": (
         (
             "按农夫乐事砧板或森罗厨房菜板的配方切配食材。",
             "把切割板放在{kitchen_base}上，先选成品，再从上方送食材、左侧送工具。比如同一块生牛肉，选农夫乐事能得到 2 份牛肉馅，选森罗厨房则得到 3 份生牛杂。自由模式优先沿用农夫乐事的配方。",
-            "农夫乐事配方保留时运和概率副产物。森罗菜刀的快刀附魔可以缩短工时。留足成品和副产物的空间，机器完成本批切割时才会结算耐久。",
+            "农夫乐事配方保留时运和概率副产物。森罗厨房菜刀的快刀附魔可以缩短工时。留足成品和副产物的空间，机器完成本批切割时才会结算耐久。",
         ),
         (
             "Cuts ingredients using Farmer's Delight and Kaleidoscope Cookery cutting board recipes.",
-            "Place the board on a {kitchen_base}. Select the result, feed ingredients from above and tools from the left. One raw beef yields two minced beef with Farmer's Delight or three raw cow offal with Cookery. Free cooking prefers Farmer's Delight recipes.",
-            "Farmer's Delight retains Fortune and chance drops. Quick Knife reduces cutting time for Cookery. Leave room for all byproducts. The machine applies durability costs when the batch finishes.",
+            "Place the board on a {kitchen_base}. Select the result, feed ingredients from above and tools from the left. One raw beef yields two minced beef with Farmer's Delight or three raw cow offal with Kaleidoscope Cookery. Free cooking prefers Farmer's Delight recipes.",
+            "Farmer's Delight retains Fortune and chance drops. Quick Knife reduces cutting time for Kaleidoscope Cookery. Leave room for all byproducts. The machine applies durability costs when the batch finishes.",
         ),
     ),
     "electric_skillet": (
@@ -394,7 +394,7 @@ MACHINES = {
             "切到“干磨”模式后同样不用加水，每份小麦能磨出 1 份{wheat_flour}，每粒{sorghum}能磨出 1 份{sorghum_flour}。磨好的粉料从物品输出格取出，打好的酱料则从流体输出面抽取。",
         ),
         (
-            "Makes purée and grinds flour. With Cookery installed, Stone mill mode also produces Cookery flour, rice and oil.",
+            "Makes purée and grinds flour. With Kaleidoscope Cookery installed, Stone mill mode also produces its flour, rice, and oil.",
             "In Purée mode, load plant foods, cooked meat, or cooked fish with no water needed. For example, 2 grapes blend into 250 mB of {bottle/sauce/cvera/grape|grape purée}, which you can feed into a {mhera:chemical_reaction_pool} to make {grape_roll_dough}.",
             "In Mill mode, each wheat or {sorghum} grinds into 1 {wheat_flour} or {sorghum_flour} without water. Take flour from the item output slot and pipe purée out from the fluid port.",
         ),
@@ -414,7 +414,7 @@ MACHINES = {
     "barrel": (
         (
             "每批用 1,000 mB 水、4 个玻璃瓶和一份酒方的原料。达到目标品质后自动装瓶。",
-            "先选品质，再把 4 串{grape}、4 个玻璃瓶和一桶水放进酒桶。每轮耗时 6,000 刻（5 分钟），完成一、二、三轮分别得到标准、佳品、典藏品质的 4 瓶红葡萄酒。",
+            "先选品质，再把 4 串{grape}、4 个玻璃瓶和一桶水放进酒桶。每轮耗时 6,000 刻（5 分钟），完成一到三轮，分别得到标准、佳品和典藏品质的 4 瓶红葡萄酒。",
             "想保留原料风味，直接封桶即可。可选放一片{toasted_oak_chips}等烘烤木片，第二轮起可多搭配一类食物，第三轮能与指定风味形成复合香型。也可以用一块冰代替木片，冷浸酒直接获得配餐效果，风味持续时间减半。",
             "未满一轮时中止只退回空玻璃瓶，原料和水全部损失。满一轮后提前开阀，按已完成的最高品质装瓶。要一次酿几批，可以改用{iron_barrel}。",
             "啤酒每瓶增加 1 点酒意，果酒和谷物酿造酒增加 2 点，烈酒增加 3 点。4 至 6 点为微醺。达到 7 点后暂时不能喝酒，移速降低 10%。最后一口酒后每 20 秒退 1 点，{bottle/juice/cvera/dewberry|青露果汁}和{bottle/juice/cvera/dewberry_punch|蜜露果饮}可加快消退。",
@@ -477,7 +477,7 @@ MACHINES = {
         (
             "Extracts ethanol from industrial brews. Concentrating first recovers more ethanol from the same crops.",
             "Connect the output of an {industrial_brewer}. Every 80 ticks, 250 mB of industrial fruit, grain or molasses wine yield 40, 60 or 80 mB of {mhera:ethanol}, respectively.",
-            "Concentrate mode takes 480 ticks per 1,000 mB of the same three brews, yielding 250, 375 or 500 mB of industrial spirit. Switch to Rectify to recover 100 mB of ethanol per 125 mB of spirit. Concentration yields 25% more ethanol at a higher processing cost.",
+            "Concentrate mode takes 480 ticks per 1,000 mB of the same three brews and produces 250, 375, or 500 mB of industrial spirit. Switch to Rectify to recover 100 mB of ethanol per 125 mB of spirit. Concentration yields 25% more ethanol at a higher processing cost.",
             "Use direct rectification for power. A {mhera:semifluid_generator} produces 96,000 FE from 1,000 mB of ethanol.",
         ),
     ),

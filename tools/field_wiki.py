@@ -223,7 +223,7 @@ def pages(book):
                          "Use the {mhera:seed_sorter} to pick out suitable bags. The {mhera:seed_producer} keeps the sample and makes four bags per batch. The {organic_chamber} only copies ordinary samples of founding crops."))),
             section("tape", t("沿一行耕地播种", "Planting a row"),
                 inline(t("主手拿{seed_tape}，副手拿同一稳定品系的种子袋。朝着要播种的方向右击耕地，最多播 16 格，遇到非耕地就停。潜行右击耕地可预装种子，副手留空时同样操作可取回余种。",
-                         "Hold the {seed_tape} in your main hand and bags of one stable line in the other. Face along a row and use it on farmland. It covers up to 16 blocks, stopping at a gap in the farmland. Sneak and use the tape on farmland to load seed. Repeat with an empty off hand to unload."))),
+                         "Hold the {seed_tape} in your main hand and bags of one stable line in the other. Face along a row and use it on farmland. It covers up to 16 blocks and stops at a gap in the farmland. Sneak and use the tape on farmland to load seed. Repeat with an empty off hand to unload."))),
         ], t(["留种", "制种", "播种带", "种子袋", "分选"], ["seed bag", "seed production", "seed tape", "sorting"]))
 
     add("field_harvest", t("田间生长与采收", "Field growth and harvest"),

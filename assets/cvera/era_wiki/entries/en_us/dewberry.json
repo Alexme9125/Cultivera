@@ -3,7 +3,7 @@
   "category": "production",
   "order": 17,
   "title": "Dewberry",
-  "summary": "A soft green berry to eat fresh, press or blend.",
+  "summary": "A soft green berry to eat fresh, press, blend, or brew into wine and white ale.",
   "icon": "cvera:dewberry",
   "tags": [
     "Growing and harvesting"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Press two portions for 250 mB of §<link;cvera:bottle_juice_cvera_dewberry#overview;dewberry juice> and add §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup> to make §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch>. For §<link;cvera:bottle_sauce_cvera_dewberry#overview;dewberry purée>, use the Purée mode of the §<link;cvera:food_processor#overview;Food Processor>."
+          "text": "Press two portions in a §<link;cvera:juicer#overview;Juicer> for 250 mB of §<link;cvera:bottle_juice_cvera_dewberry#overview;dewberry juice> and add §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup> for §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch>, or use Purée mode in the §<link;cvera:food_processor#overview;Food Processor> for §<link;cvera:bottle_sauce_cvera_dewberry#overview;dewberry purée>. Four berries with four glass bottles and 1,000 mB of water ferment into §<link;cvera:bottle_wine_dewberry_wine_young#overview;dewberry wine> in a §<link;cvera:barrel#overview;Barrel>. Load two berries first with three wheat and one portion of §<link;cvera:golden_hops#overview;Golden Hops> to brew §<link;cvera:bottle_wine_dewberry_ale_young#overview;dewberry white ale>."
         },
         {
           "type": "paragraph",

@@ -3,7 +3,7 @@
   "category": "production",
   "order": 24,
   "title": "Golden Hops Seeds",
-  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "summary": "Hybrid seeds for golden hops. Obtain them through field breeding, and give the vine a fence or rope.",
   "icon": "cvera:golden_hops_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To breed §<link;cvera:golden_hops#overview;Golden Hops>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+          "text": "Breed §<link;cvera:golden_hops#overview;Golden Hops> through field pollination and stabilize the §<link;mhera:crop_seed_bag#overview;Seed Bag> on crop sticks before planting on farmland. Place a wooden fence beside the root or a Farmer's Delight rope overhead so the vine can grow past stage 3. Pick mature cones with an empty hand and the vine regrows from stage 4; use shears or seed production mode when you need more bags."
         },
         {
           "type": "paragraph",

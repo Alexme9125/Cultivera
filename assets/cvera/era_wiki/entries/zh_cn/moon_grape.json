@@ -3,7 +3,7 @@
   "category": "production",
   "order": 22,
   "title": "月露葡萄",
-  "summary": "一串月露葡萄能榨出一瓶夜视饮料。",
+  "summary": "一串月露葡萄可榨出夜视果汁，四串也能酿造月露葡萄酒。",
   "icon": "cvera:moon_grape",
   "tags": [
     "种植与收获"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:juicer#overview;榨汁机>中放入一串，榨出 250 mB §<link;cvera:bottle_juice_cvera_moon_grape#overview;月露葡萄汁>。装瓶饮用后获得 30 秒夜视，直接吃葡萄没有这个效果。"
+          "text": "在§<link;cvera:juicer#overview;榨汁机>中放入一串，榨出 250 mB §<link;cvera:bottle_juice_cvera_moon_grape#overview;月露葡萄汁>，装瓶饮用后获得 30 秒夜视，直接吃葡萄没有这个效果。在§<link;cvera:barrel#overview;酒桶>中放入 4 串月露葡萄、4 个玻璃瓶和 1,000 mB 水，还能酿造§<link;cvera:bottle_wine_moon_wine_young#overview;月露葡萄酒>。"
         },
         {
           "type": "paragraph",

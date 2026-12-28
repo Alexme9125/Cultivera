@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 308,
   "title": "Sorghum Flatbread",
-  "summary": "Flatbread baked from sorghum dough, restoring 5 hunger and 5 saturation.",
+  "summary": "Flatbread baked from sorghum dough. Each piece restores 5 hunger and 5 saturation.",
   "icon": "cvera:sorghum_flatbread",
   "tags": [
     "Ingredients and meals"

@@ -1,9 +1,9 @@
 {
   "id": "honey_sorghum_seeds",
   "category": "production",
-  "order": 26,
+  "order": 28,
   "title": "Honey Sorghum Seeds",
-  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "summary": "Hybrid seeds for honey sorghum. This tall stalk needs one empty block overhead.",
   "icon": "cvera:honey_sorghum_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To breed §<link;cvera:honey_sorghum#overview;Honey Sorghum>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+          "text": "Breed §<link;cvera:honey_sorghum#overview;Honey Sorghum> in the field, stabilize the line on crop sticks, and plant the §<link;mhera:crop_seed_bag#overview;Seed Bag> on farmland. It needs no trellis, but from stage 4 onward it occupies two blocks vertically and stalls at stage 3 if blocked overhead. Harvesting yields no loose seeds, so expand your plot with shears, seed production mode, or a §<link;mhera:seed_producer#overview;Seed Producer>."
         },
         {
           "type": "paragraph",

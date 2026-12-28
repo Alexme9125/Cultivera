@@ -1,9 +1,9 @@
 {
   "id": "honey_flax_seeds",
   "category": "production",
-  "order": 25,
+  "order": 29,
   "title": "Honey Flax Seeds",
-  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "summary": "Hybrid seeds for honey flax. Plant stable bags on regular farmland with no trellis or extra headroom.",
   "icon": "cvera:honey_flax_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To breed §<link;cvera:honey_flax#overview;Honey Flax>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+          "text": "Wild flax never drops these seeds. Obtain an offspring §<link;mhera:crop_seed_bag#overview;Seed Bag> through field pollination, stabilize the line on crop sticks, and plant it on farmland or rich soil farmland to grow §<link;cvera:honey_flax#overview;Honey Flax>. It grows one block tall and needs no fence or rope. Keep stable seed bags or switch to seed production mode to expand your plot."
         },
         {
           "type": "paragraph",

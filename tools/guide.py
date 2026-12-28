@@ -71,7 +71,7 @@ def generate(save, rows, loc, zh, en):
     loc("config.waila.plugin_cvera", "农厨纪元", "Cultivera")
     loc("viewer.cvera.retained", "样本和泥土保留", "Sample and dirt are retained")
     loc("viewer.cvera.manual_fluid", "液体由管道或容器供应", "Supply liquids by pipe or container")
-    loc("viewer.cvera.milling", "干磨模式", "Milling mode")
+    loc("viewer.cvera.milling", "干磨模式", "Mill mode")
     loc("tooltip.cvera.recovery", "饱食度 +%s　饱和度 +%s", "Hunger +%s   Saturation +%s")
     loc(
         "tooltip.cvera.harm",
