@@ -13,7 +13,7 @@ def pages(book):
     icons = {"FRUIT": "juicy_grape", "GRAIN": "brewing_sorghum", "MOLASSES": "sorghum_syrup", "SPIRIT": "rectifier"}
     external = {
         "kaleidoscope_cookery:rice": t("大米（森罗厨房）", "Rice (Kaleidoscope Cookery)"),
-        "farmersdelight:rice": t("大米（农夫乐事）", "Rice (Farmer’s Delight)"),
+        "farmersdelight:rice": t("大米（农夫乐事）", "Rice (Farmer's Delight)"),
         "minecraft:sugar": t("糖", "Sugar"),
     }
     rectifier = book.machines["rectifier"]

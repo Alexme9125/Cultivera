@@ -90,7 +90,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Rice comes from Farmer’s Delight or Kaleidoscope Cookery. To save farmland, press four portions of §<link;cvera:honey_sorghum#overview;Honey Sorghum> for 500 mB of juice and make one §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup>. These steps cost an extra 5,120 FE and halve the crop requirement."
+          "text": "Rice comes from Farmer's Delight or Kaleidoscope Cookery. To save farmland, press four portions of §<link;cvera:honey_sorghum#overview;Honey Sorghum> for 500 mB of juice and make one §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup>. These steps cost an extra 5,120 FE and halve the crop requirement."
         }
       ]
     },
@@ -186,7 +186,7 @@
         },
         {
           "type": "paragraph",
-          "text": "For six generators at full load, run five boosted brewers on honey sorghum with six rectifiers. Every 320 ticks the line takes 40 stalks, 5,000 mB of water and 250 mB of medium for 1,920 mB of ethanol. At the culture incubator’s default 800 FE per 100 mB, net output averages 433.75 FE/t."
+          "text": "For six generators at full load, run five boosted brewers on honey sorghum with six rectifiers. Every 320 ticks the line takes 40 stalks, 5,000 mB of water and 250 mB of medium for 1,920 mB of ethanol. At the culture incubator's default 800 FE per 100 mB, net output averages 433.75 FE/t."
         }
       ]
     },

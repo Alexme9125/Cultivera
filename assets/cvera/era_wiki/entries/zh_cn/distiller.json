@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 113,
   "title": "蒸馏机",
-  "summary": "蒸馏 4 瓶同品质、同风味、同工艺的酒醪或原酒，得到 2 瓶烈酒和 2 个空玻璃瓶。",
+  "summary": "蒸馏 4 瓶品质、风味和工艺一致的酒醪或原酒，得到 2 瓶烈酒和 2 个空玻璃瓶。",
   "icon": "cvera:distiller",
   "tags": [
     "机器与厨具"

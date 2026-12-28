@@ -57,7 +57,7 @@ ARTICLES = {
         (
             "酿造麦香啤酒的必备原料，每一批只需要 1 份。",
             "用{hops_rhizome}种出藤蔓后，成熟时右键能摘到 1 到 3 份啤酒花。采完后植株会退回第 4 阶段，等它再次成熟又能继续采收。",
-            "在{barrel}里放入 1 份啤酒花、3 份小麦、4 个玻璃瓶和 1,000 mB 水，就能开始酿造。完成第一轮发酵后，就可以取出{bottle/wine/wheat_beer/young|标准品质的麦香啤酒}。",
+            "在{barrel}里放入 1 份啤酒花和 3 份小麦，配 4 个玻璃瓶和 1,000 mB 水，就能开始酿造。完成第一轮发酵后，就可以取出{bottle/wine/wheat_beer/young|标准品质的麦香啤酒}。",
         ),
         (
             "The flavoring ingredient for wheat beer, with one portion covering a full batch.",
@@ -424,7 +424,7 @@ MACHINES = {
             "Choose a grade, then add four {grape|grapes}, four glass bottles and one bucket of water. Each round takes 6,000 ticks (5 minutes). One, two or three rounds yield four bottles of Standard, Premium or Reserve red wine.",
             "Leave the finish slot empty for the original flavor. A portion of toasted chips such as {toasted_oak_chips} adds food pairings from round two. Matching chips produce a special blend in round three. A block of ice instead grants the paired bonus right away but halves its duration.",
             "Aborting before the first round ends returns only the empty bottles. After that, opening the valve early bottles the last completed grade. The {iron_barrel} can run several batches at once.",
-            "Beer adds 1 alcohol point, fruit and grain wines add 2, and spirits add 3. At 4–6 points you are tipsy. At 7 or more you move 10% slower and cannot drink alcohol. After the last drink, you lose 1 point every 20 seconds. {bottle/juice/cvera/dewberry} and {bottle/juice/cvera/dewberry_punch} speed up recovery.",
+            "Beer adds 1 alcohol point, fruit and grain wines add 2, and spirits add 3. At 4 to 6 points you are tipsy. At 7 or more you move 10% slower and cannot drink alcohol. After the last drink, you lose 1 point every 20 seconds. {bottle/juice/cvera/dewberry} and {bottle/juice/cvera/dewberry_punch} speed up recovery.",
         ),
     ),
     "iron_barrel": (
@@ -441,7 +441,7 @@ MACHINES = {
     ),
     "distiller": (
         (
-            "蒸馏 4 瓶同品质、同风味、同工艺的酒醪或原酒，得到 2 瓶烈酒和 2 个空玻璃瓶。",
+            "蒸馏 4 瓶品质、风味和工艺一致的酒醪或原酒，得到 2 瓶烈酒和 2 个空玻璃瓶。",
             "高粱酒醪可蒸成高粱烧，玉米酒醪可蒸成玉米威士忌。红葡萄酒、蜜秆甜酒和珍珠粟酒则分别蒸成葡萄白兰地、蜜秆朗姆酒和珍珠粟烧。",
             "蒸馏保留原酒的品质、风味和桶香。要做{bottle/wine/brandy/reserve}，先在{barrel}中把红葡萄酒陈酿到典藏。蒸馏机只收瓶装原料，工业酒液要送进{rectifier}。",
         ),

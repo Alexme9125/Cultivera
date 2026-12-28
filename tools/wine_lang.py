@@ -29,9 +29,9 @@ NOTES = {
 BLENDS = {
     "floral": ("春樱花香", "Spring blossom", "随后每 3 秒恢复 1 点生命，共两次", "Heals 1 more HP after 3 s and again after 6 s"),
     "honey_sweet": ("香草蜜香", "Vanilla honey", "伤害吸收延长至 90 秒", "Absorption lasts 90 s"),
-    "tart": ("海风清香", "Sea breeze", "酒中水下呼吸生效时游泳速度额外提高 15%%", "Swim 15%% faster during this drink’s Water Breathing"),
+    "tart": ("海风清香", "Sea breeze", "酒中水下呼吸生效时游泳速度额外提高 15%%", "Swim 15%% faster during this drink's Water Breathing"),
     "fresh": ("清泉果香", "Spring fruit", "水下氧气消耗减少 25%%", "Uses 25%% less air underwater"),
-    "night": ("幽夜沉香", "Midnight", "酒中夜视生效时潜行速度提高 25%%", "Sneak 25%% faster during this drink’s Night Vision"),
+    "night": ("幽夜沉香", "Midnight", "酒中夜视生效时潜行速度提高 25%%", "Sneak 25%% faster during this drink's Night Vision"),
     "crisp": ("松雪清香", "Snowy pine", "疾跑消耗减少 25%%", "Sprint exhaustion −25%%"),
     "tropical": ("百果香", "Orchard", "灯笼果酒的摔落减伤提高至 40%%", "Lantern Fruit Wine reduces fall damage by 40%%"),
     "nectar": ("雨林蜜香", "Jungle honey", "缓降结束后 15 秒内，摔落伤害减半", "Halves fall damage for 15 s after Slow Falling ends"),

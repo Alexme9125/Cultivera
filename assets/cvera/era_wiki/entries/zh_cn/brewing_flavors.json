@@ -133,7 +133,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "未稳定的植株已经能收获带风味的作物。想批量制种，在§<link;mhera:crop_breeding#overview;作物架育种>中连续保留目标风味三代，并把生长、产量、抗性和分型分别固定。"
+          "text": "未稳定的植株已经能收获带风味的作物。想批量制种，在§<link;mhera:crop_breeding#overview;作物架育种>中连续保留目标风味三代，并分别固定生长、产量和抗性以及分型。"
         },
         {
           "type": "paragraph",

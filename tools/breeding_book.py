@@ -101,7 +101,7 @@ def strings(loc):
 NOTES = {
     "pollination_brush": (
         "橙色花标表示母株已授粉。空手采种能得到这次杂交的后代，改用剪刀则保留母株的品系，放弃这次杂交。潜行采粉可以换掉刷上的花粉。",
-        "An orange flower marks a pollinated mother. Pick with an empty hand for the offspring. Using shears saves the mother’s line and discards that cross. Sneak while collecting to replace the pollen on the brush.",
+        "An orange flower marks a pollinated mother. Pick with an empty hand for the offspring. Using shears saves the mother's line and discards that cross. Sneak while collecting to replace the pollen on the brush.",
     ),
     "seed_tape": (
         "对田里的植株潜行使用作物分析器，蓝色标记表示保留亲本。稳定品系再切换一次，绿色标记表示批量制种。制种时每株收两袋种子，多籽品系收四袋。",
@@ -183,7 +183,7 @@ ARTICLES = {
     ),
     "aromatic_hops": article(
         "芳香品系的花穗，适合酿啤酒。", "Fragrant cones from aromatic hops.",
-        "把一份花穗、3 份小麦、4 个玻璃瓶和 1,000 mB 水放进{barrel}，可以酿出{bottle/wine/aromatic_beer/young|芳香啤酒}。",
+        "把 1 份花穗和 3 份小麦放进{barrel}，再配 4 个玻璃瓶和 1,000 mB 水，可以酿出{bottle/wine/aromatic_beer/young|芳香啤酒}。",
         "Ferment one portion with three wheat, four glass bottles and 1,000 mB of water in a {barrel} for {bottle/wine/aromatic_beer/young|aromatic beer}.",
     ),
     "waxy_corn": article(
@@ -223,7 +223,7 @@ ARTICLES = {
     ),
     "golden_hops": article(
         "成熟的金色花穗能酿出带果香的啤酒。", "The golden cones lend a fruity aroma to beer.",
-        "把一份花穗、3 份小麦、4 个玻璃瓶和 1,000 mB 水放进{barrel}，酿成{bottle/wine/fruit_beer/young|果香啤酒}。要酿佳品或典藏酒，可在开酿前选好陈酿轮数。",
+        "把 1 份花穗和 3 份小麦放进{barrel}，再配 4 个玻璃瓶和 1,000 mB 水，酿成{bottle/wine/fruit_beer/young|果香啤酒}。要酿佳品或典藏酒，可在开酿前选好陈酿轮数。",
         "Ferment one portion with three wheat, four glass bottles and 1,000 mB of water in a {barrel} to brew {bottle/wine/fruit_beer/young|fruit beer}. Select the aging target before starting a premium or reserve batch.",
     ),
     "honey_flax": article(
