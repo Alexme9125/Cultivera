@@ -15,6 +15,26 @@ python3 tools/test_packaged.py 26.2 --inspect
 
 `check` 会校验公共层导入、素材来源、配方、菜单布局和能量收支，并执行 JUnit 测试。成品检查核对 JAR 内的元数据、Java 版本、装配配方、化学反应池和服务声明，也检查是否混入了测试代码。
 
+## 自动厨房回归
+
+在两个支持森罗厨房的目标上分别测试 1.7 和 1.8 的单装与双装。脚本按 `tools/kaleidoscope-lock.json` 校验依赖，使用临时世界。每条原生菜板、炒锅、汤锅配方都要实际完成一批，另测分面供料、品质、断电、满输出和存档读回。
+
+```bash
+for mc in 1.20.1 1.21.1; do
+  for line in 1.7 1.8; do
+    python3 -B tools/test_machines.py --mc "$mc" --cookery "$line"
+    python3 -B tools/test_machines.py --mc "$mc" --cookery "$line" --standalone
+  done
+done
+python3 -B tools/test_machines.py --mc 1.21.1 --cookery 1.8 --client --viewer jei
+python3 -B tools/test_machines.py --mc 1.20.1 --cookery 1.7 --client --viewer emi
+python3 -B tools/test_kitchen_upgrade.py 1.21.1 --from-jar "$OLD_JAR" --loader "$SERVER" --eula "$ACCEPTED_EULA" --java "$JAVA"
+```
+
+升级脚本先用旧农厨成品包和森罗 1.7 创建世界，停服后复制世界。新农厨成品包和森罗 1.8 只读取副本。两次启动使用相同的游戏版本和加载器，核对厨具、端口、品级、容器、升级及未完成的番茄酱配方。
+
+NeoForge 1.21.1 的两版森罗厨房在单独启动时也会报两个家具标签缺少九个 Quark 条目。脚本逐项比对这两组已知引用并在输出中标记，保留完整日志。EMI 的开发模式会记录其他模组未翻译的标签和原版酿造展示配方，这些单列处理，农厨标签和重复配方仍需通过检查。
+
 ## 游戏内验证
 
 ```bash

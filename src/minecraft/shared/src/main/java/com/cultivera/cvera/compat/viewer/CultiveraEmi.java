@@ -33,6 +33,8 @@ import net.minecraft.world.inventory.Slot;
 public final class CultiveraEmi implements EmiPlugin {
     private static volatile CatalogSnapshot registered;
     private static boolean watching;
+    static final String STOCKPOT_VIEW = "cvera:/cookery_stockpot/";
+    static java.util.function.BiConsumer<Integer, String> cookery;
 
     @Override
     public void register(EmiRegistry registry) {
@@ -173,6 +175,11 @@ public final class CultiveraEmi implements EmiPlugin {
             if (recipe.getCategory() == VanillaEmiRecipeCategories.CAMPFIRE_COOKING)
                 return "electric_skillet";
             return switch (recipe.getCategory().getId().toString()) {
+                case "kaleidoscope_cookery:pot", "kaleidoscope_cookery:flex_pot" ->
+                        "electric_skillet";
+                case "kaleidoscope_cookery:stockpot", "kaleidoscope_cookery:flex_stockpot" ->
+                        "electric_pot";
+                case "kaleidoscope_cookery:chopping_board" -> "electric_board";
                 case "farmersdelight:cooking", "cvera:electric_pot" -> "electric_pot";
                 case "farmersdelight:cutting", "cvera:electric_board" -> "electric_board";
                 default -> "";
@@ -209,16 +216,33 @@ public final class CultiveraEmi implements EmiPlugin {
             return recipe instanceof Display d ? new TransferView(d) : recipe;
         }
 
+        private static boolean order(EmiRecipe recipe) {
+            return cookery != null
+                    && recipe.getId() != null
+                    && recipe.getCategory().getId().getNamespace().equals("kaleidoscope_cookery");
+        }
+
         @Override
         public boolean canCraft(EmiRecipe recipe, EmiCraftContext<MachineMenu> context) {
             return accepts(recipe, context)
-                    && StandardRecipeHandler.super.canCraft(physical(recipe), context);
+                    && (order(recipe)
+                            ? context.getScreenHandler().value(MachineMenu.Field.FILTER) == 0
+                            : StandardRecipeHandler.super.canCraft(physical(recipe), context));
         }
 
         @Override
         public boolean craft(EmiRecipe recipe, EmiCraftContext<MachineMenu> context) {
-            return accepts(recipe, context)
-                    && StandardRecipeHandler.super.craft(physical(recipe), context);
+            if (!accepts(recipe, context)) return false;
+            if (order(recipe)) {
+                var menu = context.getScreenHandler();
+                if (menu.value(MachineMenu.Field.FILTER) != 0) return false;
+                String id = recipe.getId().toString();
+                if (id.startsWith(STOCKPOT_VIEW))
+                    id = id.substring(STOCKPOT_VIEW.length()).replaceFirst("/", ":");
+                cookery.accept(menu.containerId, id);
+                return true;
+            }
+            return StandardRecipeHandler.super.craft(physical(recipe), context);
         }
     }
 }

@@ -74,11 +74,11 @@ public final class OrchardExtension implements CultiveraExtensionProvider {
 
 例如，`Catalogs.server().liquid("juice", "cvera:grape")` 返回葡萄的榨汁工序，`Catalogs.server().candidates(recipeId, ingredient)` 返回标签成员或受限替代品。查询 `cans()` 用成品 ID，查询 `foods()` 和 `samples()` 用原料 ID。附属想实现带组件的容器或厨具适配，可参考 [容器桥](../src/minecraft/shared/src/main/java/com/cultivera/cvera/integration/machinera/ContainerTransfers.java)、[测试提供者](../src/qa/shared/src/main/java/com/cultivera/cvera/qa/WorkshopExtension.java)和[厨具适配器](../src/minecraft/shared/src/main/java/com/cultivera/cvera/kitchen/ItemStackKitchenAdapter.java)。接入现有实体机器的专用工序时调用 [MachineRecipes.contribute](../src/minecraft/shared/src/main/java/com/cultivera/cvera/machine/MachineRecipes.java)，按实际机器声明槽组、进出料判断和提交回调。
 
-## 厨锅预设与缓存供料
+## 三台厨具的配方预设与缓存供料
 
-农夫乐事的厨锅配方由服务端配方管理器提供。使用原有配方类型的数据包随重载更新，无需另列菜品 ID。预设仅改变输入匹配和盛餐时机，成品、组件、余物和时长仍由配方计算。
+服务端配方管理器提供农夫乐事烹饪、切割及原版营火配方，还提供森罗厨房的 `pot`、`flex_pot`、`stockpot`、`flex_stockpot` 和 `chopping_board` 配方。使用原有配方类型的数据包随重载更新，无需另列菜品 ID。预设仅改变输入匹配和盛餐时机，成品、组件、余物和时长仍由配方计算。
 
-- 通过 `context.kitchen(id, adapter)` 注册 [ItemStackKitchenAdapter](../src/minecraft/shared/src/main/java/com/cultivera/cvera/kitchen/ItemStackKitchenAdapter.java) 时，可实现 `preset()` 返回 [MachinePreset](../src/minecraft/shared/src/main/java/com/cultivera/cvera/machine/MachinePreset.java)。每份食材声明一个 `Part(示例栈, 匹配条件)`，相同食材可重复声明。结果栈的数量是每批份数，餐具栈表示每份消耗一个，直接出锅用 `ItemStack.EMPTY`。已有适配器默认只参与自由烹饪。
+- 通过 `context.kitchen(id, adapter)` 注册 [ItemStackKitchenAdapter](../src/minecraft/shared/src/main/java/com/cultivera/cvera/kitchen/ItemStackKitchenAdapter.java) 时，可实现 `preset()` 返回 [MachinePreset](../src/minecraft/shared/src/main/java/com/cultivera/cvera/machine/MachinePreset.java)。每份食材声明一个 `Part(示例栈, 匹配条件)`，相同食材可重复声明。结果栈的数量是每批份数，餐具栈表示每份消耗一个，直接出锅用 `ItemStack.EMPTY`。已有适配器默认只参与自由烹饪。原三参数构造仍可用。五参数构造还可指定辅助输入的 `Part` 和是否允许调整每种食材的数量。旧 `ItemStackKitchenAdapter` 仍按六格厨锅、单格煎锅和原料加工具取样。九份配方通过机器解析器读取 `layout.group("ingredient")`，不要按连续槽号读取。
 - 通过 `MachineRecipes.contribute` 增加机器工序时，可实现 `presets(ServerLevel)`，返回本命名空间内的配方 ID 与预设。支持预设的布局声明 `presets` 区域。注册、撤销或数据包重载后，旧菜单会失效，重新打开即可读取新列表。
 - 匹配器可检查标签和组件。解析器按声明顺序收到每份一个的食材副本，未使用的格子为空。工序按逻辑位置各扣一个，主机负责合并同一缓存格的消耗。出锅前会再次校验配方、餐具和输出空间。请保持预览餐具与 `dish` 或 `serve` 的实际要求一致，避免在匹配时扣料或掷随机数。
 - 自动化程序可在服务端校验配置权限后调用 `MachineNode.selectPreset(id)`，用 `presetId()` 查询，传空字符串恢复自由烹饪。进行中的批次和未盛出的食物会阻止切换。示例见[附属厨锅配方](../src/qa/shared/src/main/java/com/cultivera/cvera/qa/WorkshopExtension.java)和[动态注册与撤销](../src/qa/shared/src/main/java/com/cultivera/cvera/machine/KitchenChecks.java)。

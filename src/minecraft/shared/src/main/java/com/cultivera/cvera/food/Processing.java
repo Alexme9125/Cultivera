@@ -12,6 +12,25 @@ import net.minecraft.world.item.ItemStack;
 
 /** Shared admission and processing rules for the juicer, food processor, cooker and shaper. */
 public final class Processing implements MachineRecipe {
+    private static java.util.Map<String, MachineRecipe> kitchen = java.util.Map.of();
+
+    /** Installs optional processing modes independently of the regular food catalog. */
+    public static void installKitchen(java.util.Map<String, MachineRecipe> extras) {
+        kitchen = java.util.Map.copyOf(extras);
+    }
+
+    private MachineRecipe special(MachineInput in) {
+        return (type.equals("sauce") && in.mode() == 2 || type.equals("porridge") && in.mode() == 1)
+                ? kitchen.get(in.layout().path())
+                : null;
+    }
+
+    @Override
+    public boolean accepts(MachineInput in, int slot, String role, ItemStack stack) {
+        var extra = special(in);
+        return extra == null ? accepts(role, stack) : extra.accepts(in, slot, role, stack);
+    }
+
     private final String type;
     private final String machine;
 
@@ -57,6 +76,8 @@ public final class Processing implements MachineRecipe {
 
     @Override
     public MachinePlan resolve(MachineInput in) {
+        var extra = special(in);
+        if (extra != null) return extra.resolve(in);
         if (!in.standard(0)) return null;
         var catalog = Catalogs.active();
         var spec = catalog.machines().get(machine);

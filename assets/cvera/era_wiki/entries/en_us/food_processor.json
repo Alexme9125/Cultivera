@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 109,
   "title": "Food Processor",
-  "summary": "Switches between Purée mode for liquid sauces and Mill mode for dry flour.",
+  "summary": "Makes purée and grinds flour. With Cookery installed, Stone mill mode also produces Cookery flour, rice and oil.",
   "icon": "cvera:food_processor",
   "tags": [
     "Machines and appliances"

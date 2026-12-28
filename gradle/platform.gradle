@@ -22,6 +22,8 @@ if (modern) {
     sourceSets.main.resources.exclude('pack.mcmeta')
     sourceSets.main.java.exclude('**/kitchen/KitchenRecipes.java')
 }
+def cookeryTarget = mc in ['1.20.1', '1.21.1']
+if (cookeryTarget) sourceSets.main.java.srcDir rootProject.file('src/minecraft/cookery/src/main/java')
 def dev = forge ? legacyForge : neoForge
 dev.enable {
     if (forge) {
@@ -75,6 +77,8 @@ optional.each { key ->
     def path = providers.gradleProperty("cvera.$key").orNull
     if (path) mods[key] = rootProject.file(path)
 }
+// Compile against the older API. Only explicitly selected game runs load Cookery.
+if (cookeryTarget) mods.cookeryApi = new File(cache, "cookery-${mc}.jar")
 def omitted = providers.gradleProperty('cvera.omit').getOrElse('')
 def digest = { file ->
     MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString()
@@ -85,6 +89,11 @@ def verify = tasks.register('verifyMods') {
     doLast {
         mods.each { id, jar ->
             if (!jar.isFile()) throw new GradleException("Missing $jar. See README.md for setup.")
+            if (id == 'cookeryApi') {
+                def pin = new groovy.json.JsonSlurper().parse(rootProject.file('tools/kaleidoscope-lock.json'))[mc].cookery
+                if (MessageDigest.getInstance('SHA-512').digest(jar.bytes).encodeHex().toString() != pin.sha512)
+                    throw new GradleException("Unexpected Cookery API jar ${jar}")
+            }
             def sha = digest(jar)
             if ((required.containsKey(id) || id == "farmersdelight") && lock[jar.name] != sha)
                 throw new GradleException("Dependency hash mismatch: $jar ($sha)")
@@ -111,11 +120,11 @@ mods.each { id, jar ->
                 filter { includeGroup(groupId) }
             }
         }
-        dependencies.add('modCompileOnly', "${groupId}:${id}-${mc}:${rev}")
-        if (id != omitted) dependencies.add('modLocalRuntime', "${groupId}:${id}-${mc}:${rev}")
+        if (id != 'cookery') dependencies.add('modCompileOnly', "${groupId}:${id}-${mc}:${rev}")
+        if (id != omitted && id != 'cookeryApi') dependencies.add('modLocalRuntime', "${groupId}:${id}-${mc}:${rev}")
     } else {
-        dependencies.add('compileOnly', files(jar))
-        if (id != omitted) dependencies.add('localRuntime', files(jar))
+        if (id != 'cookery') dependencies.add('compileOnly', files(jar))
+        if (id != omitted && id != 'cookeryApi') dependencies.add('localRuntime', files(jar))
     }
 }
 def generated = layout.buildDirectory.dir('generated/data')
@@ -159,6 +168,7 @@ if (providers.gradleProperty('cvera.qa').map { it.toBoolean() }.getOrElse(false)
         tasks.named("compileJava") {
             source(rootProject.fileTree("src/qa/shared/src/main/java") {
                 include '**/FarmChecks.java', '**/WorkshopExtension.java'
+                if (!modern) include '**/KitchenMatrix.java'
             })
             source(rootProject.fileTree("src/qa/$platform/shared/src/main/java") {
                 include '**/CropGrowthProbe.java'

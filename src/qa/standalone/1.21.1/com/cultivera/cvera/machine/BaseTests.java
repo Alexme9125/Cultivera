@@ -16,6 +16,7 @@ public final class BaseTests {
     /** Runs inside the test server's temporary structure. */
     @GameTest(template = "farm", timeoutTicks = 150)
     public static void standalone(GameTestHelper helper) {
+        KitchenMatrix.check(helper.getLevel(), helper.absolutePos(BlockPos.ZERO).above(40));
         BaseChecks.run(helper);
     }
 

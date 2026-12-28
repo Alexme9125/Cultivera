@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 105,
   "title": "全自动切割板",
-  "summary": "按农夫乐事砧板配方自动切菜和拆解食材，工具附魔与概率副产物都会照常生效。",
+  "summary": "按农夫乐事砧板或森罗厨房菜板的配方切配食材。",
   "icon": "cvera:electric_board",
   "tags": [
     "机器与厨具"
@@ -18,7 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>正上方，再放入待切食材和配方对应的工具就能开始工作。机器只在完成切割时扣除工具耐久，工具上的时运等附魔以及概率掉落的副产物都会完整保留。用刀切§<link;cvera:flax#overview;亚麻茎>可以得到 2 份§<link;cvera:flax_fiber#overview;亚麻纤维>，处理稻穗时记得给稻草留出输出槽位。"
+          "text": "把切割板放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上，先选成品，再从上方送食材、左侧送工具。比如同一块生牛肉，选农夫乐事能得到 2 份牛肉馅，选森罗厨房则得到 3 份生牛杂。自由模式优先沿用农夫乐事的配方。"
+        },
+        {
+          "type": "paragraph",
+          "text": "农夫乐事配方保留时运和概率副产物。森罗菜刀的快刀附魔可以缩短工时。留足成品和副产物的空间，机器完成本批切割时才会结算耐久。"
         }
       ]
     },

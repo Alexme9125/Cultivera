@@ -2,9 +2,9 @@ id,zh,group,supply,fe_per_tick,ticks,reserve,has_tank,craft,description
 organic_chamber,有机培育仓,农田,DIRECT,64,300,128000,1,GPG/GAG/VEV,保留泥土和样本。每轮用水 250 mB，另投 100 mB 增效液可从 1 份提高到 3 份。耗电按样本及产量计算。
 soil_enricher,育肥机,农田,DIRECT,16,1800,12800,1,IHI/PBP/ICI,消耗 1 泥土和 1 腐肉或骨粉，得到 1 块沃土。另投 100 mB 增效液得到 2 块。
 kitchen_base,厨房机器供电底座,厨房,BASE,0,0,32000,0,CWC/EBE/TWT,只驱动正上方一台厨具。电池和四个升级槽在底座，菜单随上方厨具切换。
-electric_pot,全自动电厨锅,厨房,APPLIANCE,24,100,0,0,TOT/ECE/III,读取农夫乐事烹饪配方与原时长。锅中允许暂存，凑齐餐具后按份分装。
+electric_pot,全自动电厨锅,厨房,APPLIANCE,24,100,0,1,TOT/ECE/III,支持农夫乐事烹饪和森罗汤锅配方。锅中允许暂存，凑齐餐具后按份分装。
 electric_board,全自动切割板,厨房,APPLIANCE,16,40,0,0,IDI/ECI/III,读取切割配方并校验工具。保留副产、概率、附魔与工具耐久。
-electric_skillet,全自动电煎锅,厨房,APPLIANCE,32,120,0,0,ISI/LCL/III,逐件运行农夫乐事煎锅接受的营火配方。600 刻配方以普通热源为例需 120 刻。
+electric_skillet,全自动电煎锅,厨房,APPLIANCE,32,120,0,0,ISI/LCL/III,支持营火煎制与森罗加油翻炒。600 刻配方以普通热源为例需 120 刻。
 can_shaper,罐头塑形机,封装,DIRECT,16,80,12800,0,IPI/EBE/ICI,1 个锡质外壳或铁质外壳压成 1 个可回收空罐头。
 juicer,榨汁机,备餐,DIRECT,16,80,12800,1,GHG/EBE/TCT,每份鲜果、蔬菜或植物制品按表出汁。原料容器另行退回。
 food_processor,料理机,备餐,DIRECT,24,100,12800,1,IKI/EBE/TCT,熟肉、熟鱼、熟蛋和植物制品打酱。选择干磨可将小麦磨成面粉。

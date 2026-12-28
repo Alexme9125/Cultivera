@@ -1,5 +1,6 @@
 """Stage only verified release jars. Check every download against the SHA-256 lock."""
 
+from optional_dependencies import obtain
 import argparse
 import hashlib
 import shutil
@@ -39,6 +40,8 @@ def main():
         for line in (ROOT / "gradle/dependencies.properties").read_text().splitlines()
         if "=" in line
     )
+    for mc in ("1.20.1", "1.21.1"):
+        obtain(mc, "cookery")
     for mc in (*FD, "26.1.2", "26.2"):
         version, code = FD.get(mc, (None, None))
         loader = "forge" if mc in ("1.19.2", "1.20.1") else "neoforge"

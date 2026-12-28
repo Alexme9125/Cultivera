@@ -36,9 +36,13 @@ public final class FaceRoutes {
                         .distinct()
                         .toList();
         if (!inputs.isEmpty()) item.add("in");
-        if (!outputs.isEmpty()) item.add("out");
-        item.addAll(inputs);
+        boolean steamer = layout.path().equals("porridge_cooker");
+        if (!outputs.isEmpty() && !steamer) item.add("out");
+        // Persisted routes are indices. Append new kitchen channels after the v2 outputs.
+        for (var role : inputs) if (!addedInput(layout, role)) item.add(role);
+        if (steamer) item.add("out");
         item.addAll(outputs);
+        for (var role : inputs) if (addedInput(layout, role)) item.add(role);
         items = List.copyOf(item);
         if (layout.tanks().stream().anyMatch(MachineLayout.Tank::input)) liquid.add("in");
         if (layout.tanks().stream().anyMatch(t -> !t.input())) liquid.add("out");
@@ -56,12 +60,20 @@ public final class FaceRoutes {
         if (inputs.contains("dish")) routes[0][2] = item.indexOf("dish");
         if (inputs.contains("tool")) routes[0][2] = item.indexOf("tool");
         if (outputs.contains("remainder")) routes[0][3] = item.indexOf("remainder");
+        if (inputs.contains("oil")) routes[0][4] = item.indexOf("oil");
+        if (inputs.contains("base_bucket")) routes[0][4] = item.indexOf("base_bucket");
         for (var t : layout.tanks()) {
             int face = t.input() && !t.role().equals("booster") ? 2 : 3;
             routes[1][face] = liquid.indexOf(t.role());
             if (layout.passive() && !t.input()) routes[1][5] = liquid.indexOf(t.role());
         }
         if (powered) routes[2][5] = 1;
+    }
+
+    private static boolean addedInput(MachineLayout layout, String role) {
+        return role.equals("oil")
+                || role.equals("base_bucket")
+                || role.equals("dish") && layout.path().equals("electric_skillet");
     }
 
     /** Available channel modes, with blocked always first. */

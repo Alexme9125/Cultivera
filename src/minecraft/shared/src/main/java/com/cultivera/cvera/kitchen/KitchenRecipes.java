@@ -1,6 +1,7 @@
 package com.cultivera.cvera.kitchen;
 
 import com.cultivera.cvera.catalog.Catalogs;
+import com.cultivera.cvera.food.Processing;
 import com.cultivera.cvera.machine.MachineInput;
 import com.cultivera.cvera.machine.MachinePlan;
 import com.cultivera.cvera.machine.MachinePreset;
@@ -13,6 +14,8 @@ import java.util.TreeMap;
 import java.util.function.Supplier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeType;
 import vectorwing.farmersdelight.common.block.SkilletBlock;
 import vectorwing.farmersdelight.common.block.entity.CookingPotBlockEntity;
 import vectorwing.farmersdelight.common.crafting.CookingPotRecipe;
@@ -25,9 +28,83 @@ public final class KitchenRecipes {
 
     /** Registers the three appliances once during common mod setup on either loader. */
     public static void register() {
-        MachineRecipes.bind("electric_pot", new Pot());
-        MachineRecipes.bind("electric_board", new Board());
-        MachineRecipes.bind("electric_skillet", new Skillet());
+        var modules = Catalogs.modules();
+        Map<String, MachineRecipe> cookery =
+                modules.enabled("kaleidoscope_cookery") ? CookeryPlatform.recipes() : Map.of();
+        boolean fd = modules.enabled("farmersdelight");
+        bind("electric_pot", fd ? new Pot() : null, cookery);
+        bind("electric_board", fd ? new Board() : null, cookery);
+        bind("electric_skillet", new Skillet(), cookery);
+        Processing.installKitchen(cookery);
+    }
+
+    private static void bind(
+            String path, Appliance nativeRecipes, Map<String, MachineRecipe> cookery) {
+        MachineRecipes.bind(path, new Family(path, nativeRecipes, cookery.get(path)));
+    }
+
+    private record Family(String path, Appliance primary, MachineRecipe secondary)
+            implements MachineRecipe {
+        @Override
+        public Map<String, MachinePreset> presets(ServerLevel level) {
+            var result = new TreeMap<String, MachinePreset>();
+            if (primary != null) result.putAll(primary.presets(level));
+            if (secondary != null) secondary.presets(level).forEach(result::putIfAbsent);
+            Catalogs.extensions()
+                    .kitchens()
+                    .forEach(
+                            (id, handler) -> {
+                                try {
+                                    if (handler instanceof ItemStackKitchenAdapter adapter
+                                            && adapter.machine().equals(path)) {
+                                        var preset = adapter.preset();
+                                        if (preset != null) result.putIfAbsent(id, preset);
+                                    }
+                                } catch (RuntimeException | LinkageError ex) {
+                                    MachineRecipes.failed(id, "kitchen preview", ex);
+                                }
+                            });
+            return result;
+        }
+
+        @Override
+        public boolean accepts(MachineInput in, int slot, String role, ItemStack stack) {
+            if (in.level() == null || stack.isEmpty()) return false;
+            return primary != null && primary.acceptsNative(in, slot, role, stack)
+                    || secondary != null && secondary.accepts(in, slot, role, stack)
+                    || KitchenExtensions.accepts(in, slot, role, stack);
+        }
+
+        @Override
+        public boolean acceptsFluid(String role, String id) {
+            return secondary != null && secondary.acceptsFluid(role, id);
+        }
+
+        @Override
+        public String missing(MachineInput in) {
+            return secondary == null ? "idle" : secondary.missing(in);
+        }
+
+        @Override
+        public MachinePlan resolve(MachineInput in) {
+            if (!(in.level() instanceof ServerLevel)) return null;
+            // Supplying oil or a soup base explicitly selects Cookery in free mode.
+            // A recipe already in progress always wins, even while a pipe refills the buffer.
+            var selected = selection(in);
+            boolean alternate =
+                    secondary != null
+                            && selected.isEmpty()
+                            && (!in.layout().group("oil").isEmpty()
+                                            && !in.item(in.layout().group("oil").get(0)).isEmpty()
+                                    || !in.layout().group("base_bucket").isEmpty()
+                                            && (!in.item(in.layout().group("base_bucket").get(0))
+                                                            .isEmpty()
+                                                    || in.amount(0) > 0));
+            if (alternate) return secondary.resolve(in);
+            var plan = primary == null ? null : primary.nativePlan(in);
+            if (plan == null && secondary != null) plan = secondary.resolve(in);
+            return plan == null ? KitchenExtensions.resolve(in, selected, power(in)) : plan;
+        }
     }
 
     record Entry<T>(String id, T recipe) {
@@ -42,11 +119,11 @@ public final class KitchenRecipes {
 
     record Fried(String id, int campfireTicks, ItemStack result) {}
 
-    private static String selection(MachineInput in) {
+    static String selection(MachineInput in) {
         return in.locked().isEmpty() ? in.filter() : in.locked();
     }
 
-    private static ItemStack single(ItemStack input) {
+    static ItemStack single(ItemStack input) {
         if (input.isEmpty()) return ItemStack.EMPTY;
         var copy = input.copy();
         copy.setCount(1);
@@ -62,7 +139,7 @@ public final class KitchenRecipes {
         if (!remainder.isEmpty()) plan.give("remainder", remainder);
     }
 
-    private static int power(MachineInput in) {
+    static int power(MachineInput in) {
         return Catalogs.active().machines().get("cvera:" + in.layout().path()).fePerTick();
     }
 
@@ -72,20 +149,15 @@ public final class KitchenRecipes {
         abstract MachinePlan nativePlan(MachineInput in);
 
         @Override
-        public final boolean accepts(MachineInput in, int slot, String role, ItemStack stack) {
-            if (in.level() == null || stack.isEmpty()) return false;
-            return acceptsNative(in, slot, role, stack)
-                    || KitchenExtensions.accepts(in, slot, role, stack);
+        public MachinePlan resolve(MachineInput in) {
+            return nativePlan(in);
         }
+    }
 
-        @Override
-        public final MachinePlan resolve(MachineInput in) {
-            if (!(in.level() instanceof ServerLevel)) return null;
-            var nativePlan = nativePlan(in);
-            return nativePlan == null
-                    ? KitchenExtensions.resolve(in, selection(in), power(in))
-                    : nativePlan;
-        }
+    static MachinePreset.Part part(Ingredient ingredient) {
+        var options = ingredient.getItems();
+        if (options.length == 0) throw new IllegalArgumentException("No matching ingredient");
+        return new MachinePreset.Part(options[0], ingredient::test);
     }
 
     private static final class Pot extends Appliance {
@@ -116,25 +188,12 @@ public final class KitchenRecipes {
                     MachineRecipes.failed(entry.id(), "cooking preview", ex);
                 }
             }
-            Catalogs.extensions()
-                    .kitchens()
-                    .forEach(
-                            (id, handler) -> {
-                                try {
-                                    if (handler instanceof ItemStackKitchenAdapter adapter
-                                            && adapter.machine().equals("electric_pot")) {
-                                        var preset = adapter.preset();
-                                        if (preset != null) entries.putIfAbsent(id, preset);
-                                    }
-                                } catch (RuntimeException | LinkageError ex) {
-                                    MachineRecipes.failed(id, "kitchen preview", ex);
-                                }
-                            });
             return entries;
         }
 
         @Override
         boolean acceptsNative(MachineInput in, int slot, String role, ItemStack stack) {
+            if (role.equals("ingredient") && slot >= 6) return false;
             for (var candidate : KitchenPlatform.all(in.level(), ModRecipeTypes.COOKING.get())) {
                 if (!candidate.selected(in.filter())) continue;
                 var recipe = candidate.recipe();
@@ -154,6 +213,8 @@ public final class KitchenRecipes {
 
         @Override
         MachinePlan nativePlan(MachineInput in) {
+            for (int slot : in.layout().group("ingredient"))
+                if (slot >= 6 && !in.item(slot).isEmpty()) return null;
             List<ItemStack> ingredients = new ArrayList<>(6);
             for (int i = 0; i < 6; i++) ingredients.add(single(in.item(i)));
             if (ingredients.stream().allMatch(ItemStack::isEmpty)) return null;
@@ -174,6 +235,40 @@ public final class KitchenRecipes {
     }
 
     private static final class Board extends Appliance {
+        @Override
+        public Map<String, MachinePreset> presets(ServerLevel level) {
+            var choices = new TreeMap<String, MachinePreset>();
+            for (var entry : KitchenPlatform.all(level, ModRecipeTypes.CUTTING.get())) {
+                try {
+                    var recipe = entry.recipe();
+                    var output =
+                            recipe.getResults().stream()
+                                    .filter(stack -> !stack.isEmpty())
+                                    .findFirst()
+                                    .orElse(ItemStack.EMPTY);
+                    if (output.isEmpty() || recipe.getIngredients().isEmpty()) continue;
+                    var tool = recipe.getTool();
+                    var examples = tool.getItems();
+                    var icon =
+                            examples.length > 0
+                                    ? examples[0]
+                                    : com.machinera.mhera.industrial.WorkshopPlatform.itemStack(
+                                            "farmersdelight:iron_knife", 1);
+                    choices.put(
+                            entry.id(),
+                            new MachinePreset(
+                                    List.of(part(recipe.getIngredients().get(0))),
+                                    output,
+                                    ItemStack.EMPTY,
+                                    new MachinePreset.Part(icon, tool::test),
+                                    false));
+                } catch (RuntimeException | LinkageError ex) {
+                    MachineRecipes.failed(entry.id(), "cutting preview", ex);
+                }
+            }
+            return choices;
+        }
+
         @Override
         boolean acceptsNative(MachineInput in, int slot, String role, ItemStack stack) {
             if (!role.equals("tool") && !role.equals("ingredient")) return false;
@@ -212,8 +307,30 @@ public final class KitchenRecipes {
 
     private static final class Skillet extends Appliance {
         @Override
+        public Map<String, MachinePreset> presets(ServerLevel level) {
+            var choices = new TreeMap<String, MachinePreset>();
+            for (var entry : KitchenPlatform.all(level, RecipeType.CAMPFIRE_COOKING)) {
+                try {
+                    var recipe = entry.recipe();
+                    var result = KitchenPlatform.preview(recipe, level);
+                    if (!result.isEmpty() && !recipe.getIngredients().isEmpty())
+                        choices.put(
+                                entry.id(),
+                                new MachinePreset(
+                                        List.of(part(recipe.getIngredients().get(0))),
+                                        result,
+                                        ItemStack.EMPTY));
+                } catch (RuntimeException | LinkageError ex) {
+                    MachineRecipes.failed(entry.id(), "skillet preview", ex);
+                }
+            }
+            return choices;
+        }
+
+        @Override
         boolean acceptsNative(MachineInput in, int slot, String role, ItemStack stack) {
             return role.equals("ingredient")
+                    && slot == 0
                     && KitchenPlatform.fry(in.level(), single(stack), in.filter()) != null;
         }
 
@@ -221,9 +338,14 @@ public final class KitchenRecipes {
         MachinePlan nativePlan(MachineInput in) {
             var source = single(in.item(0));
             if (source.isEmpty()) return null;
+            for (int slot : in.layout().group("ingredient"))
+                if (slot != 0 && !in.item(slot).isEmpty()) return null;
             var fried = KitchenPlatform.fry(in.level(), source, selection(in));
             if (fried == null || fried.result().isEmpty()) return null;
-            int ticks = SkilletBlock.getSkilletCookingTime(fried.campfireTicks(), 0);
+            int ticks =
+                    Catalogs.modules().enabled("farmersdelight")
+                            ? SkilletBlock.getSkilletCookingTime(fried.campfireTicks(), 0)
+                            : Math.max(1, fried.campfireTicks() / 5);
             var plan =
                     MachinePlan.of(fried.id(), ticks, power(in))
                             .take(0, 1)

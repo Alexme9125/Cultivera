@@ -73,9 +73,39 @@ public final class FarmChecks {
         return actual.size();
     }
 
+    static void legacyKitchen(ServerLevel server, BlockPos pos) {
+        var cooker = machine(server, pos, "porridge_cooker");
+        var old = cooker.saveMachine(cooker::encode);
+        old.remove("steamSlot");
+        var items = com.cultivera.cvera.SaveTags.getCompound(old, "inventory");
+        items.put("0", cooker.encode(new ItemStack(Items.WHEAT, 7)));
+        items.put("1", cooker.encode(new ItemStack(Items.REDSTONE, 1)));
+        items.put("5", cooker.encode(WorkshopPlatform.itemStack("mhera:ejector_upgrade", 2)));
+        old.putInt("ITEM", 2);
+        cooker.loadMachine(old, cooker::decode);
+        for (int n = 0; n < 2; n++) {
+            test(
+                    !cooker.isolated()
+                            && cooker.item(0).getCount() == 7
+                            && cooker.item(1).isEmpty()
+                            && cooker.item(2).is(Items.REDSTONE)
+                            && cooker.item(6).getCount() == 2
+                            && cooker.routes.packed(
+                                            com.cultivera.cvera.ports.FaceRoutes.Channel.ITEM)
+                                    == 2,
+                    "legacy cooker slots");
+            cooker.loadMachine(cooker.saveMachine(cooker::encode), cooker::decode);
+        }
+        cooker.inventory.clearContent();
+        server.removeBlock(pos, false);
+        com.mojang.logging.LogUtils.getLogger()
+                .info("CVERA OLD SLOTS OK grain, power, upgrades and routes after two loads");
+    }
+
     /** Tests retained samples, exact water boundaries, mode lock, juicing and casing tags. */
     public static void check(ServerLevel server, BlockPos pos) {
         checkReactions();
+        legacyKitchen(server, pos.above(9));
         cropGrowth(server, pos.above(4).south(2));
         var grape = Content.item("grape");
         var crop = ((BlockItem) Content.item("grape_seeds")).getBlock();

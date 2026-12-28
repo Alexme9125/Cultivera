@@ -130,7 +130,13 @@ final class MachineScreen extends MachineKeys {
     private Component mode() {
         if (layout.passive())
             return Component.translatable("grade.cvera." + (read(Field.MODE) + 1));
-        return t((layout.modes() == 3 ? "mode." : "grind.") + read(Field.MODE));
+        return t(
+                switch (layout.path()) {
+                            case "food_processor" -> "grind.";
+                            case "porridge_cooker" -> "steam.";
+                            default -> "mode.";
+                        }
+                        + read(Field.MODE));
     }
 
     @Override
@@ -375,6 +381,10 @@ final class MachineScreen extends MachineKeys {
     @Override
     protected int actionAt(int x, int y, int button) {
         if (button != 0 && button != 1) return -1;
+        if (presets != null) {
+            int ratio = presets.ratioAction(x, y, button);
+            if (ratio >= 0) return ratio;
+        }
         for (var control : controls()) {
             if (!control.contains(x, y)) continue;
             if (!control.role().equals("valve")) confirm = false;

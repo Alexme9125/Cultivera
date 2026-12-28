@@ -49,6 +49,9 @@ def tag(kind, key, values, ns="cvera"):
 tag("item", "soil_nutrients", ["minecraft:bone_meal", "minecraft:rotten_flesh"])
 tag("item", "milling/wheat", ["minecraft:wheat"])
 tag("item", "milling/sorghum", ["cvera:sorghum"])
+if mc in ("1.20.1","1.21.1"):
+    tag("item", "milling/cookery_outputs", [optional("kaleidoscope_cookery:" + name)
+                                             for name in ("flour", "rice", "oil")])
 # Keep packaged food out of the generic tin-can fallback, including optional products.
 cans, liquids = food_products(read("foods"))
 tag(
@@ -144,6 +147,18 @@ def assemble(path, grid):
     }:
         if not modern:
             recipe(path, farmers(body(symbols)))
+        if mc in ("1.20.1", "1.21.1") and path != "soil_enricher":
+            alt = body(dict(symbols, O="kaleidoscope_cookery:stockpot",
+                            D="kaleidoscope_cookery:chopping_board", S="kaleidoscope_cookery:pot"))
+            conditions = [dict(type=("neoforge" if neo else "forge") + ":mod_loaded",
+                               modid="kaleidoscope_cookery")]
+            if path == "kitchen_base":
+                # The base has identical materials for both kitchens.
+                conditions.append(dict(type=("neoforge" if neo else "forge") + ":not",
+                                       value=dict(type=("neoforge" if neo else "forge") + ":mod_loaded",
+                                                  modid="farmersdelight")))
+            alt["neoforge:conditions" if neo else "conditions"] = conditions
+            recipe(path + "_cookery", alt)
     elif path in {"food_processor", "porridge_cooker"}:
         fallback = body(dict(symbols, O="minecraft:cauldron", K="minecraft:shears"))
         if modern:

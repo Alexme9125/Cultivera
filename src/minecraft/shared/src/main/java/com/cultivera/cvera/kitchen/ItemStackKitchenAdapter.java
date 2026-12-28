@@ -23,7 +23,7 @@ public interface ItemStackKitchenAdapter extends KitchenRecipeAdapter<ItemStack>
     /** Base duration, in positive server ticks before overclocking. */
     int ticks();
 
-    /** Optional ingredient predicates and display stacks for selecting this recipe in advance. */
+    /** Optional preset for any appliance. Board tools can use the accessory predicate. */
     default MachinePreset preset() {
         return null;
     }

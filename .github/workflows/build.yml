@@ -3,9 +3,22 @@ name: Build
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'README.en.md'
+      - 'docs/gallery/**'
   pull_request:
     branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'README.en.md'
+      - 'docs/gallery/**'
   workflow_dispatch:
+
+concurrency:
+  # Only supersede older automatic builds of this PR or main.
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')) && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
 
 permissions:
   contents: read
@@ -27,7 +40,22 @@ jobs:
             25
       - uses: gradle/actions/setup-gradle@v4
         with:
-          cache-read-only: true
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      # Include the two pinned source revisions as well as the eight expected digests.
+      - uses: actions/cache/restore@v4
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
+        id: deps
+        with:
+          path: .deps
+          key: cvera-deps-v1-${{ hashFiles('gradle/dependencies.properties', '.github/workflows/build.yml') }}
+      - name: Verify cached dependencies against the repository lock
+        id: verify-deps
+        if: steps.deps.outputs.cache-hit == 'true'
+        shell: bash
+        run: |
+          if (cd .deps && awk -F= 'NF == 2 {print $2 "  " $1}' ../gradle/dependencies.properties | sha256sum --strict -c -); then
+            echo 'valid=true' >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
           repository: Alexme9125/Wikiera
@@ -49,6 +77,7 @@ jobs:
       - name: Stage verified Modrinth dependencies for all targets
         run: python3 build/dependencies/Machinera/tools/qa/stage_modrinth.py --github
       - name: Build Machinera
+        if: steps.verify-deps.outputs.valid != 'true'
         working-directory: build/dependencies/Machinera
         run: |
           sha256sum -c gradle/wrapper/gradle-wrapper.jar.sha256
@@ -61,3 +90,10 @@ jobs:
           for target in 1.19.2 1.20.1 1.21.1 26.1.2 26.2; do
             python3 tools/test_packaged.py "$target" --inspect
           done
+      - uses: actions/cache/save@v4
+        if: >-
+          github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          steps.deps.outputs.cache-primary-key != '' && steps.deps.outputs.cache-hit != 'true'
+        with:
+          path: .deps
+          key: ${{ steps.deps.outputs.cache-primary-key }}

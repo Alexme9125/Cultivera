@@ -13,5 +13,7 @@ public enum MachineStatus {
     NEED_DISH,
     READY,
     NEED_WATER,
-    NEED_BOOST
+    NEED_BOOST,
+    NEED_OIL,
+    NEED_BASE
 }

@@ -48,13 +48,18 @@ public record Modules(String minecraftVersion, Map<String, String> versions)
             case "farmersdelight" -> !minecraftVersion.startsWith("26.");
             case "kaleidoscope_cookery" ->
                     Set.of("1.20.1", "1.21.1").contains(minecraftVersion)
-                            && stablePatch(version, "1.7.");
+                            && (stablePatch(version, "1.7.") || stablePatch(version, "1.8."));
             case "kaleidoscope_tavern" ->
                     Set.of("1.20.1", "1.21.1").contains(minecraftVersion)
                             && stablePatch(version, "1.2.");
             case "ecera", "wikiera" -> version.matches("4[.][0-9]+[.][0-9]+");
             default -> true;
         };
+    }
+
+    /** At least one supported recipe source is present. */
+    public boolean kitchen() {
+        return enabled("farmersdelight") || enabled("kaleidoscope_cookery");
     }
 
     private static boolean stablePatch(String version, String line) {

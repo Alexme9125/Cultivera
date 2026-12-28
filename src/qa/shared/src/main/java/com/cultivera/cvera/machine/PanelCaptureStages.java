@@ -122,9 +122,74 @@ final class PanelCaptureStages {
                             && mc.screen != null) {
                         if (menu.slots.size() != menu.layout().slots().size())
                             throw new IllegalStateException("Slot count " + PANELS.get(step));
-                        stage = menu.book() == null ? 6 : 12;
+                        stage = menu.layout().path().equals("electric_pot") ? 12 : 6;
+                        if (Catalogs.modules().enabled("kaleidoscope_cookery")
+                                && menu.layout().kitchen()
+                                && stage == 6) {
+                            boolean board = menu.layout().path().equals("electric_board");
+                            com.cultivera.cvera.catalog.CatalogEvents.requestKitchen(
+                                    menu.containerId,
+                                    "kaleidoscope_cookery:"
+                                            + (board
+                                                    ? "chopping_board/raw_cow_offal"
+                                                    : "flex_pot/scramble_egg_with_tomatoes"));
+                            stage = 15;
+                        }
                         wait = 10;
                     }
+                }
+                case 15 -> {
+                    var menu = (MachineMenu) mc.player.containerMenu;
+                    if (menu.value(MachineMenu.Field.PRESET) <= 0 || !menu.getSlot(0).hasItem())
+                        throw new IllegalStateException("Kitchen order did not arrive");
+                    if (menu.layout().path().equals("electric_board")) {
+                        if (!menu.getSlot(1).hasItem())
+                            throw new IllegalStateException("missing auto-filled knife");
+                        stage = 6;
+                    } else {
+                        if (menu.value(MachineMenu.Field.FLEXIBLE) != 2
+                                || !menu.getSlot(13).hasItem()
+                                || !menu.getSlot(3).hasItem())
+                            throw new IllegalStateException("missing Cookery inputs");
+                        click(mc, 185, 143);
+                        var server = mc.getSingleplayerServer();
+                        var uuid = mc.player.getUUID();
+                        server.execute(
+                                () ->
+                                        server.getPlayerList()
+                                                .getPlayer(uuid)
+                                                .getInventory()
+                                                .setItem(
+                                                        12,
+                                                        WorkshopPlatform.itemStack(
+                                                                "kaleidoscope_cookery:oil", 1)));
+                        wait = 8;
+                        stage = 16;
+                    }
+                }
+                case 16 -> {
+                    var menu = (MachineMenu) mc.player.containerMenu;
+                    if (menu.book().icon(PresetPage.SIZE).getCount() != 2)
+                        throw new IllegalStateException("ratio desync");
+                    for (int i = 0; i < 4; i++)
+                        if (menu.getSlot(menu.layout().size() + i).hasItem())
+                            mc.gameMode.handleInventoryMouseClick(
+                                    menu.containerId,
+                                    menu.layout().size() + i,
+                                    0,
+                                    net.minecraft.world.inventory.ClickType.QUICK_MOVE,
+                                    mc.player);
+                    stage = 17;
+                    wait = 20;
+                }
+                case 17 -> {
+                    var menu = (MachineMenu) mc.player.containerMenu;
+                    if (menu.value(MachineMenu.Field.PROGRESS) <= 0)
+                        throw new IllegalStateException("pan did not start");
+                    LogUtils.getLogger()
+                            .info(
+                                    "CVERA COOKERY CLIENT OK order, tool, oil, dish, ratio and progress");
+                    stage = 6;
                 }
                 case 12 -> {
                     var menu = (MachineMenu) mc.player.containerMenu;
@@ -316,6 +381,22 @@ final class PanelCaptureStages {
         var power = node.supply();
         if (power != null && !layout.passive())
             for (int i = 0; i < 256; i++) power.receiveFe(power.maxReceive(), false);
+        if (Catalogs.modules().enabled("kaleidoscope_cookery")
+                && (path.equals("electric_board") || path.equals("electric_skillet"))) {
+            var inv = player.getInventory();
+            if (path.equals("electric_board")) {
+                inv.setItem(9, WorkshopPlatform.itemStack("minecraft:beef", 1));
+                inv.setItem(
+                        10,
+                        WorkshopPlatform.itemStack("kaleidoscope_cookery:iron_kitchen_knife", 1));
+            } else {
+                inv.setItem(9, WorkshopPlatform.itemStack("minecraft:egg", 2));
+                inv.setItem(10, WorkshopPlatform.itemStack("kaleidoscope_cookery:tomato", 1));
+                inv.setItem(11, WorkshopPlatform.itemStack("minecraft:bowl", 3));
+            }
+            Machines.open(player, node);
+            return;
+        }
         String sample =
                 switch (path) {
                     case "organic_chamber", "barrel", "iron_barrel", "juicer" -> "cvera:grape";

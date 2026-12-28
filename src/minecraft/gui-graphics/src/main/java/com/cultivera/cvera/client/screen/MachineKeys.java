@@ -16,7 +16,12 @@ abstract class MachineKeys extends AuthoredScreen<MachineMenu> {
 
     @Override
     protected void renderLabels(net.minecraft.client.gui.GuiGraphics graphics, int x, int y) {
-        drawIcons(graphics::renderFakeItem);
+        drawIcons(
+                (stack, left, top) -> {
+                    graphics.renderFakeItem(stack, left, top);
+                    if (stack.getCount() > 1)
+                        graphics.renderItemDecorations(font, stack, left, top);
+                });
     }
 
     @Override

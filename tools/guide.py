@@ -89,6 +89,7 @@ def generate(save, rows, loc, zh, en):
         "can_casings": "可压罐的金属外壳",
         "soil_nutrients": "育肥机有机料",
         "milling.sorghum": "可磨粉的高粱",
+        "milling.cookery_outputs": "森罗厨房石磨食品",
         "milling.wheat": "可磨粉的小麦",
         "linen_fibers": "亚麻纤维",
         "field_harvest": "田间作物",

@@ -579,6 +579,7 @@
   "tag.item.cvera.can_casings": "Can Casings",
   "tag.item.cvera.soil_nutrients": "Soil Nutrients",
   "tag.item.cvera.milling.sorghum": "Sorghum",
+  "tag.item.cvera.milling.cookery_outputs": "Cookery Outputs",
   "tag.item.cvera.milling.wheat": "Wheat",
   "tag.item.cvera.linen_fibers": "Linen Fibers",
   "tag.item.cvera.field_harvest": "Field Harvest",
@@ -627,5 +628,18 @@
   "tooltip.cvera.teleport": "Teleports you on consumption",
   "tooltip.cvera.drink": "250 mB per bottle",
   "tooltip.cvera.flask_toggle": "Sneak and use to toggle automatic feeding",
-  "tooltip.cvera.flask_inactive": "Feeding stops at full hunger"
+  "tooltip.cvera.flask_inactive": "Feeding stops at full hunger",
+  "gui.cvera.machine.oil": "Cooking oil",
+  "gui.cvera.machine.base_bucket": "Soup base bucket",
+  "gui.cvera.machine.soup": "Soup base",
+  "gui.cvera.machine.need_oil": "Missing oil",
+  "gui.cvera.machine.need_base": "Missing soup base",
+  "gui.cvera.machine.steam.0": "Porridge",
+  "gui.cvera.machine.steam.1": "Steam",
+  "gui.cvera.machine.grind.2": "Stone mill",
+  "gui.cvera.machine.cookery": "Cookery",
+  "gui.cvera.machine.flex": "Flexible",
+  "gui.cvera.machine.ratio": "Left-click to add, right-click to remove, up to nine total",
+  "gui.cvera.machine.supply": "Extra",
+  "gui.cvera.machine.base_hint": "One bucket per batch or 1,000 mB of the matching fluid"
 }

@@ -20,6 +20,7 @@ final class RecipeTransfer {
         if (page == null) return menu.layout().kitchen();
         if (!page.hasItemsToTransfer() || !page.machine().equals(machine)) return false;
         int mode = menu.value(MachineMenu.Field.MODE);
+        if (machine.equals("porridge_cooker") && mode != 0) return false;
         if (machine.equals("food_processor") && !page.key().startsWith("addon/"))
             return mode == (page.key().startsWith("mill/") ? 1 : 0);
         if (machine.equals("organic_chamber") || machine.equals("soil_enricher")) {

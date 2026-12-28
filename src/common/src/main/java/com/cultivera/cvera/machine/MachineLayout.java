@@ -51,7 +51,16 @@ public record MachineLayout(
         /** Slots available for inserting materials from a pipe. */
         public boolean input() {
             return switch (role) {
-                case "ingredient", "casing", "dirt", "nutrient", "dish", "tool", "grain" -> true;
+                case "ingredient",
+                        "casing",
+                        "dirt",
+                        "nutrient",
+                        "dish",
+                        "tool",
+                        "grain",
+                        "oil",
+                        "base_bucket" ->
+                        true;
                 default -> false;
             };
         }
@@ -143,7 +152,14 @@ public record MachineLayout(
     public int modes() {
         return switch (path) {
             case "organic_chamber", "soil_enricher", "barrel", "iron_barrel" -> 3;
-            case "food_processor" -> 2;
+            case "food_processor" ->
+                    com.cultivera.cvera.catalog.Catalogs.modules().enabled("kaleidoscope_cookery")
+                            ? 3
+                            : 2;
+            case "porridge_cooker" ->
+                    com.cultivera.cvera.catalog.Catalogs.modules().enabled("kaleidoscope_cookery")
+                            ? 2
+                            : 1;
             default -> 1;
         };
     }
@@ -205,7 +221,8 @@ public record MachineLayout(
                     }) continue;
                     boolean input =
                             switch (role) {
-                                case "water", "booster", "base_wine", "finished_wine" -> true;
+                                case "water", "soup", "booster", "base_wine", "finished_wine" ->
+                                        true;
                                 default -> false;
                             };
                     int cap =
