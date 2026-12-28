@@ -236,7 +236,8 @@ def run(mc, capture, language, standalone=False, cookery=None, viewer=None, fiel
                          "CVERA JOURNAL OK 13"])
         expected.extend(["CVERA FIELD OK 13 crops", "CVERA FRAME PROGRESS OK 33",
                          "CVERA WINE PROGRESS OK 19 paired blends, 4 ale flavors, 2 field criteria",
-                         "CVERA BREWER PROGRESS OK", "CVERA PROGRESS OK field, frame, and cellar"])
+                         "CVERA BREWER PROGRESS OK", "CVERA PROGRESS OK field, frame, and cellar",
+                         "CVERA RESPAWN OK 41"])
     if standalone or cookery:
         errors = diagnostics(text, mc, cookery, viewer)
         if errors:

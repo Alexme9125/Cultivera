@@ -57,9 +57,15 @@ public final class BaseTests {
                                 java.util.UUID.randomUUID(), "CveraTester"));
         var profile =
                 new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "EraProgress");
-        var actor = ProbePlayer.create(world, profile);
-        actor.connection = player.connection;
+        java.util.function.Supplier<net.minecraft.server.level.ServerPlayer> spawn =
+                () -> {
+                    var newPlayer = ProbePlayer.create(world, profile);
+                    newPlayer.connection = player.connection;
+                    return newPlayer;
+                };
+        var actor = spawn.get();
         BaseChecks.ethanol(world, pos.south(2), actor);
+        ProgressProbe.respawn(actor, spawn);
         if (com.cultivera.cvera.catalog.Catalogs.modules().enabled("curios")) {
             com.cultivera.cvera.compat.curios.HeadProbe.run(player);
         }

@@ -245,7 +245,9 @@ final class BaseChecks {
     static void run(GameTestHelper helper) {
         var world = helper.getLevel();
         var at = helper.absolutePos(BlockPos.ZERO);
-        var pos = new BlockPos((at.getX() & ~15) + 2, 128, (at.getZ() & ~15) + 2);
+        // A random mountain above the old y=128 test plot could block skylight during crop ticks.
+        // Leave 64 blocks above the platform for the trellises and the separate crossing tests.
+        var pos = new BlockPos((at.getX() & ~15) + 2, 256, (at.getZ() & ~15) + 2);
         var data = Catalogs.active();
         test(!Catalogs.modules().enabled("farmersdelight"), "Unexpected kitchen dependency");
         boolean cookery = Catalogs.modules().enabled("kaleidoscope_cookery");

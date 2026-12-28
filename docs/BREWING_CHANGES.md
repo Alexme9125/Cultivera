@@ -54,18 +54,18 @@ Local preview 4.1.0. Use the matching Machinera, Cultivera and Wikiera builds fo
 
 | JAR | SHA-256 |
 |---|---|
-| `mhera-forge-1.19.2-4.1.0.jar` | `5860a52c2523b1eb54196dfe6bcd4612668cac927938cdba450b02d3b085b20e` |
+| `mhera-forge-1.19.2-4.1.0.jar` | `27a5813fc5e764419228e17706273aba4375834d79e6b5626a092c723a5c612c` |
 | `cvera-forge-1.19.2-4.1.0.jar` | `80187c5931b0b667e51eb6a5c7b578de0731c71f4b01266e621f8c1a4b95fa1f` |
 | `wikiera-forge-1.19.2-4.1.0.jar` | `64ab3619117e4f4bd26eed7e4da8bdef1981710ed0149535a4f44995f3cb6195` |
-| `mhera-forge-1.20.1-4.1.0.jar` | `04d9418609ffd1dd53dc339235efb57ea78e30439314850ee8a23bd3592753c0` |
+| `mhera-forge-1.20.1-4.1.0.jar` | `0ef800080c74da0988e0501ece37ae8f091d0078e3b26079d5510ee05be9eac3` |
 | `cvera-forge-1.20.1-4.1.0.jar` | `fbeaa83fcf9d380268760a43e817f1245e361a65ca9cbcf651aed45bc7c9a525` |
 | `wikiera-forge-1.20.1-4.1.0.jar` | `feaedede8fc83eb6dec72f1ba2a9d92adeb83fb5db1cfca4a9bf71c2c53ef27d` |
-| `mhera-neoforge-1.21.1-4.1.0.jar` | `2d8e85f36a304ec9a859302d38b3eda604cc30dd090de7b18adeb449a7664ac1` |
+| `mhera-neoforge-1.21.1-4.1.0.jar` | `5dfb61d24efe84580ffdab285b7ab264efed394a7a33ace66b380b5962759001` |
 | `cvera-neoforge-1.21.1-4.1.0.jar` | `9c68a81cb8abcc5fd5c57c20d5cc47721f94a4d56b5edca66595d61ed5d094ec` |
 | `wikiera-neoforge-1.21.1-4.1.0.jar` | `1480b36502a24cab89240cb24b397467f757d1bbc5cc2262b701211a10a8e000` |
-| `mhera-neoforge-26.1.2-4.1.0.jar` | `5596a5126c4a72ca9b4d9f2b7adddc29c0fab83d327cc3bdda252b597271a84c` |
+| `mhera-neoforge-26.1.2-4.1.0.jar` | `c388dd6838559d2b98883eb9bfbc46bdd283e93dcaea34cd53dbdb25cd98dfbc` |
 | `cvera-neoforge-26.1.2-4.1.0.jar` | `941f9db89d43a2cfe1b01e6023ab6fb8422188c3698aaf126eaaf454b75fba54` |
 | `wikiera-neoforge-26.1.2-4.1.0.jar` | `ad42a58d7aa42941c788f7b3b34b047240f154085068d64240a9623815aeca95` |
-| `mhera-neoforge-26.2-4.1.0.jar` | `06310d6a0f62166363a742fa95edd17b64f02bf6929260d119cda78671674a7f` |
+| `mhera-neoforge-26.2-4.1.0.jar` | `6a34a78b2df1f2772f8bf2a2f4e52d60a618bced4c5205f6fa33cda6570f73e6` |
 | `cvera-neoforge-26.2-4.1.0.jar` | `effb9805598da603bcc868c6e46d164802951bbb289b017a42e95dbdb9de6ff8` |
 | `wikiera-neoforge-26.2-4.1.0.jar` | `a844582f6dcbf64959e5828b4075e8260799ba8467b89a10d51358ca854f07e2` |
