@@ -23,6 +23,7 @@ final class PanelCaptureStages {
     private static volatile boolean reloaded;
     private static String original;
     private static int initial;
+    private static final int METHODS = "1".equals(System.getenv("CVERA_ECOLERA")) ? 3 : 2;
     private static volatile boolean committed;
     private static net.minecraft.core.BlockPos testPos;
 
@@ -81,7 +82,7 @@ final class PanelCaptureStages {
                 if (round == 0) {
                     original = Objects.requireNonNull(Catalogs.active().profiles().get(key), key);
                     initial = live;
-                } else if (round == 1 && live != initial - 2 || round == 2 && live != initial)
+                } else if (round == 1 && live != initial - METHODS || round == 2 && live != initial)
                     return;
                 LogUtils.getLogger()
                         .info("CVERA VIEWER {} round {} matched {} recipes", viewer, round, live);
@@ -119,7 +120,7 @@ final class PanelCaptureStages {
                                     "CVERA VIEWER OK {} registry {} -> {} -> {}",
                                     viewer,
                                     initial,
-                                    initial - 2,
+                                    initial - METHODS,
                                     initial);
                     if (!"1".equals(System.getenv("CVERA_TRANSFER"))) {
                         stage = 11;

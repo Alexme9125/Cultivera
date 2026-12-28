@@ -1,0 +1,35 @@
+{
+  "id": "golden_hops",
+  "category": "production",
+  "order": 18,
+  "title": "金香穗",
+  "summary": "成熟的金色花穗能酿出带果香的啤酒。",
+  "icon": "cvera:golden_hops",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:golden_hops",
+    "cvera:golden_hops_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一份花穗、3 份小麦、4 个玻璃瓶和 1,000 mB 水放进§<link;cvera:barrel#overview;酒桶>，酿成§<link;cvera:bottle_wine_fruit_beer_young#overview;果香啤酒>。要酿佳品或典藏酒，可在开酿前选好陈酿轮数。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留柑香或桃香。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#vines;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
+        }
+      ]
+    }
+  ]
+}

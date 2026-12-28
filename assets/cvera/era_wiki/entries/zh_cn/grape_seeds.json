@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:grape_seeds"
+    "cvera:grape_seeds",
+    "cvera:wild_grape"
   ],
   "sections": [
     {
@@ -23,6 +24,10 @@
         {
           "type": "paragraph",
           "text": "成熟后右键就能采摘葡萄，藤蔓会保留在原位继续生长。如果想把植株挪到别的地方，直接挖掉根部就能收回葡萄籽。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_seed_farm#overview;繁殖与播种>"
         }
       ]
     },

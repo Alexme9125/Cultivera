@@ -1,57 +1,6 @@
 """Wiki and advancement text for base gameplay. External registry names are never guessed."""
 
-MILESTONES = [
-    (
-        "root",
-        "grape_seeds",
-        "农厨纪元",
-        "Cultivera",
-        "从野株或学徒农民处取得任意一种种子",
-        "Collect seeds from a wild plant or an apprentice farmer.",
-    ),
-    ("soil", "farmersdelight:rich_soil", "沃土", "Rich soil", "获得一块沃土", "Obtain rich soil."),
-    (
-        "kitchen",
-        "electric_pot",
-        "接上电厨锅",
-        "Electric cooking",
-        "备好厨房机器供电底座和全自动电厨锅",
-        "Collect an electric pot and its powered base.",
-    ),
-    (
-        "first_meal",
-        "farmersdelight:tomato_sauce",
-        "开饭了",
-        "Dinner is served",
-        "取出全自动电厨锅做好的番茄酱",
-        "Collect tomato sauce from an electric pot.",
-    ),
-    (
-        "can",
-        "can/minecraft/golden_carrot",
-        "留着空罐",
-        "Keep the can",
-        "用农厨空罐封装一根金胡萝卜",
-        "Can a golden carrot in a reusable can.",
-    ),
-    ("flask", "meal_flask", "随身一餐", "A meal to go", "制作一只餐瓶", "Craft a meal flask."),
-    (
-        "cellar",
-        "bottle/wine/red_wine/reserve",
-        "三轮成典藏",
-        "Reserve vintage",
-        "取得一瓶典藏品质的红葡萄酒",
-        "Bottle a Reserve Red Wine.",
-    ),
-    (
-        "ethanol",
-        "mhera:ethanol_cell",
-        "一单元的收成",
-        "Fuel from the harvest",
-        "收集一整单元乙醇，供半流质发电机使用",
-        "Collect a full ethanol cell for the semifluid generator.",
-    ),
-]
+from advancements import MILESTONES
 
 
 def generate(save, rows, loc, zh, en):
@@ -64,6 +13,7 @@ def generate(save, rows, loc, zh, en):
         ("press", "塑形机压制", "Can shaper stamps"),
         ("simmer", "锅中沸煮", "Pot simmers"),
         ("machine.cultivate", "培育仓运转", "Organic chamber hums"),
+        ("machine.brew", "工业酿酒机运转", "Industrial brewer hums"),
         ("machine.churn", "育肥机搅拌", "Soil enricher churns"),
         ("machine.simmer", "锅中沸煮", "Pot simmers"),
         ("machine.sizzle", "煎锅滋响", "Skillet sizzles"),
@@ -75,9 +25,9 @@ def generate(save, rows, loc, zh, en):
         ("machine.rectify", "精馏塔运转", "Rectifier hums"),
     ]:
         loc("subtitles.cvera." + key, cn, us)
-    for key, _, cn, us, desc, english in MILESTONES:
-        loc("advancements.cvera." + key, cn, us)
-        loc("advancements.cvera." + key + ".desc", desc, english)
+    for node in MILESTONES:
+        loc(node.translation(), *node.title)
+        loc(node.translation() + ".desc", *node.description)
     loc("gui.cvera.machine.current_grade", "当前品质 %s", "Current grade %s")
     loc(
         "gui.cvera.machine.quarantined",

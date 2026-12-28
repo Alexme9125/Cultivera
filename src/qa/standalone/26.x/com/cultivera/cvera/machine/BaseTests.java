@@ -23,6 +23,16 @@ import net.neoforged.neoforge.transfer.transaction.Transaction;
 public final class BaseTests {
     private BaseTests() {}
 
+    static net.minecraft.advancements.AdvancementProgress progress(
+            net.minecraft.server.level.ServerPlayer player, String id) {
+        var entry =
+                player.level()
+                        .getServer()
+                        .getAdvancements()
+                        .get(com.cultivera.cvera.GameBindings.parse(id));
+        return entry == null ? null : player.getAdvancements().getOrStartProgress(entry);
+    }
+
     private static final Identifier ID = Identifier.parse("cvera:standalone");
 
     /** Bind the server function before test data is decoded. */
@@ -98,22 +108,27 @@ public final class BaseTests {
                             && shaped.assemble(grid).is(Machines.block(path).asItem()),
                     "assembly " + path);
         }
-        var tank = new NativeTanks(barrel, null, true);
+        FarmChecks.test(
+                new NativeTanks(barrel, null, true).size() == 1 && barrel.item(5).isEmpty(),
+                "Barrel leaked a food fluid");
+        var industrial = FarmChecks.machine(world, pos, "industrial_brewer");
+        industrial.tanks[2].fill("cvera:industrial_fruit_wine", 1000, false);
+        var tank = new NativeTanks(industrial, null, true);
         try (var tx = Transaction.openRoot()) {
             FarmChecks.test(
-                    tank.extract(1, tank.getResource(1), 250, tx) == 250, "tank extraction");
+                    tank.extract(2, tank.getResource(2), 250, tx) == 250,
+                    "industrial tank extraction");
         }
         FarmChecks.test(
-                barrel.amount(1) == 1000 && !barrel.batch.opened(),
-                "rolled back extraction opened the valve");
+                industrial.amount(2) == 1000, "rolled-back industrial tank extraction leaked");
         try (var tx = Transaction.openRoot()) {
             FarmChecks.test(
-                    tank.extract(1, tank.getResource(1), 250, tx) == 250, "committed extraction");
+                    tank.extract(2, tank.getResource(2), 250, tx) == 250,
+                    "committed industrial tank extraction");
             tx.commit();
         }
-        FarmChecks.test(
-                barrel.amount(1) == 750 && barrel.batch.opened(),
-                "committed extraction did not lock grade");
+        FarmChecks.test(industrial.amount(2) == 750, "industrial tank commit lost contents");
+        world.removeBlock(pos, false);
         var press = FarmChecks.machine(world, pos, "juicer");
         var items = new NativeItems(press, Direction.UP);
         try (var tx = Transaction.openRoot()) {
@@ -155,7 +170,22 @@ public final class BaseTests {
                         world,
                         new com.mojang.authlib.GameProfile(
                                 java.util.UUID.randomUUID(), "CveraTester"));
-        BaseChecks.ethanol(world, pos.south(2), player);
+        var profile =
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "EraProgress");
+        java.util.function.Supplier<net.minecraft.server.level.ServerPlayer> spawn =
+                () -> {
+                    var newPlayer =
+                            new net.minecraft.server.level.ServerPlayer(
+                                    world.getServer(),
+                                    world,
+                                    profile,
+                                    net.minecraft.server.level.ClientInformation.createDefault());
+                    newPlayer.connection = player.connection;
+                    return newPlayer;
+                };
+        var actor = spawn.get();
+        BaseChecks.ethanol(world, pos.south(2), actor);
+        ProgressProbe.respawn(actor, spawn);
         if (Catalogs.modules().enabled("curios")) {
             // GameTest fake players never receive the Curios login event.
             var inventory =

@@ -1,0 +1,35 @@
+{
+  "id": "moon_grape",
+  "category": "production",
+  "order": 22,
+  "title": "月露葡萄",
+  "summary": "一串月露葡萄能榨出一瓶夜视饮料。",
+  "icon": "cvera:moon_grape",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:moon_grape",
+    "cvera:moon_grape_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:juicer#overview;榨汁机>中放入一串，榨出 250 mB §<link;cvera:bottle_juice_cvera_moon_grape#overview;月露葡萄汁>。装瓶饮用后获得 30 秒夜视，直接吃葡萄没有这个效果。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留幽香或清冽。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#light;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
+        }
+      ]
+    }
+  ]
+}

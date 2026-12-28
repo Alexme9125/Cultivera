@@ -1,0 +1,95 @@
+{
+  "id": "field_selection",
+  "category": "field_guides",
+  "order": 904,
+  "title": "从田间到作物架",
+  "summary": "田间收种能找到新品系。选留后代，逐项固定生长、产量、抗性、分型和风味。",
+  "icon": "cvera:grape_seeds",
+  "tags": [
+    "田间杂交与选育",
+    "品系",
+    "性状",
+    "分型",
+    "三代",
+    "稳定"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "保住选中的植株",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;mhera:cropnalyzer#overview;作物分析器>鉴定田里收来的种子袋。在空交叉架两侧各放一座作物架，种下两株相同品种的作物。亲本不足时，可以先用剪刀对成熟的架上植株留种，再栽下第二株。"
+        },
+        {
+          "type": "paragraph",
+          "text": "从交叉架选出合意的后代，让它接替亲本。每项性状连续保留三代就会稳定。田间再次授粉得到的是新一轮候选种，稳定进度从头计算。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_selection#overview;查看性状继承与主亲本规则>"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "同一作物的两个分型",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "作物",
+            "分型一",
+            "分型二"
+          ],
+          "rows": [
+            [
+              "葡萄",
+              "多汁",
+              "耐挂"
+            ],
+            [
+              "啤酒花",
+              "芳香",
+              "丰花"
+            ],
+            [
+              "亚麻",
+              "长纤维",
+              "多籽"
+            ],
+            [
+              "高粱",
+              "粉用",
+              "酿造"
+            ],
+            [
+              "玉米",
+              "糯质",
+              "爆裂"
+            ],
+            [
+              "八种杂交作物",
+              "丰产",
+              "多籽"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "丰产型每茬多收一份，丰花型多收一份花穗。多籽型的优势要在制种时才能看到。酿酒可以选§<link;cvera:brewing_sorghum#overview;酿造高粱>，磨粉则留§<link;cvera:flour_sorghum#overview;粉用高粱>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_flavors#overview;用苔藓块或蜂蜜块引导风味> · §<link;cvera:field_seed_farm#overview;品系稳定后扩种>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;返回田间杂交>"
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:hops"
+    "cvera:hops",
+    "cvera:hops_crop"
   ],
   "sections": [
     {
@@ -22,7 +23,19 @@
         },
         {
           "type": "paragraph",
-          "text": "在§<link;cvera:barrel#overview;酒桶>里放入 1 份啤酒花、3 份小麦和 1,000 mB 水，就能开始酿造。完成第一轮发酵后，就可以取出§<link;cvera:bottle_wine_wheat_beer_young#overview;标准品质的麦香啤酒>。"
+          "text": "在§<link;cvera:barrel#overview;酒桶>里放入 1 份啤酒花、3 份小麦、4 个玻璃瓶和 1,000 mB 水，就能开始酿造。完成第一轮发酵后，就可以取出§<link;cvera:bottle_wine_wheat_beer_young#overview;标准品质的麦香啤酒>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "丰花品系能多收花穗。想酿风味不同的啤酒，可以改选芳香品系，收获§<link;cvera:aromatic_hops#overview;芳香啤酒花>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留草本香或辛香。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
         }
       ]
     }

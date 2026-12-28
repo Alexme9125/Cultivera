@@ -1,0 +1,41 @@
+{
+  "id": "dark_oak_chips",
+  "category": "materials",
+  "order": 215,
+  "title": "Dark Oak Chips",
+  "summary": "Toast these chips to finish a batch of wine or beer.",
+  "icon": "cvera:dark_oak_chips",
+  "tags": [
+    "Materials and containers"
+  ],
+  "item_bindings": [
+    "cvera:dark_oak_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparing chips",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft a matching log into eight portions of chips. Toast the chips in a furnace or smoker to make §<link;cvera:toasted_dark_oak_chips#overview;Toasted Dark Oak Chips>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_dark_oak;Charred oak> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:dark_oak_chips",
+          "title": "Dark Oak Chips"
+        }
+      ]
+    }
+  ]
+}

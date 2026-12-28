@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 111,
   "title": "Barrel",
-  "summary": "A power-free wooden barrel that ferments one batch with 1,000 mB of water and opens automatically at the target grade.",
+  "summary": "Each batch uses 1,000 mB of water and four empty glass bottles. The barrel bottles the result at the chosen grade.",
   "icon": "cvera:barrel",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,33 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Load the exact ingredient amounts for a recipe along with 1,000 mB of water, such as 4 §<link;cvera:grape#overview;grapes> for 1,000 mB of red wine. Each fermentation round takes 6,000 ticks (5 minutes), progressing through Standard, Premium, and Reserve across three rounds. Once the batch reaches your chosen grade, the valve opens on its own."
+          "text": "Choose a grade, then add four §<link;cvera:grape#overview;grapes>, four glass bottles and one bucket of water. Each round takes 6,000 ticks (5 minutes). One, two or three rounds yield four bottles of Standard, Premium or Reserve red wine."
         },
         {
           "type": "paragraph",
-          "text": "Drawing any liquid locks the grade of whatever stays in the barrel so it will not age further. Use an §<link;cvera:iron_barrel#overview;Iron Barrel> when you want to ferment multiple batches together, and send grain mash from sorghum or corn to a §<link;cvera:distiller#overview;Distiller> to turn it into spirits."
+          "text": "Leave the finish slot empty for the original flavor. A portion of toasted chips such as §<link;cvera:toasted_oak_chips#overview;Toasted Oak Chips> adds food pairings from round two. Matching chips produce a special blend in round three. A block of ice instead grants the paired bonus right away but halves its duration."
+        },
+        {
+          "type": "paragraph",
+          "text": "Aborting before the first round ends returns only the empty bottles. After that, opening the valve early bottles the last completed grade. The §<link;cvera:iron_barrel#overview;Iron Barrel> can run several batches at once."
+        },
+        {
+          "type": "paragraph",
+          "text": "Beer adds 1 alcohol point, fruit and grain wines add 2, and spirits add 3. At 4–6 points you are tipsy. At 7 or more you move 10% slower and cannot drink alcohol. After the last drink, you lose 1 point every 20 seconds. §<link;cvera:bottle_juice_cvera_dewberry#overview;Dewberry Juice> and §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch> speed up recovery."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_guide#overview;Brewing guide> · §<link;cvera:brewing_barrels#overview;Barrels and distilling> · §<link;cvera:brewing_casks#overview;Cask finishes and blends>"
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "Cellar journal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a regular book in your main hand on the barrel to read your cellar journal. Use it again to turn the page, or sneak and use it to go back. Collecting or drinking a bottle records its flavor."
         }
       ]
     },

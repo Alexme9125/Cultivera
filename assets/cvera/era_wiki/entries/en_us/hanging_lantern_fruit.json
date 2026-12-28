@@ -1,0 +1,30 @@
+{
+  "id": "hanging_lantern_fruit",
+  "category": "production",
+  "order": 14,
+  "title": "Hanging Lantern Fruit",
+  "summary": "A cluster of four glowing fruits that hangs beneath a block.",
+  "icon": "cvera:hanging_lantern_fruit",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:hanging_lantern_fruit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shear a ripe plant in produce mode and hang the cluster under a solid block. Sneak while shearing to save seeds. Pick one §<link;cvera:lantern_fruit#overview;Lantern Fruit> at a time. The light fades with each fruit and goes out when the last one is picked."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_harvest#overview;Field instructions> · §<link;cvera:field_breeding#overview;Field breeding>"
+        }
+      ]
+    }
+  ]
+}

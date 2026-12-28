@@ -54,7 +54,7 @@ public final class Profiles {
             String sharedCooldown,
             int cooldownTicks) {}
 
-    /** Finished, drinkable grade. Mash is never independently drinkable. */
+    /** Bottled grade. The fluid accessor is a logical grade key, never a registered liquid. */
     public record Wine(
             String fluid,
             String recipe,
@@ -62,8 +62,7 @@ public final class Profiles {
             String barrelProduct,
             String bottle,
             String buff,
-            int duration,
-            int ethanolMbPer250) {}
+            int duration) {}
 
     /** Duration, power draw and spare buffer before upgrades. */
     public record Machine(

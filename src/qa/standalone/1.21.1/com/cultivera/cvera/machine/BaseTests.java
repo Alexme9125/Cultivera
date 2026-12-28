@@ -13,6 +13,15 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public final class BaseTests {
     private BaseTests() {}
 
+    static net.minecraft.advancements.AdvancementProgress progress(
+            net.minecraft.server.level.ServerPlayer player, String id) {
+        var entry =
+                player.getServer()
+                        .getAdvancements()
+                        .get(com.cultivera.cvera.GameBindings.parse(id));
+        return entry == null ? null : player.getAdvancements().getOrStartProgress(entry);
+    }
+
     /** Runs inside the test server's temporary structure. */
     @GameTest(template = "farm", timeoutTicks = 150)
     public static void standalone(GameTestHelper helper) {
@@ -45,7 +54,22 @@ public final class BaseTests {
                         world,
                         new com.mojang.authlib.GameProfile(
                                 java.util.UUID.randomUUID(), "CveraTester"));
-        BaseChecks.ethanol(world, pos.south(2), player);
+        var profile =
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "EraProgress");
+        java.util.function.Supplier<net.minecraft.server.level.ServerPlayer> spawn =
+                () -> {
+                    var newPlayer =
+                            new net.minecraft.server.level.ServerPlayer(
+                                    world.getServer(),
+                                    world,
+                                    profile,
+                                    net.minecraft.server.level.ClientInformation.createDefault());
+                    newPlayer.connection = player.connection;
+                    return newPlayer;
+                };
+        var actor = spawn.get();
+        BaseChecks.ethanol(world, pos.south(2), actor);
+        ProgressProbe.respawn(actor, spawn);
         if (com.cultivera.cvera.catalog.Catalogs.modules().enabled("curios")) {
             com.cultivera.cvera.compat.curios.HeadProbe.run(player);
         }

@@ -20,25 +20,25 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each batch takes 4 Apples and 1,000 mB of water. Set the target grade to Premium and ferment for 2 rounds; a §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes), while an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds)."
+          "text": "Use 4 Apples, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds)."
         },
         {
           "type": "paragraph",
-          "text": "One batch yields 1,000 mB, enough for 4 bottles."
+          "text": "The barrel fills four bottles at the selected grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
         }
       ]
     },
     {
       "id": "serving",
-      "title": "Drinking and refining",
+      "title": "Drinking and pairings",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
-        },
-        {
-          "type": "paragraph",
-          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 25 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
+          "text": "Each bottle adds 2 alcohol points and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
         },
         {
           "type": "paragraph",

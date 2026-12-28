@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 112,
   "title": "Iron Barrel",
-  "summary": "Ferments one to four identical batches at once in 4,500 ticks (3 minutes 45 seconds) per round.",
+  "summary": "Ferments one to four matching batches in parallel. Each round takes 4,500 ticks (3 minutes 45 seconds).",
   "icon": "cvera:iron_barrel",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,25 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Choose a batch count from 1 to 4 before loading, then supply that multiple of the ingredients and water. Four batches of red wine take 16 §<link;cvera:grape#overview;grapes> and 4,000 mB of water. Because all batches ferment together, only your target grade changes the total wait time."
+          "text": "Set the batch count and grade first. Four batches of red wine require 16 §<link;cvera:grape#overview;grapes>, 16 empty glass bottles and 4,000 mB of water. Optionally add four portions of the same toasted chips or four blocks of ice."
         },
         {
           "type": "paragraph",
-          "text": "Just like a §<link;cvera:barrel#overview;Barrel>, drawing any liquid locks the grade of the rest, and you need to drain the barrel completely before switching to another recipe."
+          "text": "As with the §<link;cvera:barrel#overview;Barrel>, aborting during the first round forfeits the ingredients and water and returns the empty bottles. Opening early after that bottles the last completed grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_guide#overview;Brewing guide> · §<link;cvera:brewing_barrels#overview;Barrels and distilling> · §<link;cvera:brewing_ale#overview;Dewberry ale co-fermentation>"
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "Cellar journal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a regular book in your main hand on the barrel to read your cellar journal. Use it again to turn the page, or sneak and use it to go back. Collecting or drinking a bottle records its flavor."
         }
       ]
     },

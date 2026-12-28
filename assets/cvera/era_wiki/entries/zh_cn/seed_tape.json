@@ -1,0 +1,45 @@
+{
+  "id": "seed_tape",
+  "category": "production",
+  "order": 13,
+  "title": "播种带",
+  "summary": "把同一稳定品系的种子沿直线播下。",
+  "icon": "cvera:seed_tape",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:seed_tape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "副手拿种子袋时可以直接播种。对着耕地潜行使用播种带，可以预先装入最多 16 份种子。朝着要播种的方向使用，每种成一株才消耗一份。副手留空，潜行使用可以取回余种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "对田里的植株潜行使用作物分析器，蓝色标记表示保留亲本。稳定品系再切换一次，绿色标记表示批量制种。制种时每株收两袋种子，多籽品系收四袋。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_seed_farm#overview;查看田间操作> · §<link;cvera:field_breeding#overview;田间杂交>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:seed_tape",
+          "title": "播种带"
+        }
+      ]
+    }
+  ]
+}

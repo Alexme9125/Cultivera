@@ -3,3 +3,6 @@ porridge,cvera:porridge/rice,farmersdelight:rice,kaleidoscope_cookery:rice,kalei
 brew,cvera:wine/rice_wine,farmersdelight:rice,kaleidoscope_cookery:rice,kaleidoscope_cookery,1.20.1|1.21.1,4,same_source_per_batch
 brew,cvera:wine/tea_rice_wine,farmersdelight:rice,kaleidoscope_cookery:rice,kaleidoscope_cookery,1.20.1|1.21.1,3,same_source_per_batch
 brew,cvera:wine/red_wine,cvera:grape,kaleidoscope_tavern:grape,kaleidoscope_tavern,1.20.1|1.21.1,4,same_source_per_batch
+brew,cvera:wine/corn_whiskey,cvera:corn,cvera:waxy_corn,cvera,1.19.2|1.20.1|1.21.1|26.1.2|26.2,4,same_source_per_batch
+brew,cvera:wine/corn_whiskey,cvera:corn,cvera:popping_corn,cvera,1.19.2|1.20.1|1.21.1|26.1.2|26.2,4,same_source_per_batch
+brew,cvera:wine/red_wine,cvera:grape,cvera:juicy_grape,cvera,1.19.2|1.20.1|1.21.1|26.1.2|26.2,4,same_source_per_batch

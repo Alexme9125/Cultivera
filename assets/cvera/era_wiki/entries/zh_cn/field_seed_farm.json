@@ -1,0 +1,87 @@
+{
+  "id": "field_seed_farm",
+  "category": "field_guides",
+  "order": 905,
+  "title": "留种、制种与播种带",
+  "summary": "从一株留一袋，或用稳定品系一次收多袋。播种带最多能装 16 份种子。",
+  "icon": "cvera:seed_tape",
+  "tags": [
+    "田间杂交与选育",
+    "留种",
+    "制种",
+    "播种带",
+    "种子袋",
+    "分选"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "田间标记",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "对成熟植株使用剪刀，放弃这一茬收成，保留母株品系的一袋种子。灯笼果要潜行剪取才能留种。已授粉的母株若要收取后代，务必空手采收。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "标记",
+            "手动收获",
+            "收割机"
+          ],
+          "rows": [
+            [
+              "橙色花标",
+              "空手收后代",
+              "跳过"
+            ],
+            [
+              "蓝色保留株",
+              "可采粉",
+              "跳过"
+            ],
+            [
+              "绿色制种株",
+              "2 袋，多籽型 4 袋",
+              "收种"
+            ],
+            [
+              "晚收葡萄",
+              "等晚收标记再摘",
+              "等到晚收"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "品系稳定后",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把稳定的种子袋种回耕地。潜行用§<link;mhera:cropnalyzer#overview;作物分析器>把生产株切到保留亲本，再切到制种。给§<link;mhera:crop_harvester#overview;作物收割机>打开农田选项，它才会进入普通田。"
+        },
+        {
+          "type": "paragraph",
+          "text": "也可以用§<link;mhera:seed_sorter#overview;种子分选机>筛出合适的种子袋，再放入§<link;mhera:seed_producer#overview;专用制种机>。机器保留样本，每批产四袋。§<link;cvera:organic_chamber#overview;有机培育仓>只接受基础作物的普通样本。"
+        }
+      ]
+    },
+    {
+      "id": "tape",
+      "title": "沿一行耕地播种",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "主手拿§<link;cvera:seed_tape#overview;播种带>，副手拿同一稳定品系的种子袋。朝着要播种的方向右击耕地，最多播 16 格，遇到非耕地就停。潜行右击耕地可预装种子，副手留空时同样操作可取回余种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;返回田间杂交>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,22 @@
-id,zh,requires,ingredients,route,ethanol_per_250,liquid
-wheat_beer,麦香啤酒,cvera,minecraft:wheat@3 cvera:hops@1,ferment,20,#edac39
-red_wine,红葡萄酒,cvera,cvera:grape@4,ferment,40,#872c56
-dry_cider,干苹果酒,cvera,minecraft:apple@4,ferment,25,#e2b438
-berry_wine,林莓酒,cvera,minecraft:sweet_berries@6,ferment,25,#ce3564
-rice_wine,清米酒,cvera,farmersdelight:rice@4,ferment,40,#e3ede4
-sorghum_spirit,高粱烧,cvera,cvera:sorghum@4,mash,100,#d6ac75
-corn_whiskey,玉米威士忌,cvera,cvera:corn@4,mash,90,#cf7931
-brandy,葡萄白兰地,cvera,cvera:grape@4,red_wine,75,#b66023
-tea_rice_wine,茶香米酒,kaleidoscope_cookery,farmersdelight:rice@3 kaleidoscope_cookery:dried_tea_leaves@1,ferment,35,#b3ca60
-ice_wine,冰葡萄酿,kaleidoscope_tavern,kaleidoscope_tavern:ice_grape@4,ferment,45,#93d9ec
+id,zh,requires,ingredients,route,liquid
+wheat_beer,麦香啤酒,cvera,minecraft:wheat@3 cvera:hops@1,ferment,#edac39
+red_wine,红葡萄酒,cvera,cvera:grape@4,ferment,#872c56
+dry_cider,干苹果酒,cvera,minecraft:apple@4,ferment,#e2b438
+berry_wine,林莓酒,cvera,minecraft:sweet_berries@6,ferment,#ce3564
+rice_wine,清米酒,cvera,farmersdelight:rice@4,ferment,#e3ede4
+sorghum_spirit,高粱烧,cvera,cvera:sorghum@4,mash,#d6ac75
+corn_whiskey,玉米威士忌,cvera,cvera:corn@4,mash,#cf7931
+brandy,葡萄白兰地,cvera,cvera:grape@4,red_wine,#b66023
+tea_rice_wine,茶香米酒,kaleidoscope_cookery,farmersdelight:rice@3 kaleidoscope_cookery:dried_tea_leaves@1,ferment,#b3ca60
+ice_wine,冰葡萄酿,kaleidoscope_tavern,kaleidoscope_tavern:ice_grape@4,ferment,#93d9ec
+late_harvest_wine,晚收葡萄酒,cvera,cvera:late_grape@4,ferment,#ae3654
+aromatic_beer,芳香啤酒,cvera,minecraft:wheat@3 cvera:aromatic_hops@1,ferment,#bf8040
+fruit_beer,果香啤酒,cvera,minecraft:wheat@3 cvera:golden_hops@1,ferment,#ef944e
+dewberry_wine,青露果酒,cvera,cvera:dewberry@4,ferment,#438c82
+moon_wine,月露葡萄酒,cvera,cvera:moon_grape@4,ferment,#7879cf
+lantern_wine,灯笼果酒,cvera,cvera:lantern_fruit@4,ferment,#ef9740
+sweet_wine,蜜秆甜酒,cvera,cvera:honey_sorghum@4,ferment,#e99c3e
+millet_wine,珍珠粟酒,cvera,cvera:pearl_millet@4,ferment,#ecd697
+dewberry_ale,青露白啤,cvera,minecraft:wheat@3 cvera:golden_hops@1 cvera:dewberry@2,ferment,#82c4a3
+sorghum_rum,蜜秆朗姆酒,cvera,cvera:honey_sorghum@4,sweet_wine,#a8692b
+millet_spirit,珍珠粟烧,cvera,cvera:pearl_millet@4,millet_wine,#eedfba

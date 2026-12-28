@@ -16,5 +16,14 @@
     "fluid": "ecera:culture_medium",
     "machines": ["cvera:organic_chamber", "cvera:soil_enricher"],
     "amount_mb": 100
+  },
+  {
+    "id": "cvera:booster/industrial_brewing",
+    "schema": 1,
+    "kind": "booster",
+    "requires": ["ecera"],
+    "fluid": "ecera:culture_medium",
+    "machines": ["cvera:industrial_brewer"],
+    "amount_mb": 50
   }
 ]

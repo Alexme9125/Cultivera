@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:grape"
+    "cvera:grape",
+    "cvera:grape_crop"
   ],
   "sections": [
     {
@@ -22,7 +23,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Two grapes press into 250 mB of §<link;cvera:bottle_juice_cvera_grape#overview;grape juice> in a §<link;cvera:juicer#overview;Juicer>, or blend into §<link;cvera:bottle_sauce_cvera_grape#overview;grape purée> in a §<link;cvera:food_processor#overview;Food Processor> for making §<link;cvera:grape_roll_dough#overview;Grape Roll Dough>. Four grapes and 1,000 mB of water ferment into a batch of §<link;cvera:bottle_wine_red_wine_young#overview;red wine> in a §<link;cvera:barrel#overview;Barrel>."
+          "text": "Two grapes press into 250 mB of §<link;cvera:bottle_juice_cvera_grape#overview;grape juice> in a §<link;cvera:juicer#overview;Juicer>, or blend into §<link;cvera:bottle_sauce_cvera_grape#overview;grape purée> in a §<link;cvera:food_processor#overview;Food Processor> for making §<link;cvera:grape_roll_dough#overview;Grape Roll Dough>. Four grapes, 1,000 mB of water and four glass bottles make §<link;cvera:bottle_wine_red_wine_young#overview;red wine> in a §<link;cvera:barrel#overview;Barrel>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select a juicy line for §<link;cvera:juicy_grape#overview;Juicy Grapes>. Leave a late-ripening line on the vine until the late harvest marker appears to pick §<link;cvera:late_grape#overview;Late Harvest Grapes>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for floral or honeyed notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
         }
       ]
     }

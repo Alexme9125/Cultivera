@@ -44,6 +44,7 @@ public final class Acceptance {
                 .info(
                         "CVERA FOOD OK grape juice 14/5 to 18/7.4, carrot 20/2 to 20/16.4; returned glass and can");
         FarmChecks.check(level, origin);
+        com.cultivera.cvera.agriculture.FieldChecks.run(level, origin.offset(7, 20, 7), player);
         FarmChecks.chestLoot(level, origin, player);
         ProductionChecks.run(level, origin.above(6).south(6));
         com.cultivera.cvera.machine.LineChecks.check(

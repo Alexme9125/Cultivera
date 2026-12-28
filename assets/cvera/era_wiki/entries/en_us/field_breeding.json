@@ -1,0 +1,75 @@
+{
+  "id": "field_breeding",
+  "category": "field_guides",
+  "order": 901,
+  "title": "Field breeding",
+  "summary": "Carry pollen to a field plant with a brush. Pick its offspring and start selecting on crop sticks.",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "Field breeding",
+    "breeding",
+    "pollination",
+    "hybrids",
+    "Cultivera"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Your first cross",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grow §<link;cvera:grape#overview;Grape> and §<link;cvera:hops#overview;Hops>. Place wooden fences beside both vines. Leave one air block above the grapevine and cover it with leaves. Once both plants flower, use a §<link;cvera:pollination_brush#overview;Pollination Brush> on the hops, then on the vine."
+        },
+        {
+          "type": "paragraph",
+          "text": "An orange flower marks the pollinated vine. When ripe, right-click with an empty hand to collect a bag of offspring. Try glass overhead for the next cross. Shearing saves the mother’s line and discards this cross."
+        },
+        {
+          "type": "item_showcase",
+          "items": [
+            {
+              "item": "cvera:pollination_brush",
+              "label": "Pollination",
+              "target": "cvera:field_pollination#overview"
+            },
+            {
+              "item": "cvera:grape",
+              "label": "Selection",
+              "target": "cvera:field_selection#overview"
+            },
+            {
+              "item": "cvera:seed_tape",
+              "label": "Seed plots",
+              "target": "cvera:field_seed_farm#overview"
+            },
+            {
+              "item": "cvera:hanging_lantern_fruit",
+              "label": "Harvest",
+              "target": "cvera:field_harvest#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "Choose your next step",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant the §<link;mhera:crop_seed_bag#overview;Seed Bag> on a §<link;mhera:crop_stick#overview;Crop Stick>. Scanning reveals traits. Select offspring for further crosses to stabilize the line before returning it to farmland."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;Breeding on Machinera crop sticks> · §<link;cvera:brewing_flavors#overview;Selecting flavors> · §<link;cvera:brewing_guide#overview;Brewing guide>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#overview;Show all eight crosses, including parents and sites>"
+        }
+      ]
+    }
+  ]
+}

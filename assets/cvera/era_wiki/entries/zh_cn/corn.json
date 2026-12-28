@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:corn"
+    "cvera:corn",
+    "cvera:corn_crop"
   ],
   "sections": [
     {
@@ -22,7 +23,19 @@
         },
         {
           "type": "paragraph",
-          "text": "2 根玉米加 500 mB 水能在§<link;cvera:porridge_cooker#overview;电粥锅>里煮出两碗§<link;cvera:bowl_corn_porridge#overview;玉米粥>，1 根玉米还能和面团、牛肉酱一起拌出两份§<link;cvera:corn_beef_patty_mix#overview;玉米牛肉饼馅>。如果攒够 4 根，放进§<link;cvera:barrel#overview;酒桶>发酵成酒醪，再经过§<link;cvera:distiller#overview;蒸馏机>蒸馏，就能酿出§<link;cvera:bottle_wine_corn_whiskey_young#overview;玉米威士忌>。"
+          "text": "2 根玉米加 500 mB 水能在§<link;cvera:porridge_cooker#overview;电粥锅>里煮出两碗§<link;cvera:bowl_corn_porridge#overview;玉米粥>，1 根玉米还能和面团、牛肉酱一起拌出两份§<link;cvera:corn_beef_patty_mix#overview;玉米牛肉饼馅>。如果攒够 4 根，配一桶水和 4 个空玻璃瓶放进§<link;cvera:barrel#overview;酒桶>发酵成酒醪，再经过§<link;cvera:distiller#overview;蒸馏机>蒸馏，就能酿出§<link;cvera:bottle_wine_corn_whiskey_young#overview;玉米威士忌>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "选育糯质品系可收获§<link;cvera:waxy_corn#overview;糯玉米>，适合煮粥、做糕。想烤爆米花，则要留§<link;cvera:popping_corn#overview;爆裂玉米>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留奶香或焦糖香。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
         }
       ]
     }

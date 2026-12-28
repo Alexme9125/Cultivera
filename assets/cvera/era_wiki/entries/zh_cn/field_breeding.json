@@ -1,0 +1,75 @@
+{
+  "id": "field_breeding",
+  "category": "field_guides",
+  "order": 901,
+  "title": "田间杂交",
+  "summary": "用刷子采粉，给田里的作物授粉。收获第一袋后代种子后，就能在作物架上选育。",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "田间杂交与选育",
+    "育种",
+    "田间授粉",
+    "杂交种子",
+    "农厨纪元"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "第一袋杂交种子",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "先种一株§<link;cvera:grape#overview;葡萄>和一株§<link;cvera:hops#overview;啤酒花>，两株旁边都要有木栅栏。在葡萄上方留一格空气，再搭树叶棚。两株都开花后，用§<link;cvera:pollination_brush#overview;采粉刷>右击啤酒花，再右击葡萄。"
+        },
+        {
+          "type": "paragraph",
+          "text": "看到橙色花标后，等葡萄成熟再空手右击，收下一袋后代种子。下一次换成玻璃棚试试。用剪刀会留下母株的品系，放弃这次杂交。"
+        },
+        {
+          "type": "item_showcase",
+          "items": [
+            {
+              "item": "cvera:pollination_brush",
+              "label": "人工授粉",
+              "target": "cvera:field_pollination#overview"
+            },
+            {
+              "item": "cvera:grape",
+              "label": "作物架选育",
+              "target": "cvera:field_selection#overview"
+            },
+            {
+              "item": "cvera:seed_tape",
+              "label": "扩种",
+              "target": "cvera:field_seed_farm#overview"
+            },
+            {
+              "item": "cvera:hanging_lantern_fruit",
+              "label": "田间采收",
+              "target": "cvera:field_harvest#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "next",
+      "title": "选育还是查阅配方",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把§<link;mhera:crop_seed_bag#overview;种子袋>种到§<link;mhera:crop_stick#overview;作物架>上。鉴定能看出性状，想让性状稳定，还要挑选后代继续育种。稳定后才能把种子袋里的品系种回普通耕地。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_breeding#overview;机电纪元的作物架育种> · §<link;cvera:brewing_flavors#overview;选出酿酒风味> · §<link;cvera:brewing_guide#overview;酿造指南>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#overview;查看全部八种杂交作物的亲本和环境（含答案）>"
+        }
+      ]
+    }
+  ]
+}

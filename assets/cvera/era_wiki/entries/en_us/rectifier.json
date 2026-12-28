@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 114,
   "title": "Rectifier",
-  "summary": "Refines finished wine or spirits into ethanol in 250 mB batches, with yield set by the drink type.",
+  "summary": "Extracts ethanol from industrial brews. Concentrating first recovers more ethanol from the same crops.",
   "icon": "cvera:rectifier",
   "tags": [
     "Machines and appliances"
@@ -18,11 +18,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Ethanol yield depends on the drink. For example, red wine yields 40 mB per 250 mB, while sorghum spirit yields 100 mB. Standard and Reserve bottles of the same drink give the exact same amount of ethanol because aging only extends the drinking buff, so there is no need to age fuel batches past the first round. Grain mash cannot go straight in and has to pass through a §<link;cvera:distiller#overview;Distiller> first."
+          "text": "Connect the output of an §<link;cvera:industrial_brewer#overview;Industrial Brewer>. Every 80 ticks, 250 mB of industrial fruit, grain or molasses wine yield 40, 60 or 80 mB of §<link;mhera:ethanol#overview;Ethanol>, respectively."
         },
         {
           "type": "paragraph",
-          "text": "Every 1,000 mB of §<link;mhera:ethanol#overview;Ethanol> collected in the tank fills a Universal Fluid Cell or a bucket. Burning that ethanol in a §<link;mhera:semifluid_generator#overview;Semifluid Generator> produces 96,000 FE."
+          "text": "Concentrate mode takes 480 ticks per 1,000 mB of the same three brews, yielding 250, 375 or 500 mB of industrial spirit. Switch to Rectify to recover 100 mB of ethanol per 125 mB of spirit. Concentration yields 25% more ethanol at a higher processing cost."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use direct rectification for power. A §<link;mhera:semifluid_generator#overview;Semifluid Generator> produces 96,000 FE from 1,000 mB of ethanol."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;Industrial brewing and power> · §<link;cvera:industrial_spirit#overview;Industrial Spirit>"
         }
       ]
     },

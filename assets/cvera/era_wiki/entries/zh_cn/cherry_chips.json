@@ -1,0 +1,41 @@
+{
+  "id": "cherry_chips",
+  "category": "materials",
+  "order": 219,
+  "title": "樱花木片",
+  "summary": "烘烤后用来给酒添香。",
+  "icon": "cvera:cherry_chips",
+  "tags": [
+    "材料与容器"
+  ],
+  "item_bindings": [
+    "cvera:cherry_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制取木片",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一根对应的原木放入合成栏，可以得到 8 份木片。放进熔炉或烟熏炉烘烤，得到§<link;cvera:toasted_cherry_chips#overview;烘烤樱花木片>。在 1.19.2 版中，改用一份§<link;cvera:birch_chips#overview;白桦木片>和一朵粉红色郁金香合成一份樱花木片。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_cherry;樱花香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:cherry_chips",
+          "title": "樱花木片"
+        }
+      ]
+    }
+  ]
+}

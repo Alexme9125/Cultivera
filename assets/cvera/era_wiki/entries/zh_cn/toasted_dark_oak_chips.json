@@ -1,0 +1,47 @@
+{
+  "id": "toasted_dark_oak_chips",
+  "category": "materials",
+  "order": 216,
+  "title": "烘烤深色橡木片",
+  "summary": "佳品及以上的酒带有焦木香，还可搭配炖肉和汤。",
+  "icon": "cvera:toasted_dark_oak_chips",
+  "tags": [
+    "材料与容器",
+    "焦木香",
+    "焦糖烘香",
+    "烤坚果香"
+  ],
+  "item_bindings": [
+    "cvera:toasted_dark_oak_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "桶香与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在熔炉或烟熏炉里烘烤§<link;cvera:dark_oak_chips#overview;深色橡木片>。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_dark_oak;焦木香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "典藏组合",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:corn#overview;玉米>和§<link;cvera:honey_sorghum#overview;蜜秆粱>的焦糖香可形成焦糖烘香。抗火时长增加一半，单饮 12 秒，配餐 24 秒。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:pearl_millet#overview;珍珠粟>的坚果香可形成烤坚果香。潜行时击退抗性额外增加 0.15。"
+        }
+      ]
+    }
+  ]
+}

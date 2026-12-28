@@ -1,0 +1,152 @@
+{
+  "id": "brewing_ale",
+  "category": "cellar_guides",
+  "order": 1005,
+  "title": "青露白啤的四种合酿风味",
+  "summary": "青露果与金香穗都来自葡萄和啤酒花。两种收获物的风味搭配决定青露白啤的四种结果。",
+  "icon": "cvera:bottle/wine/dewberry_ale/young",
+  "tags": [
+    "酿造指南",
+    "青露果",
+    "金香穗",
+    "合酿",
+    "果香啤酒",
+    "青柑",
+    "青桃",
+    "蜜橙",
+    "蜜桃"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "同一对亲本，两种棚顶",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在母株旁放木栅栏，用葡萄与啤酒花做§<link;cvera:field_breeding#overview;田间杂交>。树叶棚下得到§<link;cvera:dewberry#overview;青露果>，玻璃棚下得到§<link;cvera:golden_hops#overview;金香穗>。再分别做同种选育，挑出想要的两种风味。"
+        },
+        {
+          "type": "paragraph",
+          "text": "先放 2 份青露果，再放 3 份小麦和 1 份金香穗，备好 1,000 mB 水，最后放 4 个玻璃瓶。封桶后锁定青露白啤配方，自动投料时就会等齐三种原料。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果先备齐小麦、金香穗、水和玻璃瓶，未锁定配方的酒桶可能会提前酿成§<link;cvera:bottle_wine_fruit_beer_young#overview;果香啤酒（标准）>。"
+        }
+      ]
+    },
+    {
+      "id": "combinations",
+      "title": "两种原料都有风味时",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "青露果",
+            "金香穗",
+            "合酿风味"
+          ],
+          "rows": [
+            [
+              "青酸",
+              "柑香",
+              "青柑"
+            ],
+            [
+              "青酸",
+              "桃香",
+              "青桃"
+            ],
+            [
+              "清甜",
+              "柑香",
+              "蜜橙"
+            ],
+            [
+              "清甜",
+              "桃香",
+              "蜜桃"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "只有一种原料带风味时，酒会保留它的风味。四种合酿风味仍可搭配木片扩展配餐，但不会再形成典藏复合香型。"
+        }
+      ]
+    },
+    {
+      "id": "tasting",
+      "title": "单饮与配餐",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "风味",
+            "配餐",
+            "效果"
+          ],
+          "rows": [
+            [
+              "青柑",
+              "鱼类和海带",
+              "水下挖掘速度翻倍，配餐提高至五倍"
+            ],
+            [
+              "青桃",
+              "面包和糕点",
+              "跳跃提升 I 持续 10 秒，配餐共 20 秒"
+            ],
+            [
+              "蜜橙",
+              "熟肉",
+              "抗火 8 秒，配餐共 16 秒"
+            ],
+            [
+              "蜜桃",
+              "甜点和蜂蜜",
+              "缓降 10 秒，配餐共 20 秒"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "各档酒效与酿造时间",
+          "items": [
+            {
+              "item": "cvera:bottle/wine/dewberry_ale/young",
+              "label": "标准",
+              "target": "cvera:bottle_wine_dewberry_ale_young#overview"
+            },
+            {
+              "item": "cvera:bottle/wine/dewberry_ale/aged",
+              "label": "佳品",
+              "target": "cvera:bottle_wine_dewberry_ale_aged#overview"
+            },
+            {
+              "item": "cvera:bottle/wine/dewberry_ale/reserve",
+              "label": "典藏",
+              "target": "cvera:bottle_wine_dewberry_ale_reserve#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关条目",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;酿造指南>",
+            "§<link;cvera:brewing_flavors#overview;风味选育与采收>",
+            "§<link;cvera:brewing_barrels#overview;封桶、陈酿与蒸馏>",
+            "§<link;cvera:brewing_pairings#overview;餐酒搭配与风味效果>"
+          ]
+        }
+      ]
+    }
+  ]
+}

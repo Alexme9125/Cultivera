@@ -1,0 +1,26 @@
+{
+  "id": "waxy_corn_cake",
+  "category": "kitchen",
+  "order": 323,
+  "title": "糯玉米糕",
+  "summary": "在营火上烤熟的糯玉米糕。",
+  "icon": "cvera:waxy_corn_cake",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:waxy_corn_cake"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一份§<link;cvera:waxy_batter#overview;糯玉米糕糊>放在营火上烤熟。吃一块恢复 6 点饱食度和 6 点饱和度。"
+        }
+      ]
+    }
+  ]
+}

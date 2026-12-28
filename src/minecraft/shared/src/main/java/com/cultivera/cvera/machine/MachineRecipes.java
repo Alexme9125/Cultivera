@@ -145,6 +145,7 @@ public final class MachineRecipes {
     private static MachineStatus hint(String name) {
         if (name == null) return MachineStatus.IDLE;
         return switch (name) {
+            case "ready" -> MachineStatus.READY;
             case "need_water" -> MachineStatus.NEED_WATER;
             case "need_boost" -> MachineStatus.NEED_BOOST;
             case "need_oil" -> MachineStatus.NEED_OIL;
@@ -356,7 +357,12 @@ public final class MachineRecipes {
         var produced = new ArrayList<Profiles.Fluid>();
         p.fills.forEach(f -> produced.add(new Profiles.Fluid(f.id(), f.mb())));
         if (!p.vintages.isEmpty())
-            produced.add(new Profiles.Fluid(p.vintages.get(0), 1000 * in.batches()));
+            products =
+                    java.util.List.of(
+                            new Profiles.Ingredient(
+                                    Catalogs.active().vintageItem(p.vintages.get(0)),
+                                    4 * in.batches(),
+                                    false));
         return new Profiles.Process(
                 p.id,
                 "cvera:" + in.layout().path(),

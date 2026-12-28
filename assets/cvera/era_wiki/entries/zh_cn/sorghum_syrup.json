@@ -1,0 +1,26 @@
+{
+  "id": "sorghum_syrup",
+  "category": "kitchen",
+  "order": 321,
+  "title": "蜜秆粱糖浆",
+  "summary": "将蜜秆粱的甜汁熬浓，可用来调制果饮。",
+  "icon": "cvera:sorghum_syrup",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:sorghum_syrup"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将 500 mB §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;蜜秆粱甜汁>送入§<link;mhera:chemical_reaction_pool#overview;化学反应池>，耗时 8 秒，消耗 2,560 FE。把所得的一份糖浆和 250 mB §<link;cvera:bottle_juice_cvera_dewberry#overview;青露果汁>送回反应池，就能调成§<link;cvera:bottle_juice_cvera_dewberry_punch#overview;瓶装蜜露果饮>。"
+        }
+      ]
+    }
+  ]
+}

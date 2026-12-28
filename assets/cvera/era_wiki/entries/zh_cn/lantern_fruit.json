@@ -1,0 +1,35 @@
+{
+  "id": "lantern_fruit",
+  "category": "production",
+  "order": 21,
+  "title": "灯笼果",
+  "summary": "会发光的果实，可以直接吃。",
+  "icon": "cvera:lantern_fruit",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:lantern_fruit",
+    "cvera:lantern_fruit_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "想把果实挂起来照明，等植株成熟时用剪刀取下整枝§<link;cvera:hanging_lantern_fruit#overview;灯笼果串>。已经摘下的散果不能再拼回去。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留热带果香或蜜香。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#light;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
+        }
+      ]
+    }
+  ]
+}

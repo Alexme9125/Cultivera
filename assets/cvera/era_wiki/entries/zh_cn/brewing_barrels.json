@@ -1,0 +1,148 @@
+{
+  "id": "brewing_barrels",
+  "category": "cellar_guides",
+  "order": 1002,
+  "title": "封桶、陈酿与蒸馏",
+  "summary": "每批备齐 4 个玻璃瓶、1,000 mB 水和配方原料。开阀时只结算已经完成的轮次。",
+  "icon": "cvera:iron_barrel",
+  "tags": [
+    "酿造指南",
+    "提前开阀",
+    "冷浸",
+    "中止",
+    "目标品质",
+    "蒸馏机",
+    "铁皮酒桶"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "先选品质和批数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:barrel#overview;酒桶>一次酿一批，§<link;cvera:iron_barrel#overview;铁皮酒桶>可同时酿同一配方的 1 至 4 批。四批红葡萄酒共需 16 串葡萄、16 个玻璃瓶和 4,000 mB 水。要加木片，四批需要 4 份同种烘烤木片。"
+        },
+        {
+          "type": "paragraph",
+          "text": "两种酒桶都不耗电。下表列出从封桶算起的累计时间（分:秒）和基础酒效时长。铁皮酒桶增加批数不增加耗时。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "品质与酒效",
+            "酒桶",
+            "铁皮酒桶"
+          ],
+          "rows": [
+            [
+              "标准 · 30 秒",
+              "5:00",
+              "3:45"
+            ],
+            [
+              "佳品 · 45 秒",
+              "10:00",
+              "7:30"
+            ],
+            [
+              "典藏 · 60 秒",
+              "15:00",
+              "11:15"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "title": "提前开阀会得到什么",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "原料到齐后自动封桶。达到目标品质会自动装瓶。以木桶酿典藏为例，第 8 分钟开阀取标准，第 12 分钟开阀取佳品。想继续陈酿，要在开阀前决定。"
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "首轮未满",
+          "text": "中止只退玻璃瓶。已投入的水、原料和木片或冰都会损失。"
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "原酿、冷浸或木片熟成",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "工艺槽留空也能酿到典藏。每批加 1 块冰做冷浸，单饮即可获得配餐加成，风味时长减半，基础酒效时长不变。冷浸和木片共用同一格，只能选一种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "使用烘烤木片时，第二轮才有桶香。第三轮时木片与原料风味相配，必定酿出对应的复合香型。查阅§<link;cvera:brewing_casks#overview;烘烤木片与复合香型>选择木材。"
+        }
+      ]
+    },
+    {
+      "id": "distilling",
+      "title": "四瓶原料蒸成两瓶烈酒",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:distiller#overview;蒸馏机>每次收 4 瓶同种、同品质、同风味和同工艺的原酒或酒醪，退回 2 个空瓶。两瓶烈酒继承品质、风味和桶香。每次消耗 6,400 FE，耗时 200 刻。酒醪不能直接喝。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原酒或酒醪",
+            "蒸馏成品"
+          ],
+          "rows": [
+            [
+              "瓶装高粱酒醪（标准）",
+              "高粱烧（标准）"
+            ],
+            [
+              "瓶装玉米酒醪（标准）",
+              "玉米威士忌（标准）"
+            ],
+            [
+              "红葡萄酒（标准）",
+              "葡萄白兰地（标准）"
+            ],
+            [
+              "蜜秆甜酒（标准）",
+              "蜜秆朗姆酒（标准）"
+            ],
+            [
+              "珍珠粟酒（标准）",
+              "珍珠粟烧（标准）"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "表中以标准品质为例。要做§<link;cvera:bottle_wine_brandy_reserve#overview;葡萄白兰地（典藏）>，先酿足 4 瓶§<link;cvera:bottle_wine_red_wine_reserve#overview;红葡萄酒（典藏）>。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关条目",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;酿造指南>",
+            "§<link;cvera:brewing_flavors#overview;风味选育与采收>",
+            "§<link;cvera:brewing_casks#overview;烘烤木片与复合香型>",
+            "§<link;cvera:brewing_ale#overview;青露白啤的四种合酿风味>",
+            "§<link;cvera:brewing_alcohol#overview;酒意与醒酒>"
+          ]
+        }
+      ]
+    }
+  ]
+}

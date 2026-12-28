@@ -40,7 +40,7 @@ interface JeiLayout extends mezz.jei.api.recipe.category.IRecipeCategory<Page> {
         for (boolean output : List.of(false, true)) {
             var parts = output ? page.outputs() : page.inputs();
             var fluids = output ? page.fills() : page.drains();
-            int x = output ? 115 : 3;
+            int x = output ? PageGeometry.outputX(page) + 1 : 3;
             int i = 0;
             for (var part : parts) {
                 var role = output ? RecipeIngredientRole.OUTPUT : RecipeIngredientRole.INPUT;

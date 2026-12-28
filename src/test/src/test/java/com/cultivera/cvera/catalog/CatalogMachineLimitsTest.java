@@ -137,14 +137,14 @@ class CatalogMachineLimitsTest {
     }
 
     @Test
-    void distillationNeedsPowerAndOnlyMashMustMatchBarrelVolume() throws IOException {
+    void distillationRequiresFourBottlesAndPoweredStill() throws IOException {
         var still = example("pear_still");
         still.addProperty("buff", "cvera:buff/brandy");
         still.addProperty("fe_per_tick", 0);
         assertThrows(IllegalArgumentException.class, () -> compile(still));
         still.addProperty("fe_per_tick", 1);
         still.addProperty("input_mb", 750);
-        assertEquals(750, compile(still).stills().get("orchard:pear_wine/young").inputMb());
+        assertThrows(IllegalArgumentException.class, () -> compile(still));
         still.addProperty("id", "cvera:wine/corn_whiskey");
         assertThrows(IllegalArgumentException.class, () -> compile(still));
         still.addProperty("input_mb", 1000);

@@ -12,6 +12,9 @@ import threading
 import time
 import zipfile
 
+from advancements import available
+from catalog_data import FOUNDERS, HYBRIDS, INDUSTRIAL_FLUIDS, SPECIAL_HARVESTS
+
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {
     "1.19.2": ("forge", "1.19.2-43.5.0", "1.2.4"),
@@ -20,6 +23,43 @@ TARGETS = {
     "26.1.2": ("neoforge", "26.1.2.128", None),
     "26.2": ("neoforge", "26.2.0.95", None),
 }
+
+
+def check_advancements(archive, mc, loader, folder):
+    prefix = f"data/cvera/{folder}/"
+    entries = {key[len(prefix):-5]: json.loads(archive.read(key)) for key in archive.namelist()
+               if key.startswith(prefix) and key.endswith(".json")}
+    modern = mc.startswith("26.")
+    wanted = available(modern)
+    assert len(entries) == (22 if modern else 25) and entries.keys() == {n.key for n in wanted}, mc
+    labels = [json.loads(archive.read(f"assets/cvera/lang/{locale}.json")) for locale in ("zh_cn", "en_us")]
+    challenge = {n.key for n in wanted if n.frame == "challenge" and n.xp}
+    assert challenge == {"field/full_row", "field/herbarium", "brew/flights", "brew/cellar_book", "industry/dry"}
+    assert sum(n.xp for n in wanted) == 690
+    for n in wanted:
+        row = entries[n.key]
+        display = row["display"]
+        assert row.get("parent", "") == ("cvera:" + n.parent if n.parent else ""), n.key
+        assert display["frame"] == n.frame and row.get("rewards", {}).get("experience", 0) == n.xp
+        icon = display["icon"]["item" if loader == "forge" else "id"]
+        assert icon == (n.icon if ":" in n.icon else "cvera:" + n.icon)
+        if icon.startswith("cvera:"):
+            model = "items" if modern else "models/item"
+            assert f"assets/cvera/{model}/{n.icon}.json" in archive.namelist(), icon
+        for part, expected in (("title", n.title), ("description", n.description)):
+            key = display[part]["translate"]
+            assert tuple(table[key] for table in labels) == expected, (mc, key)
+        criteria = row["criteria"]
+        assert row["requirements"] == [[key] for key in criteria], n.key
+        if n.criteria:
+            assert criteria == {key: {"trigger": "minecraft:impossible"} for key in n.criteria}, n.key
+        else:
+            assert all(c["trigger"] == "minecraft:inventory_changed" for c in criteria.values())
+        gate = row.get("conditions" if loader == "forge" else "neoforge:conditions", [])
+        assert gate == ([{"type": loader + ":mod_loaded", "modid": n.requires}] if n.requires else []), n.key
+    unlock = entries["root"]["criteria"]["seed"]["conditions"]["items"][0]["items"]
+    assert {"cvera:barrel", "cvera:iron_barrel", "cvera:industrial_brewer", "cvera:pollination_brush",
+            "cvera:silk_brush"} <= set(unlock)
 
 
 def inspect(mc):
@@ -32,7 +72,17 @@ def inspect(mc):
                        p.startswith(("assets/cvera/models/item/ethanol_", "assets/cvera/blockstates/ethanol.",
                                      "assets/cvera/textures/block/liquid/ethanol_")) for p in names)
         for lang in ("en_us", "zh_cn"):
-            page = archive.read(f"assets/cvera/era_wiki/entries/{lang}/rectifier.json")
+            wiki = "assets/cvera/era_wiki"
+            assert f"{wiki}/bridges/{lang}/cultivera_fields.json" in names
+            for guide in ("field_breeding", "field_pollination", "field_crosses", "field_selection",
+                          "field_seed_farm", "field_harvest", "brewing_guide", "brewing_barrels",
+                          "brewing_flavors", "brewing_casks", "brewing_ale", "brewing_pairings",
+                          "brewing_alcohol", "brewing_industrial", *INDUSTRIAL_FLUIDS):
+                article = json.loads(archive.read(f"{wiki}/entries/{lang}/{guide}.json"))
+                assert article["id"] == guide and article["sections"]
+                expected = ["cvera:" + guide] if guide in INDUSTRIAL_FLUIDS else []
+                assert article["item_bindings"] == expected
+            page = archive.read(f"{wiki}/entries/{lang}/rectifier.json")
             assert b"mhera:ethanol#overview" in page and b"cvera:ethanol" not in page
         assert archive.testzip() is None and len(names) == len(set(names))
         for key in (
@@ -90,6 +140,7 @@ def inspect(mc):
             probe[key].replace(".", "/") + ".class" in names for key in ("common", "client")
         )
         folder = "advancements" if loader == "forge" else "advancement"
+        check_advancements(archive, mc, loader, folder)
         root = json.loads(archive.read(f"data/cvera/{folder}/root.json"))
         # Minecraft also uses the root advancement's title for the tab.
         title = root["display"]["title"]["translate"]
@@ -145,8 +196,56 @@ def inspect(mc):
             raise ValueError("Incorrect class file level")
         prefix = "data/cvera/recipe/" if loader == "neoforge" else "data/cvera/recipes/"
 
+        catalog = json.loads(archive.read("cvera/catalog.json"))
+        ids = {r["id"] for r in catalog["profiles"]}
+        assert {r["id"].removeprefix("cvera:crop/") for r in catalog["profiles"] if r["kind"] == "crop"} == FOUNDERS | HYBRIDS
+        assert "cvera:press/juicy_grape" in ids
+        for recipe in ("late_harvest_wine", "aromatic_beer", "fruit_beer"):
+            assert "cvera:wine/" + recipe in ids
+        texts = {
+            locale: json.loads(archive.read(f"assets/cvera/lang/{locale}.json"))
+            for locale in ("en_us", "zh_cn")
+        }
+        for species in FOUNDERS | HYBRIDS:
+            entry = f"data/cvera/mhera_crops/species/{species}.json"
+            crop = json.loads(archive.read(entry))
+            assert crop["harvest"]["gain_step"] == 8
+            assert crop["stages"] == len(crop["appearance"]["textures"]) == 8
+            for texture in crop["appearance"]["textures"]:
+                namespace, sprite = texture.split(":", 1)
+                assert f"assets/{namespace}/textures/{sprite}.png" in names
+            for locale, labels in texts.items():
+                assert labels[crop["name_key"]]
+                for form in (1, 2):
+                    assert labels[f"crop.cvera.{species}.form.{form}"]
+                assert f"assets/cvera/era_wiki/entries/{locale}/{species}.json" in names
+            assert f"assets/cvera/blockstates/{species}_crop.json" in names
+            assert (f"data/cvera/worldgen/placed_feature/wild_{species}.json" in names) == (species in FOUNDERS)
+        samples = {r["input"] for r in catalog["profiles"] if r["kind"] == "sample"}
+        assert "mhera:crop_seed_bag" not in samples
+        assert set(catalog["chamber_samples"]) == {k for k in samples if k.startswith("cvera:")}
+        for harvest in HYBRIDS | SPECIAL_HARVESTS:
+            for locale in texts:
+                assert f"assets/cvera/era_wiki/entries/{locale}/{harvest}.json" in names
+            assert "cvera:" + harvest not in samples
+            assert "cvera:" + harvest + "_seeds" not in samples
+            assert f"assets/cvera/models/item/{harvest}.json" in names
+            if not fd:
+                assert f"assets/cvera/items/{harvest}.json" in names
+        for key in ("pollination_brush", "silk_brush", "seed_tape", "millet_grain",
+                    "pumpkin_millet_mix", "waxy_batter", "waxy_corn_cake", "popcorn"):
+            recipe = json.loads(archive.read(prefix + key + ".json"))
+            assert "farmersdelight" not in str(recipe)
+        visuals = json.loads(archive.read("cvera/fluid_visuals.json"))
+        assert not any(k.startswith(("mash/", "wine/")) for k in visuals)
+        assert {"industrial_fruit_wine","industrial_grain_wine","industrial_molasses_wine","industrial_spirit"} <= set(visuals)
+        assert prefix+"toasted_cherry_chips_smoking.json" in names
+        cherry=archive.read(prefix+"cherry_chips.json")
+        assert (b"minecraft:cherry_log" in cherry) == (mc!="1.19.2")
+        assert (b"minecraft:pink_tulip" in cherry) == (mc=="1.19.2")
+        assert prefix+"toasted_oak_chips_smelting.json" in names
         machines = json.loads(archive.read("cvera_layouts.json"))
-        if len(machines) != 14:
+        if len(machines) != 15:
             raise ValueError("Machine layout count")
         for part in ("KitchenMotion", "KitchenFrame", "KitchenRenderer"):
             assert f"com/cultivera/cvera/machine/{part}.class" in names
@@ -260,7 +359,7 @@ def inspect(mc):
         # data scanner must never see a second copy of the same recipe.
         folder = "data/cvera/chemical_reaction/"
         farmer = {"corn_beef", "grape_roll", "knead_wheat", "tomato_noodles", "tomato_sauce"}
-        bundled = {folder + name + ".json" for name in farmer | {"knead_sorghum"}}
+        bundled = {folder + name + ".json" for name in farmer | {"knead_sorghum", "sorghum_syrup", "dewberry_punch"}}
         assert {s for s in names if s.startswith(folder) and s.endswith(".json")} == bundled
         for entry in bundled | {"cvera/knead_cookery.json"}:
             recipe = json.loads(archive.read(entry))
@@ -290,6 +389,12 @@ def launch(opts):
     if opts.processes:
         import packaged_lines
     mods = inspect(mc)
+    if opts.wikiera:
+        loader = TARGETS[mc][0]
+        wiki = ROOT.parent / "WikiEra/src" / loader / mc / "build/libs" / f"wikiera-{loader}-{mc}-4.1.0.jar"
+        if not wiki.is_file():
+            raise FileNotFoundError(wiki)
+        mods.append(wiki)
     if opts.inspect:
         return
     if (
@@ -343,9 +448,9 @@ def launch(opts):
     text = []
     expected = (40 if kitchen else 33) if mc == "1.19.2" else (42 if kitchen else 35)
     counts = (
-        "45 cans, 80 meal fluids and 24 wine grades"
+        "45 cans, 88 meal fluids and 57 wine grades"
         if kitchen
-        else "27 cans, 49 meal fluids and 21 wine grades"
+        else "27 cans, 57 meal fluids and 54 wine grades"
     )
     action = 0
     end = time.monotonic() + 220
@@ -385,8 +490,8 @@ def launch(opts):
                     and action == 3
                     and "[Server] CVERA_PRODUCTION_READY" in line
                 ):
-                    # The longest batch takes 300 actual game ticks. Do not accelerate it.
-                    time.sleep(19)
+                    # The longest batch takes 480 actual game ticks. Do not accelerate it.
+                    time.sleep(28)
                     packaged_lines.check(mc, send, kitchen)
                 elif opts.processes and "[Server] CVERA_PRODUCTION_FINISHED" in line:
                     send("stop")
@@ -452,5 +557,6 @@ if __name__ == "__main__":
         help="Run live processing fixtures in the disposable world",
     )
     p.add_argument("--inspect", action="store_true")
+    p.add_argument("--wikiera", action="store_true", help="Include the matching local Wikiera build")
     p.add_argument("--omit", choices=["farmersdelight", "mhera"])
     launch(p.parse_args())

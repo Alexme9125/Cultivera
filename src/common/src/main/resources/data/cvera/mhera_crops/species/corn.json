@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "stages": 8,
+  "tier": 1,
+  "seeds": [
+    "cvera:corn_kernels"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:flavor",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps",
+    "mhera:flavor_steps"
+  ],
+  "scan_levels": 4,
+  "weed": false,
+  "tier_pool": false,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "cvera:corn",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true,
+    "products": [
+      "cvera:waxy_corn",
+      "cvera:popping_corn"
+    ],
+    "gain_step": 8
+  },
+  "name_key": "block.cvera.corn_crop",
+  "appearance": {
+    "textures": [
+      "cvera:block/corn_crop_0",
+      "cvera:block/corn_crop_1",
+      "cvera:block/corn_crop_2",
+      "cvera:block/corn_crop_3",
+      "cvera:block/corn_crop_4",
+      "cvera:block/corn_crop_5",
+      "cvera:block/corn_crop_6",
+      "cvera:block/corn_crop_7"
+    ]
+  }
+}

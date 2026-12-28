@@ -1,0 +1,35 @@
+{
+  "id": "dewberry",
+  "category": "production",
+  "order": 17,
+  "title": "Dewberry",
+  "summary": "A soft green berry to eat fresh, press or blend.",
+  "icon": "cvera:dewberry",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:dewberry",
+    "cvera:dewberry_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Press two portions for 250 mB of §<link;cvera:bottle_juice_cvera_dewberry#overview;dewberry juice> and add §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup> to make §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch>. For §<link;cvera:bottle_sauce_cvera_dewberry#overview;dewberry purée>, use the Purée mode of the §<link;cvera:food_processor#overview;Food Processor>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for tart or fresh notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#vines;Show parents and site> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
+        }
+      ]
+    }
+  ]
+}

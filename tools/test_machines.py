@@ -1,12 +1,14 @@
 """Run the live network and machine extension fixtures, or capture a disposable client."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import uuid
+import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = {
@@ -17,6 +19,35 @@ VERSIONS = {
 
 
 STANDALONE = {**VERSIONS, "26.1.2": ("neoforge", 4790), "26.2": ("neoforge", 4903)}
+
+
+def verify_advancement_save(home, ecolera):
+    """Compare the integrated server's saved criteria against the 1.21.1 test inputs."""
+    from advancements import MILESTONES
+
+    entries = list(home.glob("saves/CveraProgress-*/advancements/*.json"))
+    if len(entries) != 1:
+        raise ValueError(f"Expected one advancement record in the disposable world, got {entries}")
+    saved = json.loads(entries[0].read_text(encoding="utf-8"))
+    expected = {
+        "cvera:" + n.key: set(n.criteria)
+        for n in MILESTONES
+        if n.key.startswith(("field/", "brew/", "industry/")) and (not n.requires or ecolera)
+    }
+    prefix = "data/mhera/advancement/industry/crops/"
+    version = next(line.split("=", 1)[1].strip() for line in (ROOT / "gradle.properties").read_text().splitlines()
+                   if line.startswith("mhera_version="))
+    with zipfile.ZipFile(ROOT / ".deps" / f"mhera-neoforge-1.21.1-{version}.jar") as jar:
+        for key in jar.namelist():
+            if key.startswith(prefix) and key.endswith(".json"):
+                expected["mhera:industry/crops/" + Path(key).stem] = set(json.loads(jar.read(key))["criteria"])
+    if len(expected) != 26 + int(ecolera) or ("cvera:industry/culture" in saved) != ecolera:
+        raise ValueError("Wrong set of advancements for the installed mods")
+    for key, criteria in expected.items():
+        record = saved.get(key, {})
+        if not record.get("done") or set(record.get("criteria", {})) != criteria:
+            raise ValueError(f"Missing or incomplete saved advancement {key}")
+    print(f"Verified {len(expected)} saved advancements and {sum(map(len, expected.values()))} criteria")
 
 
 def diagnostics(text, mc, cookery, viewer):
@@ -67,7 +98,7 @@ def diagnostics(text, mc, cookery, viewer):
     return errors
 
 
-def run(mc, capture, language, standalone=False, cookery=None, viewer=None):
+def run(mc, capture, language, standalone=False, cookery=None, viewer=None, fields=False, ecolera=False, advancements=False):
     loader, data_version = STANDALONE[mc]
     token = uuid.uuid4().hex[:12]
     folder = ROOT / "build" / "machine-qa" / token
@@ -103,6 +134,14 @@ def run(mc, capture, language, standalone=False, cookery=None, viewer=None):
     env = dict(os.environ)
     if standalone:
         launch.append("-Pcvera.omit=farmersdelight")
+    if ecolera:
+        version = next(line.split("=",1)[1].strip() for line in (ROOT/"gradle.properties").read_text().splitlines() if line.startswith("mhera_version="))
+        jar = ROOT.parent/"Ecolera/src"/loader/mc/"build/libs"/f"ecera-{loader}-{mc}-{version}.jar"
+        if not jar.is_file():
+            raise FileNotFoundError(jar)
+        launch.append("-Pcvera.ecolera=" + str(jar))
+        logs = logs / "ecolera"
+        logs.mkdir(exist_ok=True)
     if cookery:
         from optional_dependencies import obtain
 
@@ -118,12 +157,22 @@ def run(mc, capture, language, standalone=False, cookery=None, viewer=None):
         logs = logs / viewer
         logs.mkdir(parents=True, exist_ok=True)
     if capture:
-        env["CVERA_BASE_CAPTURE" if standalone else "CVERA_CAPTURE"] = "1"
+        if advancements:
+            env["CVERA_ADVANCEMENT_CAPTURE"] = "1"
+            logs = logs / "advancements"
+            logs.mkdir(exist_ok=True)
+        else:
+            env["CVERA_BASE_CAPTURE" if standalone else "CVERA_CAPTURE"] = "1"
+        if fields:
+            env["CVERA_FIELD_CAPTURE"] = "1"
         launch.append("-Pcvera.capture=true")
         if mc == "26.2":
             # The paired host uses logoFile. Keep its warning in the log without
             # blocking this unattended disposable client on the warning dialog.
             (home / "config").mkdir()
+            # The 26.2 splash can poll keyboard events before the client has a
+            # framerate tracker. Disable only that window in the temporary fixture.
+            (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
             (home / "config/neoforge-client.toml").write_text(
                 "showLoadWarnings = false\n"
             )
@@ -158,7 +207,7 @@ def run(mc, capture, language, standalone=False, cookery=None, viewer=None):
             print(line, flush=True)
     expected = (
         [
-            "CVERA CAPTURE OK 14",
+            "CVERA CAPTURE OK 15",
             "CVERA CAPTURE client control acknowledged",
             "CVERA PRESET CLIENT OK",
         ]
@@ -172,10 +221,23 @@ def run(mc, capture, language, standalone=False, cookery=None, viewer=None):
             else ["CVERA BASE OK", "required tests passed"]
         )
         expected.append(
-            "48 cans, 88 meal fluids" if cookery else "27 cans, 49 meal fluids"
+            "48 cans, 96 meal fluids" if cookery else "27 cans, 57 meal fluids"
         )
         if not cookery and not capture:
-            expected.append("CVERA BASE OK 49")
+            expected.append("CVERA BASE OK 57")
+    if advancements:
+        expected = ["CVERA ADVANCEMENT CLIENT OK native tabs", "CVERA FRAME PROGRESS OK",
+                    "CVERA WINE PROGRESS OK", "CVERA BREWER PROGRESS OK"]
+    if fields:
+        expected.append("CVERA FIELD CLIENT OK 13 crops")
+    if standalone and not capture:
+        expected.append("CVERA BREEDING KITCHEN OK")
+        expected.extend(["CVERA CELLAR OK", "CVERA FLAVORS OK 19", "CVERA WINE OK",
+                         "CVERA JOURNAL OK 13"])
+        expected.extend(["CVERA FIELD OK 13 crops", "CVERA FRAME PROGRESS OK 33",
+                         "CVERA WINE PROGRESS OK 19 paired blends, 4 ale flavors, 2 field criteria",
+                         "CVERA BREWER PROGRESS OK", "CVERA PROGRESS OK field, frame, and cellar",
+                         "CVERA RESPAWN OK 41"])
     if standalone or cookery:
         errors = diagnostics(text, mc, cookery, viewer)
         if errors:
@@ -198,8 +260,13 @@ def run(mc, capture, language, standalone=False, cookery=None, viewer=None):
             if standalone
             else list((home / "screenshots/cvera").glob("*.png"))
         )
+        if advancements:
+            verify_advancement_save(home, ecolera)
+            shots = [home / "screenshots" / (name + ".png") for name in ("machinera", "cultivera", "upper", "lower")]
+        if fields:
+            shots.append(home / "screenshots/field.png")
         if (
-            len(shots) != (1 if standalone else 15)
+            len(shots) != (4 if advancements else 2 if fields else 1 if standalone else 16)
             or any(not p.is_file() for p in shots)
             or any(p.stat().st_size < 1024 for p in shots)
         ):
@@ -224,10 +291,19 @@ if __name__ == "__main__":
         action="store_true",
         help="Omit Farmer's Delight and run the independent five-target fixtures",
     )
+    parser.add_argument("--fields", action="store_true", help="Also capture a synchronized field in a disposable base client")
+    parser.add_argument("--advancements", action="store_true", help="Capture the two native tabs on 1.21.1")
     parser.add_argument("--mc", choices=STANDALONE)
+    parser.add_argument("--ecolera", action="store_true", help="Load Ecolera and enable the culture tank")
     parser.add_argument("--cookery", choices=["1.7", "1.8"])
     parser.add_argument("--viewer", choices=["jei", "emi"])
     args = parser.parse_args()
+    if args.advancements:
+        if args.fields or args.mc not in (None, "1.21.1"):
+            parser.error("Advancement captures use a dedicated 1.21.1 test world")
+        args.mc = "1.21.1"
+    if args.fields or args.advancements:
+        args.client = args.standalone = True
     if args.viewer and not args.client:
         parser.error("--viewer needs --client")
     if args.cookery and args.mc not in ("1.20.1", "1.21.1"):
@@ -236,7 +312,7 @@ if __name__ == "__main__":
         args.standalone = True
     selected = [args.mc] if args.mc else (STANDALONE if args.standalone else VERSIONS)
     passed = [
-        run(mc, args.client, args.language, args.standalone, args.cookery, args.viewer)
+        run(mc, args.client, args.language, args.standalone, args.cookery, args.viewer, args.fields, args.ecolera, args.advancements)
         for mc in selected
     ]
     sys.exit(0 if all(passed) else 1)

@@ -1,0 +1,37 @@
+{
+  "id": "pumpkin_millet_mix",
+  "category": "kitchen",
+  "order": 320,
+  "title": "Pumpkin Millet Mix",
+  "summary": "A single batch of millet and pumpkin, ready to cook.",
+  "icon": "cvera:pumpkin_millet_mix",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:pumpkin_millet_mix"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine one portion with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two servings of §<link;cvera:bowl_pumpkin_millet_porridge#overview;Pumpkin Millet Porridge>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:pumpkin_millet_mix",
+          "title": "Pumpkin Millet Mix"
+        }
+      ]
+    }
+  ]
+}

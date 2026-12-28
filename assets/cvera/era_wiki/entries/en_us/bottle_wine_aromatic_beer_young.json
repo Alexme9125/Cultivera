@@ -1,0 +1,63 @@
+{
+  "id": "bottle_wine_aromatic_beer_young",
+  "category": "wine",
+  "order": 840,
+  "title": "Standard Aromatic Beer",
+  "summary": "Drinking this grants +10% attack speed and +5% movement speed for 30 seconds.",
+  "icon": "cvera:bottle/wine/aromatic_beer/young",
+  "tags": [
+    "Wines and spirits",
+    "Standard",
+    "Wheat",
+    "Aromatic Hops"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/aromatic_beer/young"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Brewing one batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 3 Wheat, 1 §<link;cvera:aromatic_hops#overview;Aromatic Hops>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Standard and ferment for 1 round. A §<link;cvera:barrel#overview;Barrel> takes 6,000 ticks (5 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 4,500 ticks (3 minutes 45 seconds)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The barrel fills four bottles at the selected grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each bottle adds 1 alcohol point and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair herbal notes with §<link;cvera:toasted_spruce_chips#overview;Toasted Spruce Chips>. New Poison and Hunger effects last 25% less, or 50% less with food. Pairs with vegetables."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair spiced notes with §<link;cvera:toasted_crimson_chips#overview;Toasted Crimson Chips>. Attack speed +5%, or +10% with food. Pairs with cooked meat."
+        },
+        {
+          "type": "paragraph",
+          "text": "This drink also comes in §<link;cvera:bottle_wine_aromatic_beer_aged#overview;Premium Aromatic Beer> and §<link;cvera:bottle_wine_aromatic_beer_reserve#overview;Reserve Aromatic Beer>."
+        }
+      ]
+    }
+  ]
+}

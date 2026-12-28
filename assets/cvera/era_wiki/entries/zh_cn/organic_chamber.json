@@ -23,6 +23,14 @@
         {
           "type": "paragraph",
           "text": "以§<link;cvera:grape#overview;葡萄>为例，每轮耗时 300 刻（15 秒），普通批次耗电 19,200 FE，增效批次耗电 57,600 FE。界面里有三档模式可选。“自动”模式会在开工时判断增效液够不够，中途补充只会从下一批生效；“不增效”只用水运行普通批次，“等待增效”则会等到增效液凑够 100 mB 再开始。"
+        },
+        {
+          "type": "paragraph",
+          "text": "培育仓能复制野外五种基础作物的普通种源和收成。杂交作物、品系专用食材和种子袋需要靠育种和制种补充。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_seed_farm#overview;查看田间操作> · §<link;cvera:field_breeding#overview;田间杂交>"
         }
       ]
     },

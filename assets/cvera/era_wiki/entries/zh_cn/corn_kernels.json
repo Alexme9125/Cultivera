@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:corn_kernels"
+    "cvera:corn_kernels",
+    "cvera:wild_corn"
   ],
   "sections": [
     {
@@ -23,6 +24,10 @@
         {
           "type": "paragraph",
           "text": "玉米种在耕地上，长到第 4 阶段后会变成两格高的作物。如果正上方有方块挡住，植株就会卡在第 3 阶段不再继续长。成熟后收割一株，能拿到 1 到 2 根§<link;cvera:corn#overview;玉米>和 1 到 2 粒玉米粒。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_seed_farm#overview;繁殖与播种>"
         }
       ]
     },

@@ -1,0 +1,79 @@
+{
+  "id": "industrial_molasses_wine",
+  "category": "cellar_guides",
+  "order": 1011,
+  "title": "Industrial Molasses Wine",
+  "summary": "An industrial brew. Each 1,000 mB yields 320 mB of ethanol directly or 400 mB after concentration.",
+  "icon": "cvera:sorghum_syrup",
+  "tags": [
+    "Brewing guides",
+    "Industrial brew",
+    "Industrial Molasses Wine",
+    "industrial_molasses_wine",
+    "Sugar",
+    "Honey Sorghum",
+    "Sweet Sorghum Syrup"
+  ],
+  "item_bindings": [
+    "cvera:industrial_molasses_wine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choose one row per batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Feed the ingredients and 1,000 mB of water into the §<link;cvera:industrial_brewer#overview;Industrial Brewer>. With Ecolera, 50 mB of culture medium at the start increases the yield by 20%."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ingredients",
+            "Normal",
+            "With culture"
+          ],
+          "rows": [
+            [
+              "Sugar × 8",
+              "500 mB",
+              "600 mB"
+            ],
+            [
+              "Honey Sorghum × 8",
+              "1,000 mB",
+              "1,200 mB"
+            ],
+            [
+              "Sweet Sorghum Syrup × 1",
+              "1,000 mB",
+              "1,200 mB"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:honey_sorghum#overview;Honey Sorghum> · §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup>"
+        }
+      ]
+    },
+    {
+      "id": "rectify",
+      "title": "Rectification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Set the §<link;cvera:rectifier#overview;Rectifier> to Rectify. Every 80 ticks, 250 mB of brew yields 80 mB of §<link;mhera:ethanol#overview;Ethanol>. Any remainder stays in the tank."
+        },
+        {
+          "type": "paragraph",
+          "text": "To recover more ethanol, select Concentrate. In 480 ticks, 1,000 mB of brew yields 500 mB of §<link;cvera:industrial_spirit#overview;Industrial Spirit>. Feed this into a rectifier in Rectify mode."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;Industrial brewing and power>"
+        }
+      ]
+    }
+  ]
+}

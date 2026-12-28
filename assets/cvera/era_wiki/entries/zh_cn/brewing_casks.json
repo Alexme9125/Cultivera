@@ -1,0 +1,378 @@
+{
+  "id": "brewing_casks",
+  "category": "cellar_guides",
+  "order": 1004,
+  "title": "烘烤木片与复合香型",
+  "summary": "十种烘烤木片对应 19 种典藏组合。第二轮增加配餐选择，第三轮才形成复合香型。",
+  "icon": "cvera:toasted_oak_chips",
+  "tags": [
+    "酿造指南",
+    "木片",
+    "桶香",
+    "复合香型",
+    "香草木香",
+    "松脂香",
+    "清木香",
+    "热带木香",
+    "烟熏香",
+    "焦木香",
+    "咸鲜木香",
+    "樱花香",
+    "炽烈香",
+    "幽木香",
+    "春樱花香",
+    "香草蜜香",
+    "森林清香",
+    "烈焰辛香",
+    "海风清香",
+    "清泉果香",
+    "幽夜沉香",
+    "松雪清香",
+    "百果香",
+    "雨林蜜香",
+    "海盐柑香",
+    "白桃香",
+    "烟熏谷香",
+    "暖窖陈香",
+    "香草奶香",
+    "焦糖烘香",
+    "烟熏蜜香",
+    "新米清香",
+    "烤坚果香"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "先查原料风味，再选木片",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一根原木或菌柄合成 8 份木片，再用熔炉或烟熏炉烘烤。1.19.2 版可用 1 份§<link;cvera:birch_chips#overview;白桦木片>和 1 朵粉红色郁金香合成 1 份§<link;cvera:cherry_chips#overview;樱花木片>，仍需烘烤。"
+        },
+        {
+          "type": "paragraph",
+          "text": "封桶前每批放 1 份烘烤木片。满两轮后，即使没有形成复合香型，桶香也能让更多食物触发原料的配餐效果。满三轮时，下面列出的组合还会获得额外效果。"
+        },
+        {
+          "type": "paragraph",
+          "text": "例如，花香葡萄加§<link;cvera:toasted_cherry_chips#overview;烘烤樱花木片>，酿到佳品时可用水果或甜点配餐。酿到典藏会形成春樱花香，饮用后第 3 秒和第 6 秒还能各恢复 1 点生命。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_oak;香草木香> · §<link;cvera:brewing_casks#wood_spruce;松脂香> · §<link;cvera:brewing_casks#wood_birch;清木香> · §<link;cvera:brewing_casks#wood_jungle;热带木香> · §<link;cvera:brewing_casks#wood_acacia;烟熏香> · §<link;cvera:brewing_casks#wood_dark_oak;焦木香> · §<link;cvera:brewing_casks#wood_mangrove;咸鲜木香> · §<link;cvera:brewing_casks#wood_cherry;樱花香> · §<link;cvera:brewing_casks#wood_crimson;炽烈香> · §<link;cvera:brewing_casks#wood_warped;幽木香>"
+        }
+      ]
+    },
+    {
+      "id": "wood_oak",
+      "title": "香草木香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_oak_chips#overview;烘烤橡木片>可增加配餐选择，包括面包和糕点。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "蜜甜",
+              "香草蜜香",
+              "伤害吸收延长至 90 秒"
+            ],
+            [
+              "奶香",
+              "香草奶香",
+              "额外恢复 2 点饥饿值"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_spruce",
+      "title": "松脂香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_spruce_chips#overview;烘烤云杉木片>可增加配餐选择，包括鱼类和海带和菌菇。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "草本香",
+              "森林清香",
+              "同样缩短新获得的虚弱与缓慢效果"
+            ],
+            [
+              "清冽",
+              "松雪清香",
+              "疾跑消耗减少 25%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_birch",
+      "title": "清木香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_birch_chips#overview;烘烤白桦木片>可增加配餐选择，包括蔬菜和粥和米饭。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "清甜",
+              "清泉果香",
+              "水下氧气消耗减少 25%"
+            ],
+            [
+              "桃香",
+              "白桃香",
+              "用斧、锄和锹挖掘时额外提速 10%"
+            ],
+            [
+              "米香",
+              "新米清香",
+              "额外恢复 2 点饱和度"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_jungle",
+      "title": "热带木香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_jungle_chips#overview;烘烤丛林木片>可增加配餐选择，包括水果。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "热带果香",
+              "百果香",
+              "灯笼果酒的摔落减伤提高至 40%"
+            ],
+            [
+              "蜜香",
+              "雨林蜜香",
+              "缓降结束后 15 秒内，摔落伤害减半"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_acacia",
+      "title": "烟熏香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_acacia_chips#overview;烘烤金合欢木片>可增加配餐选择，包括熟肉。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "粮香",
+              "烟熏谷香",
+              "挖掘方块消耗减半"
+            ],
+            [
+              "蜜糖香",
+              "烟熏蜜香",
+              "疾跑时移速提高 5%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_dark_oak",
+      "title": "焦木香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_dark_oak_chips#overview;烘烤深色橡木片>可增加配餐选择，包括炖肉和汤。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "焦糖香",
+              "焦糖烘香",
+              "抗火时长增加一半，单饮 12 秒，配餐 24 秒"
+            ],
+            [
+              "坚果香",
+              "烤坚果香",
+              "潜行时击退抗性额外增加 0.15"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_mangrove",
+      "title": "咸鲜木香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_mangrove_chips#overview;烘烤红树木片>可增加配餐选择，包括鱼类和海带。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "青酸",
+              "海风清香",
+              "酒中水下呼吸生效时游泳速度额外提高 15%"
+            ],
+            [
+              "柑香",
+              "海盐柑香",
+              "受到的弹射物伤害减少 15%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_cherry",
+      "title": "樱花香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_cherry_chips#overview;烘烤樱花木片>可增加配餐选择，包括甜点和蜂蜜。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "花香",
+              "春樱花香",
+              "随后每 3 秒恢复 1 点生命，共两次"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_crimson",
+      "title": "炽烈香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_crimson_chips#overview;烘烤绯红菌柄片>可增加配餐选择，包括辛辣料理或熟猪排。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "辛香",
+              "烈焰辛香",
+              "对燃烧目标的近战伤害增加 1 点，每个目标每秒一次"
+            ],
+            [
+              "窖香",
+              "暖窖陈香",
+              "生命不到一半时击退抗性额外增加 0.2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_warped",
+      "title": "幽木香",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_warped_chips#overview;烘烤诡异菌柄片>可增加配餐选择，包括菌菇和发光浆果和紫颂果。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料风味",
+            "典藏香型",
+            "额外效果"
+          ],
+          "rows": [
+            [
+              "幽香",
+              "幽夜沉香",
+              "酒中夜视生效时潜行速度提高 25%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关条目",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;酿造指南>",
+            "§<link;cvera:brewing_flavors#overview;风味选育与采收>",
+            "§<link;cvera:brewing_barrels#overview;封桶、陈酿与蒸馏>",
+            "§<link;cvera:brewing_pairings#overview;餐酒搭配与风味效果>"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "bottle_juice_cvera_honey_sorghum",
+  "category": "juice",
+  "order": 552,
+  "title": "瓶装蜜秆粱甜汁",
+  "summary": "每瓶 250 mB，饮用后恢复 2 点饱食度和 1.2 点饱和度。",
+  "icon": "cvera:bottle/juice/cvera/honey_sorghum",
+  "tags": [
+    "果蔬汁",
+    "蜜秆粱",
+    "榨汁机"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/cvera/honey_sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把 2 份§<link;cvera:honey_sorghum#overview;蜜秆粱>放进§<link;cvera:juicer#overview;榨汁机>就能榨出 250 mB 蜜秆粱甜汁，正好够装一瓶，不需要加水。"
+        },
+        {
+          "type": "paragraph",
+          "text": "不装升级时，每批耗时 80 刻（4 秒），共消耗 1,280 FE。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把原液送进§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）即可灌装到玻璃瓶里，喝完会退回空玻璃瓶。也可以直接灌进§<link;cvera:meal_flask#overview;餐瓶>随身携带。"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "相关加工",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将 500 mB 甜汁送到§<link;mhera:chemical_reaction_pool#overview;化学反应池>，可熬成一份§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>。"
+        }
+      ]
+    }
+  ]
+}

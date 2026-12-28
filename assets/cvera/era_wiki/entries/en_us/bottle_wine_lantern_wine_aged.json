@@ -1,0 +1,62 @@
+{
+  "id": "bottle_wine_lantern_wine_aged",
+  "category": "wine",
+  "order": 853,
+  "title": "Premium Lantern Fruit Wine",
+  "summary": "Drinking this grants 20% less fall damage for 45 seconds.",
+  "icon": "cvera:bottle/wine/lantern_wine/aged",
+  "tags": [
+    "Wines and spirits",
+    "Premium",
+    "Lantern Fruit"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/lantern_wine/aged"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Brewing one batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 4 §<link;cvera:lantern_fruit#overview;Lantern Fruit>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The barrel fills four bottles at the selected grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each bottle adds 2 alcohol points and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair tropical notes with §<link;cvera:toasted_jungle_chips#overview;Toasted Jungle Chips>. Jump Boost I for 20 s, or II with food. Pairs with fruit."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair nectar notes with §<link;cvera:toasted_jungle_chips#overview;Toasted Jungle Chips>. Slow Falling for 10 s, or 20 s with food. Pairs with desserts and honey."
+        },
+        {
+          "type": "paragraph",
+          "text": "This drink also comes in §<link;cvera:bottle_wine_lantern_wine_young#overview;Standard Lantern Fruit Wine> and §<link;cvera:bottle_wine_lantern_wine_reserve#overview;Reserve Lantern Fruit Wine>."
+        }
+      ]
+    }
+  ]
+}

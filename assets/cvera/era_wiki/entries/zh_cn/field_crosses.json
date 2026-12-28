@@ -1,0 +1,104 @@
+{
+  "id": "field_crosses",
+  "category": "field_guides",
+  "order": 903,
+  "title": "田间杂交对照表",
+  "summary": "四组亲本各有两种结果。本页列出所有杂交条件，想自己试种可以先查人工授粉。",
+  "icon": "cvera:dewberry",
+  "tags": [
+    "田间杂交与选育",
+    "杂交配方",
+    "树叶棚",
+    "玻璃棚",
+    "底块"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "看母株的位置",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "以下四组亲本各有两种结果。底块放在紧贴耕地的正下方。棚顶在植株正上方一格，或中间留一格空气。普通玻璃块既能做棚顶，也能做底块，位置取决于亲本。"
+        }
+      ]
+    },
+    {
+      "id": "vines",
+      "title": "葡萄 × 啤酒花",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "两种藤蔓都能做母株。母株旁边的东、南、西、北任一格必须有木栅栏。平时能支撑藤蔓的绳索不能代替这段栅栏。"
+        },
+        {
+          "type": "paragraph",
+          "text": "树叶棚 → §<link;cvera:dewberry#overview;青露果> · §<link;cvera:dewberry_seeds#overview;青露果种子>"
+        },
+        {
+          "type": "paragraph",
+          "text": "玻璃棚 → §<link;cvera:golden_hops#overview;金香穗> · §<link;cvera:golden_hops_seeds#overview;金香穗种子>"
+        }
+      ]
+    },
+    {
+      "id": "grain",
+      "title": "玉米 × 高粱",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "玉米和高粱都能做母株。给高秆留出头顶一格，把底块放在母株的耕地下方。"
+        },
+        {
+          "type": "paragraph",
+          "text": "黏土块 → §<link;cvera:pearl_millet#overview;珍珠粟> · §<link;cvera:pearl_millet_seeds#overview;珍珠粟种子>"
+        },
+        {
+          "type": "paragraph",
+          "text": "砂岩 → §<link;cvera:honey_sorghum#overview;蜜秆粱> · §<link;cvera:honey_sorghum_seeds#overview;蜜秆粱种子>"
+        }
+      ]
+    },
+    {
+      "id": "fiber",
+      "title": "亚麻 × 机电纪元的亚麻",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "从作物架上成熟的§<link;mhera:crop_flax#overview;机电纪元的亚麻>采粉，再给普通田里的§<link;cvera:flax#overview;亚麻>授粉。看母株的底块。"
+        },
+        {
+          "type": "paragraph",
+          "text": "蜂蜜块 → §<link;cvera:honey_flax#overview;蜜绒麻> · §<link;cvera:honey_flax_seeds#overview;蜜绒麻种子>"
+        },
+        {
+          "type": "paragraph",
+          "text": "干草捆 → §<link;cvera:long_flax#overview;长缕麻> · §<link;cvera:long_flax_seeds#overview;长缕麻种子>"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "title": "葡萄 × 闪光作物",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "从作物架上成熟的§<link;mhera:crop_shining#overview;闪光作物>采粉，再给普通田里的§<link;cvera:grape#overview;葡萄>授粉。看母株的底块。"
+        },
+        {
+          "type": "paragraph",
+          "text": "玻璃 → §<link;cvera:lantern_fruit#overview;灯笼果> · §<link;cvera:lantern_fruit_seeds#overview;灯笼果种子>"
+        },
+        {
+          "type": "paragraph",
+          "text": "紫水晶块 → §<link;cvera:moon_grape#overview;月露葡萄> · §<link;cvera:moon_grape_seeds#overview;月露葡萄种子>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;返回田间杂交>"
+        }
+      ]
+    }
+  ]
+}

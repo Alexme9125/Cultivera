@@ -1,0 +1,52 @@
+{
+  "id": "toasted_birch_chips",
+  "category": "materials",
+  "order": 210,
+  "title": "Toasted Birch Chips",
+  "summary": "Adds a fresh wood finish at Premium or Reserve grade. Also pairs with vegetables and porridge and rice.",
+  "icon": "cvera:toasted_birch_chips",
+  "tags": [
+    "Materials and containers",
+    "Fresh wood",
+    "Spring fruit",
+    "White peach",
+    "Fresh rice"
+  ],
+  "item_bindings": [
+    "cvera:toasted_birch_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:birch_chips#overview;Birch Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_birch;Fresh wood> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Fresh notes from §<link;cvera:dewberry#overview;Dewberry> produce Spring fruit. Uses 25% less air underwater."
+        },
+        {
+          "type": "paragraph",
+          "text": "Peach notes from §<link;cvera:golden_hops#overview;Golden Hops> produce White peach. +10% mining speed with axes, hoes and shovels."
+        },
+        {
+          "type": "paragraph",
+          "text": "Rice notes from §<link;cvera:pearl_millet#overview;Pearl Millet> produce Fresh rice. Restores 2 more saturation."
+        }
+      ]
+    }
+  ]
+}

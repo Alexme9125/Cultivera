@@ -2,7 +2,7 @@
 
 Run after the normal dependencies are cached. Examples:
     python3 tools/test_viewers.py 1.20.1 both --wikiera --transfer
-    python3 tools/test_viewers.py 1.21.1 emi
+    python3 tools/test_viewers.py 1.21.1 both --wikiera --ecolera --language en_us
 
 JEI needs .deps/mezz_config-<Modrinth ID>.jar on 1.x and 26.1.2. The 26.2 pin bundles it.
 Use --mezz-config or --wikiera-jar to supply an external dependency without copying it.
@@ -73,6 +73,16 @@ def run(args, plugin):
     ]
     if args.standalone:
         command.append("-Pcvera.omit=farmersdelight")
+    if args.ecolera:
+        version = next(
+            line.split("=", 1)[1].strip()
+            for line in (ROOT / "gradle.properties").read_text().splitlines()
+            if line.startswith("mhera_version=")
+        )
+        medium = require(
+            ROOT.parent / f"Ecolera/src/{loader}/{mc}/build/libs/ecera-{loader}-{mc}-{version}.jar"
+        )
+        command.append(f"-Pcvera.ecolera={medium}")
     if plugin == "jei" and mezz:
         config = require(args.mezz_config or ROOT / ".deps" / f"mezz_config-{mezz}.jar")
         command.append(f"-Pcvera.mezz_config={config}")
@@ -98,6 +108,8 @@ def run(args, plugin):
         CVERA_VIEWER=plugin,
         CVERA_PACK=json.dumps({"pack": pack}),
         CVERA_WIKI=str(int(wiki)),
+        CVERA_ECOLERA=str(int(args.ecolera)),
+        CVERA_LANGUAGE=args.language,
         CVERA_TRANSFER=str(int(args.transfer)),
         CVERA_CLICK_X=str(x),
         CVERA_CLICK_Y=str(y),
@@ -122,9 +134,9 @@ def run(args, plugin):
     counts = [
         int(n) for n in re.findall(r"CVERA VIEWER \w+ round [012] matched (\d+) recipes", body)
     ]
-    initial = 80 if mc == "1.19.2" else 84
-    if args.standalone:
-        initial -= 14
+    samples = (40 if mc == "1.19.2" else 42) - (7 if args.standalone else 0)
+    methods = 3 if args.ecolera else 2
+    initial = samples * methods
     files = sorted((home / "screenshots/viewer").glob(f"{plugin}-*.png"))
     ok = (
         result.returncode == 0
@@ -136,7 +148,7 @@ def run(args, plugin):
         )
         and "NoClassDefFoundError: vectorwing/" not in body
         and f"CVERA VIEWER OK {plugin}" in body
-        and counts == [initial, initial - 2, initial]
+        and counts == [initial, initial - methods, initial]
         and (not args.transfer or f"CVERA TRANSFER OK {plugin}" in body)
         and (not wiki or body.count("CVERA WIKIERA OK") == 3)
         and len(files) == (5 if args.transfer else 3)
@@ -155,6 +167,8 @@ def run(args, plugin):
     summary = dict(
         viewer=plugin,
         minecraft=mc,
+        language=args.language,
+        ecolera=args.ecolera,
         recipes=counts,
         transfer=args.transfer,
         farmersdelight=not args.standalone,
@@ -174,6 +188,7 @@ if __name__ == "__main__":
     )
     cli.add_argument("minecraft", choices=TARGETS)
     cli.add_argument("--standalone", action="store_true", help="Run without Farmer's Delight")
+    cli.add_argument("--ecolera", action="store_true", help="Verify culture medium and the boosted recipes with Ecolera installed")
     cli.add_argument("viewer", choices=("jei", "emi", "both"))
     cli.add_argument("--language", default="zh_cn", choices=("zh_cn", "en_us"))
     cli.add_argument("--mezz-config", type=Path)

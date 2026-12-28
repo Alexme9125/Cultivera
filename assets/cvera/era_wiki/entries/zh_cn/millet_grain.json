@@ -1,0 +1,37 @@
+{
+  "id": "millet_grain",
+  "category": "kitchen",
+  "order": 319,
+  "title": "脱粒粟米",
+  "summary": "珍珠粟脱粒后得到的粟米。",
+  "icon": "cvera:millet_grain",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:millet_grain"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "两份粟米加 500 mB 水在§<link;cvera:porridge_cooker#overview;电粥锅>中可煮出两碗§<link;cvera:bowl_pearl_millet_porridge#overview;碗装珍珠粟粥>。也可以用一份粟米和一个南瓜合成§<link;cvera:pumpkin_millet_mix#overview;南瓜粟米粥料>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:millet_grain",
+          "title": "脱粒粟米"
+        }
+      ]
+    }
+  ]
+}

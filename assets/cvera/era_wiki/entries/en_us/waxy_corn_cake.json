@@ -1,0 +1,26 @@
+{
+  "id": "waxy_corn_cake",
+  "category": "kitchen",
+  "order": 323,
+  "title": "Waxy Corn Cake",
+  "summary": "A sweet, chewy corn cake cooked over a campfire.",
+  "icon": "cvera:waxy_corn_cake",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:waxy_corn_cake"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook a portion of §<link;cvera:waxy_batter#overview;Waxy Corn Batter> over a campfire. Each cake restores 6 hunger and 6 saturation."
+        }
+      ]
+    }
+  ]
+}

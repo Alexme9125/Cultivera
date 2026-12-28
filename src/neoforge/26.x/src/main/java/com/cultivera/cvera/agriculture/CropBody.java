@@ -1,12 +1,16 @@
 package com.cultivera.cvera.agriculture;
 
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
 abstract class CropBody extends CropBlock {
@@ -16,6 +20,16 @@ abstract class CropBody extends CropBlock {
 
     static Properties properties(boolean cultivated) {
         return BlockBehaviour.Properties.ofFullCopy(cultivated ? Blocks.WHEAT : Blocks.DANDELION);
+    }
+
+    @Override
+    public List<ItemStack> getDrops(BlockState state, LootParams.Builder loot) {
+        var entity = loot.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
+        if (!state.getValue(FieldCrop.TOP)
+                && entity instanceof FieldRoot root
+                && root.bredOrPending())
+            return FieldHarvest.breakDrops((FieldCrop) this, state, root);
+        return super.getDrops(state, loot);
     }
 
     float growth(Level level, BlockPos pos, BlockState state) {

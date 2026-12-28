@@ -44,6 +44,7 @@ public final class Cultivera {
                 (path, factory) -> items.register(path, factory),
                 (path, factory) -> blocks.register(path, factory));
         if (Catalogs.modules().kitchen()) com.cultivera.cvera.kitchen.KitchenRecipes.register();
+        com.cultivera.cvera.agriculture.FieldPlatform.install(bus);
         blocks.register(bus);
         items.register(bus);
         Ingredients.register(bus);

@@ -1,0 +1,79 @@
+{
+  "id": "industrial_molasses_wine",
+  "category": "cellar_guides",
+  "order": 1011,
+  "title": "工业糖蜜酒",
+  "summary": "供精馏使用的原酒。每 1,000 mB 直接精馏可得 320 mB 乙醇，先提浓再精馏可得 400 mB。",
+  "icon": "cvera:sorghum_syrup",
+  "tags": [
+    "酿造指南",
+    "工业原酒",
+    "工业糖蜜酒",
+    "industrial_molasses_wine",
+    "糖",
+    "蜜秆粱",
+    "蜜秆粱糖浆"
+  ],
+  "item_bindings": [
+    "cvera:industrial_molasses_wine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "每批任选一行原料",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把原料和 1,000 mB 水送入§<link;cvera:industrial_brewer#overview;工业酿酒机>。安装环保纪元后，开工时有 50 mB 培养液就能增产 20%。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料",
+            "普通产量",
+            "加培养液"
+          ],
+          "rows": [
+            [
+              "糖 × 8",
+              "500 mB",
+              "600 mB"
+            ],
+            [
+              "蜜秆粱 × 8",
+              "1,000 mB",
+              "1,200 mB"
+            ],
+            [
+              "蜜秆粱糖浆 × 1",
+              "1,000 mB",
+              "1,200 mB"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:honey_sorghum#overview;蜜秆粱> · §<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>"
+        }
+      ]
+    },
+    {
+      "id": "rectify",
+      "title": "怎样精馏",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将§<link;cvera:rectifier#overview;精馏机>设为精馏。每 80 刻消耗 250 mB 原酒，产出 80 mB §<link;mhera:ethanol#overview;乙醇>。不足一次的余液会留在槽里。"
+        },
+        {
+          "type": "paragraph",
+          "text": "若想多收乙醇，先切到提浓。每 480 刻消耗 1,000 mB 原酒，得到 500 mB §<link;cvera:industrial_spirit#overview;工业烈酒>。再把工业烈酒送入精馏模式的机器。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;工业酿酒与发电>"
+        }
+      ]
+    }
+  ]
+}

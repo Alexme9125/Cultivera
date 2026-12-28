@@ -1,0 +1,86 @@
+{
+  "id": "field_seed_farm",
+  "category": "field_guides",
+  "order": 905,
+  "title": "Saving seed and sowing rows",
+  "summary": "Save one bag by hand or multiply a stable line. A seed tape carries up to 16 seeds.",
+  "icon": "cvera:seed_tape",
+  "tags": [
+    "Field breeding",
+    "seed bag",
+    "seed production",
+    "seed tape",
+    "sorting"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Field markers",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Shear a ripe crop to trade the harvest for one bag of the mother’s seed. Sneak while shearing lantern fruit to save seed. To take the offspring of a pollinated plant, pick with an empty hand."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Marker",
+            "Hand harvest",
+            "Harvester"
+          ],
+          "rows": [
+            [
+              "Orange flower",
+              "Empty hand for offspring",
+              "Skips"
+            ],
+            [
+              "Blue parent",
+              "Collect pollen",
+              "Skips"
+            ],
+            [
+              "Green seed plant",
+              "2 bags, 4 with Extra Seeds",
+              "Collects seed"
+            ],
+            [
+              "Late grapes",
+              "Wait for late harvest",
+              "Waits"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "title": "After stabilization",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Plant a stable seed bag on farmland. Sneak and use the §<link;mhera:cropnalyzer#overview;Cropnalyzer> to cycle from production through reserved parent to seed production. Enable field harvesting on the §<link;mhera:crop_harvester#overview;Crop Harvester> to cover farmland."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use the §<link;mhera:seed_sorter#overview;Seed Sorter> to pick out suitable bags. The §<link;mhera:seed_producer#overview;Seed Producer> keeps the sample and makes four bags per batch. The §<link;cvera:organic_chamber#overview;Organic Chamber> only copies ordinary samples of founding crops."
+        }
+      ]
+    },
+    {
+      "id": "tape",
+      "title": "Planting a row",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hold the §<link;cvera:seed_tape#overview;Seed Tape> in your main hand and bags of one stable line in the other. Face along a row and use it on farmland. It covers up to 16 blocks, stopping at a gap in the farmland. Sneak and use the tape on farmland to load seed. Repeat with an empty off hand to unload."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;Back to field breeding>"
+        }
+      ]
+    }
+  ]
+}

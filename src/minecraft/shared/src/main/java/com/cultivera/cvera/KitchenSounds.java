@@ -26,6 +26,7 @@ public final class KitchenSounds {
                     "press",
                     "simmer",
                     "machine.cultivate",
+                    "machine.brew",
                     "machine.churn",
                     "machine.simmer",
                     "machine.sizzle",
@@ -47,6 +48,7 @@ public final class KitchenSounds {
                     Map.entry("cvera:can_shaper", "cvera:machine.press"),
                     Map.entry("cvera:juicer", "cvera:machine.juice"),
                     Map.entry("cvera:food_processor", "cvera:machine.blend"),
+                    Map.entry("cvera:industrial_brewer", "cvera:machine.brew"),
                     Map.entry("cvera:distiller", "cvera:machine.distill"),
                     Map.entry("cvera:rectifier", "cvera:machine.rectify"));
 

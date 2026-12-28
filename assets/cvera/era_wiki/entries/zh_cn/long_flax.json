@@ -1,0 +1,31 @@
+{
+  "id": "long_flax",
+  "category": "production",
+  "order": 20,
+  "title": "长缕麻",
+  "summary": "纤维长而韧，适合编成播种带。",
+  "icon": "cvera:long_flax",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:long_flax",
+    "cvera:long_flax_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用两份长缕麻和一根线合成一条§<link;cvera:seed_tape#overview;播种带>，再装入稳定品系的种子袋。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#fiber;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择>"
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:flax"
+    "cvera:flax",
+    "cvera:flax_crop"
   ],
   "sections": [
     {
@@ -19,6 +20,14 @@
         {
           "type": "paragraph",
           "text": "种下§<link;cvera:flax_seeds#overview;亚麻籽>并收割成熟植株，就能得到亚麻茎。把 1 根亚麻茎放进合成栏可以直接剥出 1 份§<link;cvera:flax_fiber#overview;亚麻纤维>。如果装了农夫乐事，用刀在砧板上切，或者交给装了刀的§<link;cvera:electric_board#overview;全自动切割板>处理，每根亚麻茎能切出 2 份纤维。"
+        },
+        {
+          "type": "paragraph",
+          "text": "长纤维品系多产亚麻茎，多籽品系制种时能收获更多种子。农厨纪元和机电纪元各有一种亚麻，试试把作物架上的花粉带到田里。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_selection#forms;品系选择>"
         }
       ]
     }

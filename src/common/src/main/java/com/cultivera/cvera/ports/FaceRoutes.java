@@ -57,6 +57,8 @@ public final class FaceRoutes {
                             outputs.contains("output")
                                     ? "output"
                                     : outputs.contains("powder") ? "powder" : "out");
+        if (inputs.contains("bottle")) routes[0][2] = item.indexOf("bottle");
+        if (inputs.contains("chip")) routes[0][3] = item.indexOf("chip");
         if (inputs.contains("dish")) routes[0][2] = item.indexOf("dish");
         if (inputs.contains("tool")) routes[0][2] = item.indexOf("tool");
         if (outputs.contains("remainder")) routes[0][3] = item.indexOf("remainder");
@@ -64,6 +66,7 @@ public final class FaceRoutes {
         if (inputs.contains("base_bucket")) routes[0][4] = item.indexOf("base_bucket");
         for (var t : layout.tanks()) {
             int face = t.input() && !t.role().equals("booster") ? 2 : 3;
+            if (layout.path().equals("industrial_brewer") && t.role().equals("booster")) face = 0;
             routes[1][face] = liquid.indexOf(t.role());
             if (layout.passive() && !t.input()) routes[1][5] = liquid.indexOf(t.role());
         }

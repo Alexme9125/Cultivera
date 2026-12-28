@@ -1,5 +1,9 @@
 package com.cultivera.cvera.machine;
 
+import com.cultivera.cvera.GuideTriggers;
+import com.cultivera.cvera.cellar.WineData;
+import com.cultivera.cvera.cellar.WineFlavor;
+import com.cultivera.cvera.cellar.WineGuide;
 import com.cultivera.cvera.ports.FaceRoutes.Channel;
 import com.cultivera.cvera.power.MachinePower;
 import com.machinera.mhera.access.MachineAccess;
@@ -39,6 +43,9 @@ public final class MachineMenu extends AbstractContainerMenu {
         AMOUNT1,
         ID1,
         DOSE1,
+        AMOUNT2,
+        ID2,
+        DOSE2,
         YIELD,
         GRADE,
         BATCHES,
@@ -114,11 +121,28 @@ public final class MachineMenu extends AbstractContainerMenu {
                         public void onTake(Player player, ItemStack taken) {
                             super.onTake(player, taken);
                             if (node != null
+                                    && spec.output()
+                                    && stillValid(player)
+                                    && !taken.isEmpty()
+                                    && (layout.passive() || layout.path().equals("distiller"))) {
+                                WineGuide.record(player, taken);
+                                String id = com.machinera.mhera.world.MachineAutomation.id(taken);
+                                if (layout.passive()
+                                        && (id.startsWith("cvera:bottle/wine/")
+                                                || id.startsWith("cvera:bottle/mash/")))
+                                    GuideTriggers.award(player, "brew/first_batch", "done");
+                                if (layout.path().equals("distiller")
+                                        && id.startsWith("cvera:bottle/wine/")
+                                        && id.endsWith("/reserve")
+                                        && WineFlavor.blend(
+                                                WineData.flavor(taken), WineData.wood(taken), 3))
+                                    GuideTriggers.award(player, "brew/distill", "done");
+                            }
+                            if (node != null
                                     && !taken.isEmpty()
                                     && layout.path().equals("electric_pot")
                                     && spec.role().equals("output")
-                                    && stillValid(player))
-                                com.cultivera.cvera.GuideTriggers.meal(player, taken);
+                                    && stillValid(player)) GuideTriggers.meal(player, taken);
                         }
 
                         @Override
@@ -193,6 +217,7 @@ public final class MachineMenu extends AbstractContainerMenu {
         int index =
                 switch (field) {
                     case AMOUNT1, ID1, DOSE1 -> 1;
+                    case AMOUNT2, ID2, DOSE2 -> 2;
                     default -> 0;
                 };
         return switch (field) {
@@ -219,12 +244,12 @@ public final class MachineMenu extends AbstractContainerMenu {
             case ITEM -> node.routes.packed(Channel.ITEM);
             case FLUID -> node.routes.packed(Channel.FLUID);
             case FE -> supply == null ? 0 : supply.routes.packed(Channel.POWER);
-            case ID0, ID1 ->
+            case ID0, ID1, ID2 ->
                     index < node.tanks.length && node.amount(index) > 0
                             ? WorkshopPlatform.previewFluidId(node.fluid(index))
                             : 0;
-            case AMOUNT0, AMOUNT1 -> index < node.tanks.length ? node.amount(index) : 0;
-            case DOSE0, DOSE1 -> batch.amounts[index];
+            case AMOUNT0, AMOUNT1, AMOUNT2 -> index < node.tanks.length ? node.amount(index) : 0;
+            case DOSE0, DOSE1, DOSE2 -> batch.amounts[index];
             case YIELD -> batch.yield;
             case GRADE -> batch.grade();
             case BATCHES -> node.batches;
@@ -434,6 +459,7 @@ public final class MachineMenu extends AbstractContainerMenu {
                         || node.batch.busy() && !layout.passive()
                         || node.batch.opened()) return false;
                 node.mode = (node.mode + 1) % layout.modes();
+                if (layout.path().equals("rectifier")) node.filter = "";
             }
             case 1 -> {
                 if (supply == null) return false;
@@ -458,8 +484,11 @@ public final class MachineMenu extends AbstractContainerMenu {
                 node.batches = node.batches % 4 + 1;
             }
             case 5 -> {
-                if (!layout.passive() || node.batch.grade() < 1) return false;
+                if (!layout.passive() || !node.batch.sealed()) return false;
+                boolean early = node.mode == 2 && node.batch.grade() == 2;
                 node.batch.open();
+                if (early && !node.batch.sealed())
+                    GuideTriggers.award(player, "brew/early", "done");
             }
             default -> {
                 if (book == null || !getCarried().isEmpty() || !book.click(node, button))

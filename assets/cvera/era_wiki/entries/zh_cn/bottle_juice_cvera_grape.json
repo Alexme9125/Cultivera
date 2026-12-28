@@ -44,6 +44,10 @@
       "blocks": [
         {
           "type": "paragraph",
+          "text": "改用一串§<link;cvera:juicy_grape#overview;多汁葡萄>也能榨出一瓶葡萄汁。"
+        },
+        {
+          "type": "paragraph",
           "text": "用同一种原料还可以制作§<link;cvera:can_cvera_grape#overview;葡萄罐头>和§<link;cvera:bottle_sauce_cvera_grape#overview;瓶装葡萄酱>。"
         }
       ]

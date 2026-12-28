@@ -5,6 +5,7 @@ import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.catalog.Profiles;
 import com.cultivera.cvera.catalog.Profiles.Fluid;
 import com.cultivera.cvera.catalog.Profiles.Ingredient;
+import com.cultivera.cvera.cellar.IndustrialBrewing;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import java.util.ArrayList;
 import java.util.List;
@@ -29,6 +30,7 @@ public final class RecipePages {
                     "barrel",
                     "iron_barrel",
                     "distiller",
+                    "industrial_brewer",
                     "rectifier");
     private static volatile RecipePages current;
 
@@ -82,10 +84,8 @@ public final class RecipePages {
             if (key.startsWith("mill/"))
                 return Component.translatable("viewer.cvera.milling").getString();
             if (key.startsWith("brew/"))
-                return Component.translatable(note).getString()
-                        + "   ·   "
-                        + fills.get(0).amountMb()
-                        + " mB";
+                return Component.translatable(note).getString() + " · 4 × 250 mB";
+            if (note.startsWith("viewer.cvera.")) return Component.translatable(note).getString();
             if (!note.isEmpty()) return ticks == 0 ? "" : note;
             String in =
                     drains.stream()
@@ -266,6 +266,14 @@ public final class RecipePages {
                     List.of(product("cvera:" + crop + "_flour", 1)),
                     List.of());
         }
+        add(
+                pages,
+                "food_processor",
+                "mill/flour_sorghum",
+                List.of(one("cvera:flour_sorghum", 1, 0)),
+                List.of(),
+                List.of(product("cvera:sorghum_flour", 2)),
+                List.of());
         for (var food : catalog.liquids().values()) {
             if (food.source().isEmpty()) continue;
             String machine =
@@ -313,52 +321,86 @@ public final class RecipePages {
     private void cellar(List<Page> pages) {
         for (var brew : catalog.brews().values()) {
             var parts = new ArrayList<Part>();
-            for (var i : brew.ingredients()) parts.add(choice(brew.id(), i, parts.size()));
+            parts.add(one("minecraft:glass_bottle", 4, 3));
+            for (var i : brew.ingredients()) parts.add(choice(brew.id(), i, parts.size() - 1));
             for (String path : List.of("barrel", "iron_barrel")) {
                 for (int grade = 0; grade < brew.grades().size(); grade++) {
                     String product = brew.grades().get(grade);
                     pages.add(
                             new Page(
                                     path,
-                                    "brew/" + product,
+                                    "brew/"
+                                            + product
+                                            + (brew.id().startsWith("cvera:brew/")
+                                                    ? "/" + brew.id()
+                                                    : ""),
                                     parts,
                                     List.of(new Fluid(WATER, brew.waterMb())),
+                                    List.of(product(catalog.vintageItem(product), 4)),
                                     List.of(),
-                                    List.of(new Fluid(product, brew.outputMb())),
                                     spec(path).ticks() * (grade + 1),
                                     0,
                                     "grade.cvera." + (grade + 1)));
                 }
             }
         }
-        for (var still : catalog.stills().values())
+        for (var still : catalog.stills().values()) {
+            String input = catalog.vintageItem(still.input()),
+                    output = catalog.vintageItem(still.output());
+            if (input.isEmpty() || output.isEmpty()) continue;
             pages.add(
                     new Page(
                             "distiller",
                             "still/" + still.input(),
+                            List.of(one(input, 4, 0)),
                             List.of(),
-                            List.of(new Fluid(still.input(), still.inputMb())),
+                            List.of(product(output, 2), product("minecraft:glass_bottle", 2)),
                             List.of(),
-                            List.of(new Fluid(still.output(), still.outputMb())),
                             still.ticks(),
                             still.fePerTick(),
-                            still.inputMb() + " mB → " + still.outputMb() + " mB"));
+                            ""));
+        }
+        var brewer = spec("industrial_brewer");
+        int dose = catalog.boosterMb(IndustrialBrewing.BREWER, IndustrialBrewing.MEDIUM);
+        for (var brew : IndustrialBrewing.BATCHES) {
+            if (!Catalogs.modules().enabled(brew.input().split(":")[0])) continue;
+            var parts = List.of(one(brew.input(), brew.count(), 0));
+            var water = new Fluid(WATER, 1000);
+            add(
+                    pages,
+                    "industrial_brewer",
+                    brew.id(),
+                    parts,
+                    List.of(water),
+                    List.of(),
+                    List.of(new Fluid(brew.output(), brew.volume())));
+            if (dose > 0)
+                pages.add(
+                        new Page(
+                                "industrial_brewer",
+                                brew.id() + "/boost",
+                                parts,
+                                List.of(water, new Fluid(IndustrialBrewing.MEDIUM, dose)),
+                                List.of(),
+                                List.of(new Fluid(brew.output(), brew.amount(true))),
+                                brewer.ticks(),
+                                brewer.fePerTick(),
+                                "viewer.cvera.bonus"));
+        }
         var cost = spec("rectifier");
-        for (var wine : catalog.wines().values())
+        for (var pass : IndustrialBrewing.PASSES) {
             pages.add(
                     new Page(
                             "rectifier",
-                            "ethanol/" + wine.fluid(),
+                            pass.id(),
                             List.of(),
-                            List.of(new Fluid(wine.fluid(), 250)),
+                            List.of(new Fluid(pass.input(), pass.dose())),
                             List.of(),
-                            List.of(new Fluid("mhera:ethanol", wine.ethanolMbPer250())),
-                            cost.ticks(),
+                            List.of(new Fluid(pass.output(), pass.volume())),
+                            cost.ticks() * pass.cycles(),
                             cost.fePerTick(),
-                            wine.ethanolMbPer250()
-                                    + " mB × 96 FE/mB = "
-                                    + wine.ethanolMbPer250() * 96
-                                    + " FE"));
+                            pass.mode() == 1 ? "viewer.cvera.concentrate" : "viewer.cvera.refine"));
+        }
     }
 
     private void processes(List<Page> pages) {

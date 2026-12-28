@@ -1,0 +1,64 @@
+{
+  "id": "field_harvest",
+  "category": "field_guides",
+  "order": 906,
+  "title": "田间生长与采收",
+  "summary": "藤蔓不再生长、收割机跳过葡萄或剪刀只收种子时，可以按田里的状态逐项检查。",
+  "icon": "cvera:late_grape",
+  "tags": [
+    "田间杂交与选育",
+    "采收",
+    "晚收",
+    "灯笼果串",
+    "支架"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "停在第 3 阶段",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "先检查根部的光照，普通品系需要亮度至少为 9。藤蔓旁立木栅栏，或在正上方挂能支撑藤蔓的绳索。高秆要留出上半株的位置。"
+        },
+        {
+          "type": "paragraph",
+          "text": "藤蔓　§<link;cvera:grape#overview;葡萄>、§<link;cvera:hops#overview;啤酒花>、§<link;cvera:dewberry#overview;青露果>、§<link;cvera:golden_hops#overview;金香穗>、§<link;cvera:lantern_fruit#overview;灯笼果>和§<link;cvera:moon_grape#overview;月露葡萄>"
+        },
+        {
+          "type": "paragraph",
+          "text": "高秆　§<link;cvera:sorghum#overview;高粱>、§<link;cvera:corn#overview;玉米>、§<link;cvera:pearl_millet#overview;珍珠粟>和§<link;cvera:honey_sorghum#overview;蜜秆粱>"
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "title": "晚收与多汁",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "耐挂葡萄在成熟后再等 1,200 刻（60 秒），出现标记后可摘§<link;cvera:late_grape#overview;晚收葡萄>。提前采收得到普通葡萄，晚收时少一串，最少留一串。收割机在生产田里会等到晚收。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:juicy_grape#overview;多汁葡萄>无需等待，一串可榨出 250 mB 葡萄汁。四串可酿成一批§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒>。"
+        }
+      ]
+    },
+    {
+      "id": "cluster",
+      "title": "整串灯笼果",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "生产株成熟后，空手摘散果，站直用剪刀取§<link;cvera:hanging_lantern_fruit#overview;灯笼果串>，潜行使用剪刀留种。果串可以挂在方块底面，摘完四颗果实后熄灭。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;返回田间杂交>"
+        }
+      ]
+    }
+  ]
+}

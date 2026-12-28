@@ -2,6 +2,7 @@ package com.cultivera.cvera.client.screen;
 
 import static com.cultivera.cvera.client.screen.MachinePanel.*;
 
+import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.machine.MachineLayout;
 import com.cultivera.cvera.machine.MachineLayout.Area;
 import com.cultivera.cvera.machine.MachineMenu;
@@ -21,28 +22,34 @@ import org.lwjgl.glfw.GLFW;
 
 /** Shared native panel. All mutations are container intents, never local inventory writes. */
 final class MachineScreen extends MachineKeys {
+    private static final Field[] AMOUNT = {Field.AMOUNT0, Field.AMOUNT1, Field.AMOUNT2};
+    private static final Field[] FLUID = {Field.ID0, Field.ID1, Field.ID2};
+    private static final Field[] DOSE = {Field.DOSE0, Field.DOSE1, Field.DOSE2};
     private final MachineLayout layout;
     private final FaceRoutes routes;
     private final Area status;
     private final List<Area> main, ports;
     private final Area readout;
     private final PresetPanel presets;
-    private boolean sides, confirm;
+    private final boolean industrial, cultureSlot;
+    private boolean sides;
+    private int confirmingGrade = -1;
+    private long confirmUntil;
     private int face;
     private int focus = -1;
 
     MachineScreen(MachineMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, menu.layout().width(), menu.layout().height());
         layout = menu.layout();
+        industrial = layout.path().equals("industrial_brewer");
+        cultureSlot = industrial && Catalogs.modules().enabled("ecera");
         routes = new FaceRoutes(layout);
         status = gauge("status");
         var header = new ArrayList<Area>();
         header.add(new Area("ports", 153, 4, 14, 12));
         header.add(new Area("signal", 138, 4, 14, 12));
-        if (!layout.passive()) {
-            header.add(new Area("lock", 9, 4, 14, 12));
-            header.add(new Area("cancel", 24, 4, 14, 12));
-        }
+        header.add(new Area("lock", 9, 4, 14, 12));
+        if (!layout.passive()) header.add(new Area("cancel", 24, 4, 14, 12));
         presets = layout.hasPresets() ? new PresetPanel(menu, gauge("presets")) : null;
         if (presets != null) presets.controls(header);
         ports = portControls(header);
@@ -88,9 +95,22 @@ final class MachineScreen extends MachineKeys {
 
     private List<Area> controls() {
         if (sides) return ports;
-        if (layout.passive() && (read(Field.GRADE) == 0 || read(Field.OPENED) != 0))
+        if (layout.passive() && (read(Field.DURATION) <= 0 || read(Field.OPENED) != 0)) {
+            confirmingGrade = -1;
             return main.subList(0, main.size() - 1);
+        }
         return main;
+    }
+
+    private boolean confirming() {
+        return confirmingGrade == read(Field.GRADE) && System.nanoTime() < confirmUntil;
+    }
+
+    private int tankIndex(Area area) {
+        for (int i = 0; i < layout.tanks().size(); i++) {
+            if (layout.tanks().get(i).area().equals(area)) return i;
+        }
+        throw new IllegalStateException("Missing tank for " + area.role());
     }
 
     private static Component t(String key, Object... args) {
@@ -108,8 +128,13 @@ final class MachineScreen extends MachineKeys {
     }
 
     private Component statusLabel(MachineStatus reason) {
+        if (layout.passive() && confirming() && confirmingGrade == 0) return t("discard");
         if (reason == MachineStatus.IDLE && read(Field.PRESET) > 0) return t("waiting_ingredients");
         var label = t(reason.name().toLowerCase(Locale.ROOT)).copy();
+        if (industrial && read(Field.DOSE2) > 0)
+            return label.append(" · " + read(Field.DOSE2) + " mB");
+        if (layout.path().equals("distiller") && read(Field.YIELD) > 0)
+            return label.append(" ").append(t("distilled", read(Field.YIELD), read(Field.YIELD)));
         if (read(Field.YIELD) > 0) label.append(" ").append(t("net", read(Field.YIELD)));
         return label;
     }
@@ -134,6 +159,7 @@ final class MachineScreen extends MachineKeys {
                 switch (layout.path()) {
                             case "food_processor" -> "grind.";
                             case "porridge_cooker" -> "steam.";
+                            case "rectifier" -> "rectify.";
                             default -> "mode.";
                         }
                         + read(Field.MODE));
@@ -190,14 +216,15 @@ final class MachineScreen extends MachineKeys {
                     c.fittedText(statusLabel(reason), r.x() + r.w() / 2, r.y() + 5, r.w() - 6, ink);
                 }
                 default -> {
-                    boolean first = layout.tanks().get(0).area().equals(a);
-                    tank(
-                            c,
-                            layout.tanks().get(first ? 0 : 1),
-                            read(first ? Field.AMOUNT0 : Field.AMOUNT1),
-                            read(first ? Field.ID0 : Field.ID1));
+                    if (industrial && !cultureSlot && a.role().equals("booster")) continue;
+                    int index = tankIndex(a);
+                    tank(c, layout.tanks().get(index), read(AMOUNT[index]), read(FLUID[index]));
                 }
             }
+        }
+        if (cultureSlot && read(Field.DOSE1) > 0) {
+            lcd(c, 75, 59, 48, 14);
+            c.fittedText(Component.literal("+20%"), 99, 62, 44, 0xff91ed97);
         }
         var controls = controls();
         for (int i = 0; i < controls.size(); i++) {
@@ -245,7 +272,7 @@ final class MachineScreen extends MachineKeys {
                     case "ports" -> sides;
                     case "signal" -> read(Field.REDSTONE) != 0;
                     case "lock" -> read(Field.FILTER) != 0;
-                    case "valve" -> confirm;
+                    case "valve" -> confirming();
                     case "side" -> true;
                     case "ITEM", "FLUID", "POWER" ->
                             !route(Channel.valueOf(a.role())).equals("off");
@@ -264,7 +291,10 @@ final class MachineScreen extends MachineKeys {
                             case "mode" -> mode();
                             case "side" -> t("face." + face);
                             case "batches" -> t("batch", read(Field.BATCHES));
-                            case "valve" -> t(confirm ? "confirm" : "open");
+                            case "valve" ->
+                                    read(Field.GRADE) == 0
+                                            ? t(down ? "confirm_abort" : "abort")
+                                            : t(down ? "confirm" : "open");
                             default -> throw new IllegalStateException(a.role());
                         };
                 c.fittedText(
@@ -272,7 +302,9 @@ final class MachineScreen extends MachineKeys {
                         a.x() + a.w() / 2,
                         a.y() + (a.h() - 8) / 2,
                         a.w() - 5,
-                        down ? LCD : INK);
+                        down && a.role().equals("valve") && confirmingGrade == 0
+                                ? GOLD
+                                : down ? LCD : INK);
             }
         }
     }
@@ -320,8 +352,16 @@ final class MachineScreen extends MachineKeys {
                 case "lock" -> t(read(Field.FILTER) == 1 ? "unlock" : "lock");
                 case "cancel" -> t("cancel");
                 case "side" -> t("alternate");
-                case "mode" -> layout.passive() ? t("grade", mode()) : null;
-                case "valve" -> t(confirm ? "warn" : "valve");
+                case "mode" ->
+                        layout.passive()
+                                ? t("grade", mode())
+                                : layout.path().equals("rectifier")
+                                        ? t("rectify_hint." + read(Field.MODE))
+                                        : null;
+                case "valve" ->
+                        read(Field.GRADE) == 0
+                                ? t("abort_warn")
+                                : t(confirming() ? "warn" : "valve");
                 case "ITEM", "FLUID", "POWER" ->
                         t(control.role().toLowerCase(Locale.ROOT))
                                 .copy()
@@ -333,6 +373,15 @@ final class MachineScreen extends MachineKeys {
         for (int i = 0; i < layout.size(); i++) {
             var s = layout.slots().get(i);
             if (x < s.x() || x >= s.x() + 16 || y < s.y() || y >= s.y() + 16) continue;
+            if (layout.path().equals("distiller"))
+                return switch (i) {
+                    case 0 -> t("distill_input");
+                    case 1 -> t("spirit");
+                    case 2 -> t("returned_bottles");
+                    default -> t(s.role());
+                };
+            if (industrial && s.role().equals("ingredient")) return t("feedstock");
+            if (s.role().equals("bottle") || s.role().equals("chip")) return t(s.role() + "_hint");
             var result =
                     t(read(Field.PRESET) != 0 && s.role().equals("ingredient")
                                     ? "buffer"
@@ -364,14 +413,24 @@ final class MachineScreen extends MachineKeys {
                 case "dock" -> t("dock");
                 case "status" -> null;
                 default -> {
-                    boolean first = layout.tanks().get(0).area().equals(a);
+                    boolean booster = industrial && a.role().equals("booster");
+                    if (booster && !cultureSlot) yield null;
+                    int index = tankIndex(a);
+                    Component label =
+                            booster
+                                    ? t("culture")
+                                    : layout.path().equals("rectifier")
+                                                    && read(Field.MODE) == 1
+                                                    && index == 1
+                                            ? t("industrial_spirit")
+                                            : t(a.role());
                     yield t(
                             "tank",
-                            t(a.role()),
-                            WorkshopPlatform.previewFluid(read(first ? Field.ID0 : Field.ID1)),
-                            read(first ? Field.AMOUNT0 : Field.AMOUNT1),
-                            layout.tanks().get(first ? 0 : 1).capacity(),
-                            read(first ? Field.DOSE0 : Field.DOSE1));
+                            label,
+                            WorkshopPlatform.previewFluid(read(FLUID[index])),
+                            read(AMOUNT[index]),
+                            layout.tanks().get(index).capacity(),
+                            read(DOSE[index]));
                 }
             };
         }
@@ -387,7 +446,7 @@ final class MachineScreen extends MachineKeys {
         }
         for (var control : controls()) {
             if (!control.contains(x, y)) continue;
-            if (!control.role().equals("valve")) confirm = false;
+            if (!control.role().equals("valve")) confirmingGrade = -1;
             return switch (control.role()) {
                 case "ports" -> {
                     sides = !sides;
@@ -400,8 +459,13 @@ final class MachineScreen extends MachineKeys {
                 case "batches" -> 4;
                 case "recipe", "previous", "next", "free" -> presets.action(control);
                 case "valve" -> {
-                    confirm = !confirm;
-                    yield confirm ? -1 : 5;
+                    if (confirming()) {
+                        confirmingGrade = -1;
+                        yield 5;
+                    }
+                    confirmingGrade = read(Field.GRADE);
+                    confirmUntil = System.nanoTime() + 4_000_000_000L;
+                    yield -1;
                 }
                 case "side" -> {
                     face = Math.floorMod(face + (button == 0 ? 1 : -1), 6);
@@ -414,7 +478,7 @@ final class MachineScreen extends MachineKeys {
                 default -> -1;
             };
         }
-        confirm = false;
+        confirmingGrade = -1;
         return -1;
     }
 }

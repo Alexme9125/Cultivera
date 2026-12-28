@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "stages": 8,
+  "tier": 3,
+  "seeds": [],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:flavor",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps",
+    "mhera:flavor_steps"
+  ],
+  "scan_levels": 4,
+  "weed": false,
+  "tier_pool": false,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "cvera:honey_sorghum",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 0,
+    "scale_gain": true,
+    "gain_step": 8,
+    "prolific_form": 1,
+    "seed_form": 2
+  },
+  "name_key": "block.cvera.honey_sorghum_crop",
+  "appearance": {
+    "textures": [
+      "cvera:block/honey_sorghum_crop_0",
+      "cvera:block/honey_sorghum_crop_1",
+      "cvera:block/honey_sorghum_crop_2",
+      "cvera:block/honey_sorghum_crop_3",
+      "cvera:block/honey_sorghum_crop_4",
+      "cvera:block/honey_sorghum_crop_5",
+      "cvera:block/honey_sorghum_crop_6",
+      "cvera:block/honey_sorghum_crop_7"
+    ]
+  }
+}

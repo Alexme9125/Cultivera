@@ -1,0 +1,46 @@
+{
+  "id": "bowl_pumpkin_millet_porridge",
+  "category": "porridge",
+  "order": 706,
+  "title": "Pumpkin Millet Porridge",
+  "summary": "Each 250 mB bowl restores 6 hunger and 7 saturation.",
+  "icon": "cvera:bowl/pumpkin_millet_porridge",
+  "tags": [
+    "Porridge",
+    "Pumpkin Millet Mix",
+    "Porridge Cooker"
+  ],
+  "item_bindings": [
+    "cvera:bowl/pumpkin_millet_porridge"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook 1 §<link;cvera:pumpkin_millet_mix#overview;Pumpkin Millet Mix> with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> to make 500 mB of porridge. Right-click the fluid outlet with an empty bowl to scoop out 250 mB."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 200 ticks (10 seconds) and uses 6,400 FE."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Eating a bowl returns the empty bowl. You can also pipe the porridge into a §<link;cvera:meal_flask#overview;Meal Flask> to carry it with you."
+        },
+        {
+          "type": "paragraph",
+          "text": "When Farmer's Delight is installed, eating a bowl also grants Comfort for 30 seconds."
+        }
+      ]
+    }
+  ]
+}

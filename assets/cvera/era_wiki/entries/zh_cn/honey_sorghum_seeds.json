@@ -1,0 +1,30 @@
+{
+  "id": "honey_sorghum_seeds",
+  "category": "production",
+  "order": 26,
+  "title": "蜜秆粱种子",
+  "summary": "杂交作物的种子，野生植株不会掉落这种种子。",
+  "icon": "cvera:honey_sorghum_seeds",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:honey_sorghum_seeds"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "培育§<link;cvera:honey_sorghum#overview;蜜秆粱>要先用§<link;cvera:pollination_brush#overview;采粉刷>给田里的母株授粉。从种子袋中选育出稳定品系后，可以种回田里。留种时请保留种子袋里的品系记录。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#grain;查看亲本与环境> · §<link;cvera:field_seed_farm#overview;繁殖与播种>"
+        }
+      ]
+    }
+  ]
+}

@@ -52,6 +52,8 @@ public record MachineLayout(
         public boolean input() {
             return switch (role) {
                 case "ingredient",
+                        "bottle",
+                        "chip",
                         "casing",
                         "dirt",
                         "nutrient",
@@ -152,6 +154,7 @@ public record MachineLayout(
     public int modes() {
         return switch (path) {
             case "organic_chamber", "soil_enricher", "barrel", "iron_barrel" -> 3;
+            case "rectifier" -> 2;
             case "food_processor" ->
                     com.cultivera.cvera.catalog.Catalogs.modules().enabled("kaleidoscope_cookery")
                             ? 3
@@ -231,10 +234,11 @@ public record MachineLayout(
                                     : path.equals("organic_chamber") && role.equals("water")
                                             ? 8000
                                             : 4000;
+                    if (path.equals("industrial_brewer") && !role.equals("booster")) cap = 16000;
                     tanks.add(new Tank(area, cap, input));
                 }
                 if (slots.stream().filter(Slot::player).count() != 36
-                        || tanks.size() > 2
+                        || tanks.size() > 3
                         || battery >= 0 && battery + 5 != slots.size() - 36)
                     throw new IllegalArgumentException("Invalid machine layout " + path);
                 result.put(

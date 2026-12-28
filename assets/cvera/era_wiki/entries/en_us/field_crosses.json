@@ -1,0 +1,103 @@
+{
+  "id": "field_crosses",
+  "category": "field_guides",
+  "order": 903,
+  "title": "Field cross reference",
+  "summary": "Each of four parent pairs has two outcomes. This reference reveals the sites for every cross.",
+  "icon": "cvera:dewberry",
+  "tags": [
+    "Field breeding",
+    "crosses",
+    "canopies",
+    "base blocks"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Read the mother’s site",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The following sections reveal all outcomes. Put the base block directly under the farmland. Place a canopy above the plant with at most one air block in between. Plain glass can be either a canopy or a base, depending on the parents."
+        }
+      ]
+    },
+    {
+      "id": "vines",
+      "title": "Grape × Hops",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Either vine can be the mother. A wooden fence must be directly north, south, east or west of it. A supporting rope alone does not satisfy this cross."
+        },
+        {
+          "type": "paragraph",
+          "text": "Leaf canopy → §<link;cvera:dewberry#overview;Dewberry> · §<link;cvera:dewberry_seeds#overview;Dewberry Seeds>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Glass canopy → §<link;cvera:golden_hops#overview;Golden Hops> · §<link;cvera:golden_hops_seeds#overview;Golden Hops Seeds>"
+        }
+      ]
+    },
+    {
+      "id": "grain",
+      "title": "Corn × Sorghum",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Either grain can be the mother. Leave room above for the upper stalk and put the base block under the mother’s farmland."
+        },
+        {
+          "type": "paragraph",
+          "text": "Clay block → §<link;cvera:pearl_millet#overview;Pearl Millet> · §<link;cvera:pearl_millet_seeds#overview;Pearl Millet Seeds>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sandstone → §<link;cvera:honey_sorghum#overview;Honey Sorghum> · §<link;cvera:honey_sorghum_seeds#overview;Honey Sorghum Seeds>"
+        }
+      ]
+    },
+    {
+      "id": "fiber",
+      "title": "Flax × Machinera flax",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Collect pollen from mature §<link;mhera:crop_flax#overview;Machinera flax> on a crop stick. Apply it to §<link;cvera:flax#overview;Flax> in the field. Check the base block under that plant."
+        },
+        {
+          "type": "paragraph",
+          "text": "Honey block → §<link;cvera:honey_flax#overview;Honey Flax> · §<link;cvera:honey_flax_seeds#overview;Honey Flax Seeds>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Hay bale → §<link;cvera:long_flax#overview;Long Flax> · §<link;cvera:long_flax_seeds#overview;Long Flax Seeds>"
+        }
+      ]
+    },
+    {
+      "id": "light",
+      "title": "Grape × Shining Crop",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Collect pollen from mature §<link;mhera:crop_shining#overview;Shining Crop> on a crop stick. Apply it to §<link;cvera:grape#overview;Grape> in the field. Check the base block under that plant."
+        },
+        {
+          "type": "paragraph",
+          "text": "Glass block → §<link;cvera:lantern_fruit#overview;Lantern Fruit> · §<link;cvera:lantern_fruit_seeds#overview;Lantern Fruit Seeds>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Amethyst block → §<link;cvera:moon_grape#overview;Moon Grape> · §<link;cvera:moon_grape_seeds#overview;Moon Grape Seeds>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;Back to field breeding>"
+        }
+      ]
+    }
+  ]
+}

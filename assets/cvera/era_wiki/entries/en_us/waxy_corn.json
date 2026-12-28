@@ -1,0 +1,30 @@
+{
+  "id": "waxy_corn",
+  "category": "kitchen",
+  "order": 315,
+  "title": "Waxy Corn",
+  "summary": "Sticky kernels selected for porridge and cakes.",
+  "icon": "cvera:waxy_corn",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:waxy_corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook two ears with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two servings of §<link;cvera:bowl_waxy_corn_porridge#overview;Waxy Corn Porridge>. Mix with sugar for §<link;cvera:waxy_batter#overview;Waxy Corn Batter>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;Selecting this form> · §<link;cvera:field_harvest#overview;Harvest timing>"
+        }
+      ]
+    }
+  ]
+}

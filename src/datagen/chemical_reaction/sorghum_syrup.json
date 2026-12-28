@@ -1,0 +1,22 @@
+{
+  "required_mods": [
+    "cvera"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "cvera:juice/cvera/honey_sorghum",
+      "amount": 500
+    }
+  ],
+  "item_inputs": [],
+  "fluid_outputs": [],
+  "item_outputs": [
+    {
+      "item": "cvera:sorghum_syrup",
+      "count": 1
+    }
+  ],
+  "duration": 160,
+  "fe_per_tick": 16,
+  "heat_tier": "none"
+}

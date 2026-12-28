@@ -17,6 +17,12 @@
     ],
     "subtitle": "subtitles.cvera.machine.blend"
   },
+  "machine.brew": {
+    "sounds": [
+      "cvera:machine/cultivate"
+    ],
+    "subtitle": "subtitles.cvera.machine.brew"
+  },
   "machine.chop": {
     "sounds": [
       "cvera:machine/chop"

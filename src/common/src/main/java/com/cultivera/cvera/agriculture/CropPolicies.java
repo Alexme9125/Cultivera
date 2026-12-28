@@ -30,7 +30,7 @@ public final class CropPolicies implements CultiveraExtensionProvider, CropAdapt
     }
 
     private boolean vine(Crop crop) {
-        return crop.block().equals("cvera:grape_crop") || crop.block().equals("cvera:hops_crop");
+        return FieldVarieties.vine(crop.block());
     }
 
     @Override
@@ -41,7 +41,7 @@ public final class CropPolicies implements CultiveraExtensionProvider, CropAdapt
     private List<Ingredient> drops(Cell root, Crop crop, int count, int seeds) {
         if (!mature(root, crop)) return List.of();
         var item = new Ingredient(crop.produce(), count, false);
-        return vine(crop) || seeds == 0
+        return vine(crop) || seeds == 0 || FieldVarieties.hybridBlock(crop.block())
                 ? List.of(item)
                 : List.of(item, new Ingredient(crop.seed(), seeds, false));
     }

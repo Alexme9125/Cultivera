@@ -37,6 +37,7 @@ public final class LineChecks {
                         && grow.amount(0) == 0
                         && grow.energy.stored() == 0,
                 "Rich soil");
+        breedingKitchen(level, pos.east());
         int count = 0;
         for (var recipe : data.liquids().values()) {
             if (recipe.source().isEmpty()) continue;
@@ -111,36 +112,18 @@ public final class LineChecks {
                 "Iron barrel input limit");
         test(kegs.put(1, new ItemStack(Items.APPLE)).getCount() == 1, "Mixed recipes");
         test(kegs.fill(0, WATER, 4100, false) == 4000, "Iron barrel water limit");
+        test(kegs.put(3, new ItemStack(Items.GLASS_BOTTLE, 16)).isEmpty(), "Empty bottles");
         run(level, kegs, 1, 4500);
         test(
-                kegs.amount(1) == 4000 && kegs.fluid(1).equals("cvera:wine/red_wine/young"),
+                kegs.item(5).getCount() == 16
+                        && kegs.item(5)
+                                .is(
+                                        WorkshopPlatform.itemStack(
+                                                        "cvera:bottle/wine/red_wine/young", 1)
+                                                .getItem())
+                        && kegs.item(3).isEmpty()
+                        && !kegs.batch.busy(),
                 "Four batches");
-        var still = machine(level, pos.south(2), "distiller");
-        var rectifier = machine(level, pos.south(3), "rectifier");
-        long clock = 2000;
-        for (var route : data.stills().values()) {
-            test(still.fill(0, route.input(), 1000, false) == 1000, "Still input " + route.input());
-            charge(still, 6400);
-            run(level, still, (int) clock, 200);
-            test(
-                    still.amount(0) == 0
-                            && still.fluid(1).equals(route.output())
-                            && still.amount(1) == 500,
-                    "Grade changed " + route.input());
-            still.drain(1, 500, false);
-            clock += 200;
-        }
-        for (var wine : data.wines().values()) {
-            test(rectifier.fill(0, wine.fluid(), 250, false) == 250, "Wine input " + wine.fluid());
-            charge(rectifier, 1280);
-            run(level, rectifier, (int) clock, 80);
-            test(
-                    rectifier.fluid(1).equals("mhera:ethanol")
-                            && rectifier.amount(1) == wine.ethanolMbPer250(),
-                    "Ethanol amount " + wine.fluid());
-            rectifier.drain(1, wine.ethanolMbPer250(), false);
-            clock += 80;
-        }
         player.getFoodData().setFoodLevel(20);
         var attack = player.getAttributeValue(Attributes.ATTACK_DAMAGE);
         var drink = WorkshopPlatform.itemStack("cvera:bottle/wine/red_wine/reserve", 1);
@@ -157,9 +140,9 @@ public final class LineChecks {
                 "Stale modifier");
         LogUtils.getLogger()
                 .info(
-                        "CVERA PROCESS OK {} liquids, three bowl returns, dry mill, rich soil, {} distillations, {} rectifications, wine cooldown and modifiers",
+                        "CVERA PROCESS OK {} liquids, six bowl returns, dry mill, rich soil, {} distillations, {} rectifications, wine cooldown and modifiers",
                         count,
                         data.stills().size(),
-                        data.wines().size());
+                        com.cultivera.cvera.cellar.IndustrialBrewing.PASSES.size());
     }
 }

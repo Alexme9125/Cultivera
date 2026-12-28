@@ -1,0 +1,42 @@
+{
+  "id": "toasted_cherry_chips",
+  "category": "materials",
+  "order": 220,
+  "title": "烘烤樱花木片",
+  "summary": "佳品及以上的酒带有樱花香，还可搭配甜点和蜂蜜。",
+  "icon": "cvera:toasted_cherry_chips",
+  "tags": [
+    "材料与容器",
+    "樱花香",
+    "春樱花香"
+  ],
+  "item_bindings": [
+    "cvera:toasted_cherry_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "桶香与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在熔炉或烟熏炉里烘烤§<link;cvera:cherry_chips#overview;樱花木片>。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_cherry;樱花香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "典藏组合",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:grape#overview;葡萄>的花香可形成春樱花香。随后每 3 秒恢复 1 点生命，共两次。"
+        }
+      ]
+    }
+  ]
+}

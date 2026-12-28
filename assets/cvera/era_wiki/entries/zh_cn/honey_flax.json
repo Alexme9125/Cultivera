@@ -1,0 +1,31 @@
+{
+  "id": "honey_flax",
+  "category": "production",
+  "order": 19,
+  "title": "蜜绒麻",
+  "summary": "柔软的绒毛能留住更多花粉。",
+  "icon": "cvera:honey_flax",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:honey_flax",
+    "cvera:honey_flax_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用一份蜜绒麻、一根木棍和一根线做成§<link;cvera:silk_brush#overview;蜜绒刷>。一次采粉就能给四株母株授粉。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#fiber;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择>"
+        }
+      ]
+    }
+  ]
+}

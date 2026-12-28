@@ -1,0 +1,30 @@
+{
+  "id": "late_grape",
+  "category": "kitchen",
+  "order": 313,
+  "title": "晚收葡萄",
+  "summary": "把耐挂品系的葡萄留在藤上，等晚收标记出现再采。",
+  "icon": "cvera:late_grape",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:late_grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "晚收时果实会少一些。用 4 串晚收葡萄、4 个玻璃瓶和 1,000 mB 水在§<link;cvera:barrel#overview;酒桶>里酿出一批§<link;cvera:bottle_wine_late_harvest_wine_young#overview;晚收葡萄酒>，陈酿轮数决定成酒的品质。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;选育这种品系> · §<link;cvera:field_harvest#overview;采收时机>"
+        }
+      ]
+    }
+  ]
+}

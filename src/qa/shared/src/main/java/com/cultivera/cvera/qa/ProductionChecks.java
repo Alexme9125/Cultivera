@@ -47,14 +47,15 @@ final class ProductionChecks {
         for (var spec : Catalogs.active().crops().values()) {
             if (!spec.block().startsWith("cvera:")) continue;
             var crop = (CropBlock) ((BlockItem) item(spec.seed()).getItem()).getBlock();
-            var root = origin.east(2 * i++);
+            var root = origin.offset(2 * (i % 7), 0, 3 * (i / 7));
+            i++;
 
             var floor = Harness.block("farmersdelight:rich_soil_farmland");
             server.setBlockAndUpdate(root.below(), floor.defaultBlockState());
             var start = crop.defaultBlockState().setValue(CropBlock.AGE, 2);
             expect(start.canSurvive(server, root), "Invalid rich soil " + spec.seed());
             server.setBlockAndUpdate(root, start);
-            boolean tall = spec.produce().endsWith("corn") || spec.produce().endsWith("sorghum");
+            boolean tall = com.cultivera.cvera.agriculture.FieldVarieties.tall(spec.block());
             if (tall) {
                 server.setBlockAndUpdate(root.above(), Blocks.STONE.defaultBlockState());
                 crop.performBonemeal(server, server.random, root, start);
@@ -87,7 +88,7 @@ final class ProductionChecks {
                 expect(server.isEmptyBlock(root), "Orphan crop");
             }
         }
-        expect(i == 5, "Active crop count " + i);
+        expect(i == 13, "Active crop count " + i);
         var parts =
                 new ArrayList<>(
                         List.of(
@@ -148,7 +149,7 @@ final class ProductionChecks {
                 "Full hunger flask bypass");
         LogUtils.getLogger()
                 .info(
-                        "CVERA AGRONOMY OK 5 crops on rich soil, tall crops, 5 apprentice offers, guarded assembly 1/999/1000, manual flask 1562/1563 and full");
+                        "CVERA AGRONOMY OK 13 crops on rich soil, tall crops, 5 apprentice offers, guarded assembly 1/999/1000, manual flask 1562/1563 and full");
         fuel(server, origin.south(2));
     }
 
@@ -161,7 +162,7 @@ final class ProductionChecks {
                 node.getBlockState()
                         .getTicker(level, (BlockEntityType<WorkshopNode>) node.getType());
         expect(
-                WorkshopProbe.fill(node, "cvera:wine/red_wine/young", 250, true) == 0,
+                WorkshopProbe.fill(node, "cvera:industrial_fruit_wine", 250, true) == 0,
                 "Wine burned directly");
         expect(WorkshopProbe.fill(node, "mhera:ethanol", 1000, true) == 1000, "Ethanol rejected");
         var fuel = item("mhera:ethanol_cell");

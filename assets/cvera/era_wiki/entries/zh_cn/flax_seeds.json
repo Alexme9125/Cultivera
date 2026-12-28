@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:flax_seeds"
+    "cvera:flax_seeds",
+    "cvera:wild_flax"
   ],
   "sections": [
     {
@@ -19,6 +20,10 @@
         {
           "type": "paragraph",
           "text": "把亚麻籽种在普通耕地或沃土耕地上即可，它不需要搭架子。成熟后收割一株，可以得到 2 到 3 根§<link;cvera:flax#overview;亚麻茎>以及 1 到 2 粒亚麻籽，留出一粒接着种就行。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_seed_farm#overview;繁殖与播种>"
         }
       ]
     }

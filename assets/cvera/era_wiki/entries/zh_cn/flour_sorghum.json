@@ -1,0 +1,30 @@
+{
+  "id": "flour_sorghum",
+  "category": "kitchen",
+  "order": 317,
+  "title": "粉用高粱",
+  "summary": "适合磨粉的高粱，每次能磨出两份粉。",
+  "icon": "cvera:flour_sorghum",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:flour_sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把§<link;cvera:food_processor#overview;料理机>切换到干磨模式，放入一份粉用高粱，便能磨出两份§<link;cvera:sorghum_flour#overview;高粱粉>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;选育这种品系> · §<link;cvera:field_harvest#overview;采收时机>"
+        }
+      ]
+    }
+  ]
+}

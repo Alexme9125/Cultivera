@@ -1,0 +1,148 @@
+{
+  "id": "brewing_barrels",
+  "category": "cellar_guides",
+  "order": 1002,
+  "title": "Aging and distilling",
+  "summary": "Supply four bottles, 1,000 mB of water and the ingredients per batch. Only completed rounds count when opening the valve.",
+  "icon": "cvera:iron_barrel",
+  "tags": [
+    "Brewing guides",
+    "Early opening",
+    "Cold steep",
+    "Abort",
+    "Target grade",
+    "Distiller",
+    "Iron barrel"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Set the grade and batch count",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A §<link;cvera:barrel#overview;Barrel> runs one batch. An §<link;cvera:iron_barrel#overview;Iron Barrel> runs one to four batches of a single recipe together. Four batches of red wine take 16 bunches of grapes, 16 bottles and 4,000 mB of water. A wood finish needs four portions of the same toasted chips for this run."
+        },
+        {
+          "type": "paragraph",
+          "text": "Neither barrel needs power. The table gives base effect duration and total brewing time from sealing in minutes and seconds. Extra batches in an iron barrel take no extra time."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Grade and effect",
+            "Barrel",
+            "Iron barrel"
+          ],
+          "rows": [
+            [
+              "Standard · 30 s",
+              "5:00",
+              "3:45"
+            ],
+            [
+              "Premium · 45 s",
+              "10:00",
+              "7:30"
+            ],
+            [
+              "Reserve · 60 s",
+              "15:00",
+              "11:15"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opening",
+      "title": "Opening the valve early",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The barrel seals once all inputs are ready and bottles automatically at the target grade. For a Reserve batch in a wooden barrel, opening at minute eight yields Standard and opening at minute twelve yields Premium. Opening ends aging."
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Before the first round ends",
+          "text": "Aborting returns only the glass bottles. Water, ingredients and any chips or ice are lost."
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Plain, cold-steeped or wood-finished",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An empty finish slot still allows Reserve grade. One block of ice per batch grants paired strength immediately and halves flavor duration without shortening the base effect. Ice and chips share a slot, so choose one."
+        },
+        {
+          "type": "paragraph",
+          "text": "Toasted chips add a wood finish in round two. In round three a matching flavor and wood always form the corresponding blend. See §<link;cvera:brewing_casks#overview;Wood and Reserve blends> to choose a wood."
+        }
+      ]
+    },
+    {
+      "id": "distilling",
+      "title": "Four bottles in, two spirits out",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<link;cvera:distiller#overview;Distiller> takes four bottles of the same wine or mash with matching grades, flavors and finishes. It returns two empty bottles and two spirits that retain those traits. Each run costs 6,400 FE over 200 ticks. Mash cannot be drunk."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Wine or mash",
+            "Spirit"
+          ],
+          "rows": [
+            [
+              "Standard Bottled Sorghum Mash",
+              "Standard Sorghum Spirit"
+            ],
+            [
+              "Standard Bottled Corn Mash",
+              "Standard Corn Whiskey"
+            ],
+            [
+              "Standard Red Wine",
+              "Standard Brandy"
+            ],
+            [
+              "Standard Sweet Sorghum Wine",
+              "Standard Sweet Sorghum Rum"
+            ],
+            [
+              "Standard Pearl Millet Wine",
+              "Standard Pearl Millet Spirit"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "The examples use Standard grade. For §<link;cvera:bottle_wine_brandy_reserve#overview;Reserve Brandy>, first brew four bottles of §<link;cvera:bottle_wine_red_wine_reserve#overview;Reserve Red Wine>."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;Brewing guide>",
+            "§<link;cvera:brewing_flavors#overview;Breeding for flavor>",
+            "§<link;cvera:brewing_casks#overview;Wood and Reserve blends>",
+            "§<link;cvera:brewing_ale#overview;Dewberry White Ale>",
+            "§<link;cvera:brewing_alcohol#overview;Alcohol and sobering up>"
+          ]
+        }
+      ]
+    }
+  ]
+}

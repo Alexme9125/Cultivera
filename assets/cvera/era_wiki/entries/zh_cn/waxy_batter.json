@@ -1,0 +1,37 @@
+{
+  "id": "waxy_batter",
+  "category": "kitchen",
+  "order": 322,
+  "title": "糯玉米糕糊",
+  "summary": "糯玉米加糖拌成的糕糊。",
+  "icon": "cvera:waxy_batter",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:waxy_batter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一根§<link;cvera:waxy_corn#overview;糯玉米>和一份糖放入合成栏，拌好后放上营火烤成§<link;cvera:waxy_corn_cake#overview;糯玉米糕>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:waxy_batter",
+          "title": "糯玉米糕糊"
+        }
+      ]
+    }
+  ]
+}

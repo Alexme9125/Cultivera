@@ -40,6 +40,13 @@ def defaults():
         effects={},
         external=[],
         mashes={},
+        chamber_samples=[key for key in samples if key.startswith("cvera:")],
+        mash_variants={
+            "cvera:wine/sorghum_spirit": {
+                "id": "cvera:brew/brewing_sorghum",
+                "ingredients": [{"item": "cvera:brewing_sorghum", "count": 3}],
+            }
+        },
         machines=[],
         substitutions=read("substitutions"),
         rules=json.loads((SOURCE / "profile.schema.json").read_text())["definitions"],
@@ -105,7 +112,7 @@ def defaults():
                 )
             )
         else:
-            # Tavern berry juice can arrive by pipe. It has no zero-input pressing recipe.
+            # Tank-only blends and imported juices have containers but no pressing recipe.
             result["external"].append(
                 dict(fluid=row["id"], filled=row["package"], **nutrition(row))
             )
@@ -143,7 +150,6 @@ def defaults():
         recipe.update(
             grades=grades,
             buff="cvera:buff/" + row["id"],
-            ethanol_mb_per_250=int(row["ethanol_per_250"]),
         )
         items = [
             dict(item=s.split("@")[0], count=int(s.split("@")[1]))

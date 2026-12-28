@@ -38,8 +38,9 @@ EVENTS = {
     "machine.rectify": "machine/rectify",
 }
 
-# Legacy SoundEvent aliases retained so Forge 1.19.2/1.20.1 saves upgrade without missing entries.
+# Events with a distinct subtitle and a shared sound. Keep the original kitchen event IDs as well.
 ALIASES = {
+    "machine.brew": "machine/cultivate",
     "chop": "machine/chop",
     "press": "machine/press",
     "simmer": "machine/simmer",

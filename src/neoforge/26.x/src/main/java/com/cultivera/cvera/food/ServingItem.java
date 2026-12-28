@@ -45,7 +45,7 @@ abstract class ServingItem extends Item {
             java.util.function.Consumer<Component> sink,
             TooltipFlag flag) {
         var lines = new java.util.ArrayList<Component>();
-        ((Serving) this).describe(lines);
+        ((Serving) this).describe(stack, lines);
         lines.forEach(sink);
     }
 }

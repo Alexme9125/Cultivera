@@ -1,0 +1,47 @@
+{
+  "id": "toasted_jungle_chips",
+  "category": "materials",
+  "order": 212,
+  "title": "Toasted Jungle Chips",
+  "summary": "Adds a tropical wood finish at Premium or Reserve grade. Also pairs with fruit.",
+  "icon": "cvera:toasted_jungle_chips",
+  "tags": [
+    "Materials and containers",
+    "Tropical wood",
+    "Orchard",
+    "Jungle honey"
+  ],
+  "item_bindings": [
+    "cvera:toasted_jungle_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:jungle_chips#overview;Jungle Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_jungle;Tropical wood> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tropical notes from §<link;cvera:lantern_fruit#overview;Lantern Fruit> produce Orchard. Lantern Fruit Wine reduces fall damage by 40%."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nectar notes from §<link;cvera:lantern_fruit#overview;Lantern Fruit> produce Jungle honey. Halves fall damage for 15 s after Slow Falling ends."
+        }
+      ]
+    }
+  ]
+}

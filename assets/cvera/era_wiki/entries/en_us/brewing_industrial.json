@@ -1,0 +1,208 @@
+{
+  "id": "brewing_industrial",
+  "category": "cellar_guides",
+  "order": 1008,
+  "title": "Brewing for power",
+  "summary": "The Industrial Brewer turns crops into liquid brews. Rectify directly for power, or concentrate first for 25% more ethanol per crop.",
+  "icon": "cvera:industrial_brewer",
+  "tags": [
+    "Brewing guides",
+    "Industrial Fruit Wine",
+    "Industrial Grain Wine",
+    "Industrial Molasses Wine",
+    "Industrial Spirit",
+    "Industrial brewing",
+    "Rectification",
+    "Concentration",
+    "Power generation",
+    "Culture medium",
+    "Ethanol",
+    "Net power"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Connecting the first line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Supply the §<link;cvera:industrial_brewer#overview;Industrial Brewer> with water and power. Pipe its brew to the §<link;cvera:rectifier#overview;Rectifier> in Rectify mode and feed the §<link;mhera:ethanol#overview;Ethanol> into a §<link;mhera:semifluid_generator#overview;Semifluid Generator>. Industrial brews have no grades and require neither chips nor bottles."
+        },
+        {
+          "type": "paragraph",
+          "text": "Each batch takes 1,000 mB of water and 2,560 FE over 320 ticks at 8 FE/t. Leave room for a whole batch in the output tank. Drain the previous brew before switching to another kind."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:industrial_fruit_wine#overview;Industrial Fruit Wine>",
+            "§<link;cvera:industrial_grain_wine#overview;Industrial Grain Wine>",
+            "§<link;cvera:industrial_molasses_wine#overview;Industrial Molasses Wine>",
+            "§<link;cvera:industrial_spirit#overview;Industrial Spirit>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supplies",
+      "title": "Choose one input per batch",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Brew",
+            "Input per batch",
+            "Output mB"
+          ],
+          "rows": [
+            [
+              "Fruit",
+              "4 apples or 6 sweet berries",
+              "750"
+            ],
+            [
+              "Fruit",
+              "4 grapes or 3 juicy grapes",
+              "1,000"
+            ],
+            [
+              "Grain",
+              "8 wheat, 4 corn or 4 rice",
+              "750"
+            ],
+            [
+              "Grain",
+              "4 millet grains, 4 sorghum or 3 brewing sorghum",
+              "1,000"
+            ],
+            [
+              "Molasses",
+              "8 sugar",
+              "500"
+            ],
+            [
+              "Molasses",
+              "8 honey sorghum or 1 sweet sorghum syrup",
+              "1,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Rice comes from Farmer’s Delight or Kaleidoscope Cookery. To save farmland, press four portions of §<link;cvera:honey_sorghum#overview;Honey Sorghum> for 500 mB of juice and make one §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup>. These steps cost an extra 5,120 FE and halve the crop requirement."
+        }
+      ]
+    },
+    {
+      "id": "concentrate",
+      "title": "Choosing the rectifier mode",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The rectifier draws 16 FE/t. A direct pass takes 250 mB of brew and 1,280 FE over 80 ticks. Concentrating takes 1,000 mB and 7,680 FE over 480 ticks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Per bucket",
+            "Ethanol directly",
+            "Spirit first"
+          ],
+          "rows": [
+            [
+              "Fruit",
+              "160 mB",
+              "250 mB"
+            ],
+            [
+              "Grain",
+              "240 mB",
+              "375 mB"
+            ],
+            [
+              "Molasses",
+              "320 mB",
+              "500 mB"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Industrial spirit can only be rectified. A pass takes 125 mB of spirit and gives 100 mB of ethanol in 80 ticks. For example, 1,000 mB of grain wine yields 375 mB of spirit. Three more passes give 300 mB of ethanol, 60 mB more than the direct route."
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "Power from one line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a standard 1,000 mB batch, brewing plus four direct passes costs 7,680 FE. The generator burns 1 mB of ethanol per tick for 96 FE. These figures assume one unupgraded machine per stage running continuously, before farming, pumping and transport."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Input",
+            "Net per batch",
+            "Net output"
+          ],
+          "rows": [
+            [
+              "4 grapes",
+              "7,680 FE",
+              "24 FE/t"
+            ],
+            [
+              "4 sorghum",
+              "15,360 FE",
+              "48 FE/t"
+            ],
+            [
+              "8 honey sorghum",
+              "23,040 FE",
+              "72 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Concentrate when crops are scarce. For power alone, the extra ethanol at best covers the extra electricity spent, and direct rectification uses fewer machines."
+        }
+      ]
+    },
+    {
+      "id": "medium",
+      "title": "Culture medium from Ecolera",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "With Ecolera installed, the brewer reserves 50 mB of culture medium at the start for 20% more brew. If less is available, the batch runs normally and leaves the remainder. Refills during a run apply to the next batch. Neither rectification nor concentration repeats this bonus."
+        },
+        {
+          "type": "paragraph",
+          "text": "A boosted grape batch produces 1,200 mB of fruit wine. Four direct passes yield 160 mB of ethanol and leave 200 mB of brew for the next batch. Five batches supply 24 passes for 960 mB of ethanol in total."
+        },
+        {
+          "type": "paragraph",
+          "text": "For six generators at full load, run five boosted brewers on honey sorghum with six rectifiers. Every 320 ticks the line takes 40 stalks, 5,000 mB of water and 250 mB of medium for 1,920 mB of ethanol. At the culture incubator’s default 800 FE per 100 mB, net output averages 433.75 FE/t."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;Brewing guide>",
+            "§<link;cvera:brewing_flavors#overview;Breeding for flavor>",
+            "§<link;cvera:brewing_barrels#overview;Aging and distilling>"
+          ]
+        }
+      ]
+    }
+  ]
+}

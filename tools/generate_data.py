@@ -1,8 +1,8 @@
 """Write data pack entries for a single loader and Minecraft release."""
 
 import json
-from catalog_data import SOURCE, food_products, read
-from guide import MILESTONES
+from catalog_data import CHIPS, SOURCE, food_products, read, wine_grades
+from advancements import available
 import sys
 from pathlib import Path
 
@@ -59,7 +59,8 @@ tag(
     "exclude_from_food_canning",
     ["cvera:tomato_noodles"]
     + [optional(can["id"]) for can in cans]
-    + [optional(liquid["package"]) for liquid in liquids],
+    + [optional(liquid["package"]) for liquid in liquids]
+    + [optional(w["bottle"]) for w in wine_grades(read("drinks"))],
     "mhera",
 )
 tag("block", "rich_farmland", [optional("farmersdelight:rich_soil_farmland")])
@@ -172,6 +173,19 @@ def assemble(path, grid):
 
 for machine in machines:
     assemble(machine["id"], machine["craft"])
+for wood in CHIPS:
+    source = wood + ("_stem" if wood in ("crimson", "warped") else "_log")
+    raw, toasted = wood + "_chips", "toasted_" + wood + "_chips"
+    if wood == "cherry" and mc == "1.19.2":
+        shapeless(raw, ["cvera:birch_chips", "minecraft:pink_tulip"], "cvera:" + raw)
+    else:
+        shapeless(raw, ["minecraft:" + source], "cvera:" + raw, 8)
+    for method, ticks in (("smelting", 200), ("smoking", 100)):
+        recipe(toasted + "_" + method, dict(
+            type="minecraft:" + method, ingredient=item("cvera:" + raw),
+            result=result("cvera:" + toasted) if neo else "cvera:" + toasted,
+            experience=0.0, cookingtime=ticks))
+
 assemble("meal_flask", ".Y./GZG/TCT")
 shapeless("peel_flax", ["cvera:flax"], "cvera:flax_fiber")
 shapeless("grape_seeds", ["cvera:grape"], "cvera:grape_seeds")
@@ -187,6 +201,9 @@ recipe(
         result=result("cvera:linen_strap"),
     ),
 )
+shapeless("millet_grain", ["cvera:pearl_millet"], "cvera:millet_grain")
+shapeless("pumpkin_millet_mix", ["cvera:millet_grain", "minecraft:pumpkin"], "cvera:pumpkin_millet_mix")
+shapeless("waxy_batter", ["cvera:waxy_corn", "minecraft:sugar"], "cvera:waxy_batter")
 for row in read("campfire"):
     recipe(
         row["id"].split(":")[-1],
@@ -233,6 +250,14 @@ recipe(
 )
 block_loot = "loot_table/blocks/" if neo else "loot_tables/blocks/"
 
+# None of these tools consumes a hybrid material to acquire the first pollen.
+shapeless("pollination_brush", ["minecraft:stick", "minecraft:feather", "minecraft:string"],
+          "cvera:pollination_brush")
+shapeless("silk_brush", ["minecraft:stick", "cvera:honey_flax", "minecraft:string"],
+          "cvera:silk_brush")
+shapeless("seed_tape", ["cvera:long_flax", "cvera:long_flax", "minecraft:string"],
+          "cvera:seed_tape")
+
 
 def drops(block, pools):
     put(block_loot + block, dict(type="minecraft:block", pools=pools))
@@ -249,6 +274,14 @@ def pool(name, low=1, high=1, conditions=()):
 for machine in machines:
     path = machine["id"]
     drops(path, [pool("cvera:" + path)])
+# Breaking a partly picked bunch returns only its remaining fruit. No reusable full
+# block drops from an empty stalk, even when the support is removed.
+drops("hanging_lantern_fruit", [
+    pool("cvera:lantern_fruit", count, count, [
+        dict(condition="minecraft:block_state_property",
+             block="cvera:hanging_lantern_fruit", properties={"berries": str(count)})])
+    for count in range(1, 5)
+])
 tag(
     "block",
     "mineable/pickaxe",
@@ -282,6 +315,11 @@ for profile in profiles:
     lower = state({"top": "false"})
     mature = state({"age": "7", "top": "false"})
     produce = pool(profile["produce"], harvest["min"], harvest["max"], [mature])
+    if species not in biomes:
+        # Hybrid seed bags are recovered from the root's lineage at runtime. Ordinary
+        # aliases are registration handles, never wild, trade or break-loot seeds.
+        drops(block, [produce])
+        continue
     if seed == profile["produce"]:
         pools = [
             pool(seed, 1, 1, [lower, dict(condition="minecraft:inverted", term=mature)]),
@@ -372,10 +410,11 @@ tag(
     ["#" + conventions + ":crops/" + key for key in biomes],
     conventions,
 )
-tag("item", "seeds", [p["seed"] for p in profiles], conventions)
+ordinary_seeds = [p["seed"] for p in profiles if p["produce"].split(":")[1] in biomes]
+tag("item", "seeds", ordinary_seeds, conventions)
 tag("block", "crops", [p["block"] for p in profiles], "minecraft")
 tag("block", "wild_crops", ["cvera:wild_" + k for k in biomes])
-tag("item", "seeds", [p["seed"] for p in profiles])
+tag("item", "seeds", ordinary_seeds)
 tag("item", "field_harvest", [p["produce"] for p in profiles])
 
 
@@ -400,46 +439,47 @@ if modern:
         )
 
 
-for i, (key, icon, *_) in enumerate(MILESTONES):
-    kitchen = key in {"soil", "kitchen", "first_meal"}
-    if kitchen and modern:
-        continue
-    icon = owned(icon)
+def inventory(*keys):
+    return {
+        "trigger": "minecraft:inventory_changed",
+        "conditions": {"items": [{"items": list(keys)}]},
+    }
+
+
+for node in available(modern):
+    key, icon = node.key, owned(node.icon)
     display = {
-        "title": {"translate": "advancements.cvera." + key},
-        "description": {"translate": "advancements.cvera." + key + ".desc"},
-        "icon": result(icon) if neo else item(icon),
-        "frame": "challenge" if key == "ethanol" else "task",
+        "title": {"translate": node.translation()},
+        "description": {"translate": node.translation() + ".desc"},
+        "icon": {"id" if neo else "item": icon},
+        "frame": node.frame,
         "show_toast": True,
-        "announce_to_chat": False,
+        "announce_to_chat": node.frame == "challenge" and node.xp > 0,
         "hidden": False,
     }
-    if neo:
-        display["icon"].pop("count", None)
-
-    def inventory(*keys):
-        return {
-            "trigger": "minecraft:inventory_changed",
-            "conditions": {"items": [{"items": list(keys)}]},
-        }
-
-    criteria = {"held": inventory(icon)}
-    if key == "root":
-        criteria = {"seed": inventory(*(p["seed"] for p in profiles))}
+    if node.criteria:
+        criteria = {name: {"trigger": "minecraft:impossible"} for name in node.criteria}
+    elif key == "root":
+        unlock = [p["seed"] for p in profiles] + [
+            "cvera:" + path for path in ("pollination_brush", "silk_brush", "barrel", "iron_barrel", "industrial_brewer")
+        ]
+        criteria = {"seed": inventory(*unlock)}
         display["background"] = (
             "minecraft:gui/advancements/backgrounds/stone"
             if modern
             else "minecraft:textures/block/oak_planks.png"
         )
-    if key == "first_meal":
-        criteria = {"meal": dict(trigger="minecraft:impossible")}
-    if key == "kitchen":
-        criteria["base"] = inventory("cvera:kitchen_base")
-    data = {"display": display, "criteria": criteria}
-    if i > 0:
-        data["parent"] = "cvera:" + MILESTONES[i - 1][0]
-    if key == "can":
-        data["parent"] = "cvera:root"
-    if kitchen:
-        farmers(data)
+    else:
+        criteria = {"held": inventory(icon)}
+        if key == "kitchen":
+            criteria["base"] = inventory("cvera:kitchen_base")
+    data = {"display": display, "criteria": criteria, "requirements": [[c] for c in criteria]}
+    if node.parent:
+        data["parent"] = "cvera:" + node.parent
+    if node.xp:
+        data["rewards"] = {"experience": node.xp}
+    if node.requires:
+        data["neoforge:conditions" if neo else "conditions"] = [
+            dict(type=platform + ":mod_loaded", modid=node.requires)
+        ]
     put(("advancement/" if neo else "advancements/") + key, data)

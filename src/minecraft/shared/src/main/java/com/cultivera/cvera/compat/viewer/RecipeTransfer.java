@@ -35,9 +35,16 @@ final class RecipeTransfer {
             case "electric_pot" -> menu.slots.subList(0, 6);
             case "electric_board" ->
                     jei ? List.of(menu.getSlot(1), menu.getSlot(0)) : List.of(menu.getSlot(0));
-            case "organic_chamber", "soil_enricher", "iron_barrel", "barrel" ->
-                    menu.slots.subList(0, 2);
-            case "can_shaper", "juicer", "food_processor", "porridge_cooker", "electric_skillet" ->
+            case "barrel", "iron_barrel" ->
+                    List.of(menu.getSlot(3), menu.getSlot(0), menu.getSlot(1), menu.getSlot(2));
+            case "organic_chamber", "soil_enricher" -> menu.slots.subList(0, 2);
+            case "industrial_brewer",
+                    "distiller",
+                    "can_shaper",
+                    "juicer",
+                    "food_processor",
+                    "porridge_cooker",
+                    "electric_skillet" ->
                     List.of(menu.getSlot(0));
             default -> List.of();
         };

@@ -1,0 +1,47 @@
+{
+  "id": "toasted_crimson_chips",
+  "category": "materials",
+  "order": 222,
+  "title": "Toasted Crimson Chips",
+  "summary": "Adds a fiery finish at Premium or Reserve grade. Also pairs with spicy dishes or pork chops.",
+  "icon": "cvera:toasted_crimson_chips",
+  "tags": [
+    "Materials and containers",
+    "Fiery",
+    "Flame spice",
+    "Warm cellar"
+  ],
+  "item_bindings": [
+    "cvera:toasted_crimson_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:crimson_chips#overview;Crimson Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_crimson;Fiery> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Spiced notes from §<link;cvera:hops#overview;Hops> produce Flame spice. +1 melee damage to burning targets, once per target per second."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cellar notes from §<link;cvera:sorghum#overview;Sorghum> produce Warm cellar. +0.2 knockback resistance below half health."
+        }
+      ]
+    }
+  ]
+}

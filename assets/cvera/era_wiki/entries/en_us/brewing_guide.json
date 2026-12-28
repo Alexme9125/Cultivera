@@ -1,0 +1,116 @@
+{
+  "id": "brewing_guide",
+  "category": "cellar_guides",
+  "order": 1001,
+  "title": "Brewing guide",
+  "summary": "Four bunches of grapes yield four bottles of red wine in a barrel or a bucket of industrial brew for ethanol. Choose the route before loading.",
+  "icon": "cvera:barrel",
+  "tags": [
+    "Brewing guides",
+    "Cellar journal",
+    "Brewing",
+    "Winery",
+    "Industrial brews",
+    "Mash",
+    "Bottles",
+    "Ethanol"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Your first grape harvest",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For a drink, fill a §<link;cvera:barrel#overview;Barrel> with 1,000 mB of water and select Standard. Add four bunches of §<link;cvera:grape#overview;grapes>, then four glass bottles. Five minutes after sealing, collect four bottles of §<link;cvera:bottle_wine_red_wine_young#overview;Standard Red Wine>."
+        },
+        {
+          "type": "paragraph",
+          "text": "For power, feed the same grapes and water into an §<link;cvera:industrial_brewer#overview;Industrial Brewer>. Pipe the industrial fruit wine to a §<link;cvera:rectifier#overview;Rectifier> for 160 mB of §<link;mhera:ethanol#overview;Ethanol> by direct rectification. No bottles are required."
+        },
+        {
+          "type": "paragraph",
+          "text": "Transport wine for drinking and mash as bottled items. Industrial brews travel through fluid pipes and cannot be drunk. Barrels and distillers never export drinkable wine as a fluid."
+        }
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "Choosing a drink and a crop",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The drink sets the base bonus and its grade sets the duration. For different uses of the same drink, see §<link;cvera:field_breeding#overview;Field pollination> and §<link;mhera:crop_breeding#overview;Breeding on crop sticks> to select flavorful produce. Toasted chips add food pairings, while ice allows a cold steep."
+        },
+        {
+          "type": "paragraph",
+          "text": "Machinera and Cultivera provide 18 drinks. Rice from Farmer’s Delight or Kaleidoscope Cookery adds rice wine. Dried tea leaves from Kaleidoscope Cookery allow tea rice wine, and ice grapes from Kaleidoscope Tavern allow ice wine."
+        },
+        {
+          "type": "item_showcase",
+          "title": "Cellar and factory",
+          "items": [
+            {
+              "item": "cvera:barrel",
+              "label": "Barrel",
+              "target": "cvera:barrel#overview"
+            },
+            {
+              "item": "cvera:iron_barrel",
+              "label": "Iron Barrel",
+              "target": "cvera:iron_barrel#overview"
+            },
+            {
+              "item": "cvera:distiller",
+              "label": "Distiller",
+              "target": "cvera:distiller#overview"
+            },
+            {
+              "item": "cvera:industrial_brewer",
+              "label": "Brewer",
+              "target": "cvera:industrial_brewer#overview"
+            },
+            {
+              "item": "cvera:rectifier",
+              "label": "Rectifier",
+              "target": "cvera:rectifier#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "Reading the cellar journal",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a regular book in your main hand on either barrel to read the journal in chat. Use it again to turn the page or sneak to go back. The journal has 13 pages and does not consume the book."
+        },
+        {
+          "type": "paragraph",
+          "text": "Collect a finished bottle from the machine or drink it to record the flavor. A Premium bottle with a wood finish reveals which chips to try. Collect a successful Reserve blend to see its name and effect. All combinations work even before you discover them."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_barrels#overview;Aging and distilling>",
+            "§<link;cvera:brewing_flavors#overview;Breeding for flavor>",
+            "§<link;cvera:brewing_casks#overview;Wood and Reserve blends>",
+            "§<link;cvera:brewing_ale#overview;Dewberry White Ale>",
+            "§<link;cvera:brewing_pairings#overview;Flavors and pairings>",
+            "§<link;cvera:brewing_alcohol#overview;Alcohol and sobering up>",
+            "§<link;cvera:brewing_industrial#overview;Brewing for power>"
+          ]
+        }
+      ]
+    }
+  ]
+}

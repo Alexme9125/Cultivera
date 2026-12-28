@@ -1,0 +1,208 @@
+{
+  "id": "brewing_industrial",
+  "category": "cellar_guides",
+  "order": 1008,
+  "title": "工业酿酒、精馏与发电",
+  "summary": "工业酿酒机将作物酿成原酒。发电可直接精馏，想从同一批作物多回收四分之一乙醇可先提浓。",
+  "icon": "cvera:industrial_brewer",
+  "tags": [
+    "酿造指南",
+    "工业果酒",
+    "工业谷物酒",
+    "工业糖蜜酒",
+    "工业烈酒",
+    "工业酿酒",
+    "精馏",
+    "提浓",
+    "发电",
+    "培养液",
+    "乙醇",
+    "净功率"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "接通第一条产线",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "给§<link;cvera:industrial_brewer#overview;工业酿酒机>供电、供水，把工业酒用管道送进§<link;cvera:rectifier#overview;精馏机>。选择精馏模式，将产出的§<link;mhera:ethanol#overview;乙醇>送入§<link;mhera:semifluid_generator#overview;半流质发电机>。工业酒不分品质，也不用木片和玻璃瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "每批耗水 1,000 mB，酿酒机以 8 FE/t 运行 320 刻，耗电 2,560 FE。换原料前先确认输出槽有足够空间装下整批酒。更换酒种时要先排空原有酒液。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:industrial_fruit_wine#overview;工业果酒>",
+            "§<link;cvera:industrial_grain_wine#overview;工业谷物酒>",
+            "§<link;cvera:industrial_molasses_wine#overview;工业糖蜜酒>",
+            "§<link;cvera:industrial_spirit#overview;工业烈酒>"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supplies",
+      "title": "每批任选一种原料",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "工业酒",
+            "原料与数量",
+            "产量 mB"
+          ],
+          "rows": [
+            [
+              "果酒",
+              "苹果 ×4 或甜浆果 ×6",
+              "750"
+            ],
+            [
+              "果酒",
+              "葡萄 ×4 或多汁葡萄 ×3",
+              "1,000"
+            ],
+            [
+              "谷物酒",
+              "小麦 ×8、玉米 ×4 或大米 ×4",
+              "750"
+            ],
+            [
+              "谷物酒",
+              "脱粒粟米 ×4、高粱 ×4 或酿造高粱 ×3",
+              "1,000"
+            ],
+            [
+              "糖蜜酒",
+              "糖 ×8",
+              "500"
+            ],
+            [
+              "糖蜜酒",
+              "蜜秆粱 ×8 或蜜秆粱糖浆 ×1",
+              "1,000"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "大米来自农夫乐事或森罗厨房。想省耕地，可以把 4 份§<link;cvera:honey_sorghum#overview;蜜秆粱>先榨成 500 mB 甜汁，再制成 1 份§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>。这两步合计多用 5,120 FE，原料用量减半。"
+        }
+      ]
+    },
+    {
+      "id": "concentrate",
+      "title": "按乙醇用途选择模式",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "精馏机以 16 FE/t 运行。直馏每次用 250 mB 原酒，耗时 80 刻，耗电 1,280 FE。提浓每次用 1,000 mB 原酒，耗时 480 刻，耗电 7,680 FE。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "每桶原酒",
+            "直馏乙醇",
+            "提浓得烈酒"
+          ],
+          "rows": [
+            [
+              "果酒",
+              "160 mB",
+              "250 mB"
+            ],
+            [
+              "谷物酒",
+              "240 mB",
+              "375 mB"
+            ],
+            [
+              "糖蜜酒",
+              "320 mB",
+              "500 mB"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "工业烈酒只能精馏，不能再次提浓。每 125 mB 工业烈酒经 80 刻精馏得到 100 mB 乙醇。以谷物酒为例，1,000 mB 原酒先提浓成 375 mB 工业烈酒，再精馏三次得 300 mB 乙醇，比直馏多 60 mB。"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "一套设备能供多少电",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "按普通配方每批 1,000 mB 原酒计算，酿造和四次直馏合计耗电 7,680 FE。半流质发电机每刻消耗 1 mB 乙醇，发出 96 FE。下表按各一台未升级的设备连续生产计算，农场、抽水和物流另计。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料",
+            "每批净电量",
+            "平均净功率"
+          ],
+          "rows": [
+            [
+              "葡萄 ×4",
+              "7,680 FE",
+              "24 FE/t"
+            ],
+            [
+              "高粱 ×4",
+              "15,360 FE",
+              "48 FE/t"
+            ],
+            [
+              "蜜秆粱 ×8",
+              "23,040 FE",
+              "72 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "原料不足时可以先提浓。如果只为发电，多回收的乙醇最多只能抵消额外耗电。直接精馏更省设备。"
+        }
+      ]
+    },
+    {
+      "id": "medium",
+      "title": "环保纪元的培养液",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "安装环保纪元后，酿酒机开工时会检查培养液槽。有足够的培养液时会为本批预留 50 mB，原酒增产 20%。不足 50 mB 时按普通配方生产并保留余液。中途补液从下一批生效，精馏和提浓都不会重复增产。"
+        },
+        {
+          "type": "paragraph",
+          "text": "增产后每批葡萄酿出 1,200 mB 工业果酒。直馏四次先得 160 mB 乙醇，剩下的 200 mB 原酒可留到下一批。连续酿五批，正好能直馏 24 次，合计得到 960 mB 乙醇。"
+        },
+        {
+          "type": "paragraph",
+          "text": "增产后要持续烧满 6 台半流质发电机，可用 5 台工业酿酒机加工蜜秆粱，再接 6 台精馏机。每 320 刻共需 40 份蜜秆粱、5,000 mB 水和 250 mB 培养液，最终产出 1,920 mB 乙醇。按菌种培育机每 100 mB 耗 800 FE 计，平均净功率为 433.75 FE/t。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关条目",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;酿造指南>",
+            "§<link;cvera:brewing_flavors#overview;风味选育与采收>",
+            "§<link;cvera:brewing_barrels#overview;封桶、陈酿与蒸馏>"
+          ]
+        }
+      ]
+    }
+  ]
+}

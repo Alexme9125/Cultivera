@@ -17,6 +17,36 @@ public final class MealPlatform {
 
     private MealPlatform() {}
 
+    private static net.minecraft.core.Holder<MobEffect> tipsy;
+    private static net.minecraft.core.Holder<MobEffect> work;
+
+    private static final class Marker extends MobEffect {
+        Marker(int color) {
+            super(MobEffectCategory.NEUTRAL, color);
+        }
+    }
+
+    static boolean active(Player p, String key) {
+        var effect = BUFFS.get(key);
+        return effect == null || p.hasEffect(effect);
+    }
+
+    static int indicator(Player p, boolean alcohol) {
+        var marker = alcohol ? tipsy : work;
+        if (marker == null) return 0;
+        var current = p.getEffect(marker);
+        return current == null ? 0 : current.getAmplifier() + 1;
+    }
+
+    static void indicator(Player p, boolean alcohol, int value, int ticks, boolean reset) {
+        var marker = alcohol ? tipsy : work;
+        if (marker == null) return;
+        if (!reset && indicator(p, alcohol) == value) return;
+        p.removeEffect(marker);
+        if (value > 0 && ticks > 0)
+            p.addEffect(new MobEffectInstance(marker, ticks, value - 1, false, false, alcohol));
+    }
+
     /** Registers the can availability condition and one effect per supported wine style. */
     public static void register(IEventBus bus) {
         CanCondition.register(bus);
@@ -30,7 +60,10 @@ public final class MealPlatform {
                 BUFFS.computeIfAbsent(
                         key, k -> effects.register(k.substring(6), () -> new Boost(k, modifier)));
         }
+        tipsy = effects.register("tipsy", () -> new Marker(0x9d6c48));
+        work = effects.register("cellar_work", () -> new Marker(0xac8e57));
         effects.register(bus);
+        WineEvents.install();
     }
 
     static void effect(Player p, String id, int ticks, int amp) {

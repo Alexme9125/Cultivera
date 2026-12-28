@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:hops_rhizome"
+    "cvera:hops_rhizome",
+    "cvera:wild_hops"
   ],
   "sections": [
     {
@@ -23,6 +24,10 @@
         {
           "type": "paragraph",
           "text": "成熟后右键可以反复采收§<link;cvera:hops#overview;啤酒花>。如果想回收根茎另找地方种，直接挖掉根部方块即可。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_seed_farm#overview;繁殖与播种>"
         }
       ]
     }

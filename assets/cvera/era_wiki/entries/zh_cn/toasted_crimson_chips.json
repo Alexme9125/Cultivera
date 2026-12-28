@@ -1,0 +1,47 @@
+{
+  "id": "toasted_crimson_chips",
+  "category": "materials",
+  "order": 222,
+  "title": "烘烤绯红菌柄片",
+  "summary": "佳品及以上的酒带有炽烈香，还可搭配辛辣料理或熟猪排。",
+  "icon": "cvera:toasted_crimson_chips",
+  "tags": [
+    "材料与容器",
+    "炽烈香",
+    "烈焰辛香",
+    "暖窖陈香"
+  ],
+  "item_bindings": [
+    "cvera:toasted_crimson_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "桶香与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在熔炉或烟熏炉里烘烤§<link;cvera:crimson_chips#overview;绯红菌柄片>。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_crimson;炽烈香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "典藏组合",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:hops#overview;啤酒花>的辛香可形成烈焰辛香。对燃烧目标的近战伤害增加 1 点，每个目标每秒一次。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:sorghum#overview;高粱>的窖香可形成暖窖陈香。生命不到一半时击退抗性额外增加 0.2。"
+        }
+      ]
+    }
+  ]
+}

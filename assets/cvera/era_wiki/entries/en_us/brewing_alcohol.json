@@ -1,0 +1,147 @@
+{
+  "id": "brewing_alcohol",
+  "category": "cellar_guides",
+  "order": 1007,
+  "title": "Alcohol and sobering up",
+  "summary": "Alcohol ranges from 0 to 9 points. At 7 points you become drunk. You can drink again at 6.",
+  "icon": "cvera:bottle/juice/cvera/dewberry_punch",
+  "tags": [
+    "Brewing guides",
+    "Tipsy",
+    "Drunk",
+    "Cooldown",
+    "Dewberry Juice",
+    "Sweet Dewberry Punch"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Alcohol per bottle",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "All alcoholic drinks share a five-second cooldown. Switching drinks replaces the previous lasting bonus, but alcohol accumulates. Grade, flavor, wood and ice do not change the points per bottle. Check the bottle tooltip before drinking."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Drink",
+            "Points per bottle"
+          ],
+          "rows": [
+            [
+              "Beer, including Dewberry White Ale",
+              "+1"
+            ],
+            [
+              "Fruit wine and undistilled grain wine",
+              "+2"
+            ],
+            [
+              "Distilled spirits",
+              "+3"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, two bottles of §<link;cvera:bottle_wine_brandy_young#overview;Standard Brandy> in quick succession give 6 points. Another beer still grants its effects and brings you to 7."
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "Thresholds",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Points",
+            "State",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "0",
+              "Sober",
+              "None"
+            ],
+            [
+              "1–3",
+              "Light",
+              "None"
+            ],
+            [
+              "4–6",
+              "Tipsy",
+              "No attribute changes"
+            ],
+            [
+              "7–9",
+              "Drunk",
+              "Move 10% slower. No more alcohol."
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "At 6 points, movement returns to normal and the drinking restriction ends. Milk can clear a drink’s bonuses but cannot lower alcohol points."
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "Sobering up faster",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "After your last alcoholic drink, one point fades every 20 seconds. §<link;cvera:bottle_juice_cvera_dewberry#overview;Dewberry Juice> shortens this to 15 seconds and §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch> to 10. Only the faster rate applies. The next alcoholic drink restarts the timer at the normal rate."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "From 9 points",
+            "To 6",
+            "To 0"
+          ],
+          "rows": [
+            [
+              "Unaided",
+              "60 s",
+              "180 s"
+            ],
+            [
+              "Juice",
+              "45 s",
+              "135 s"
+            ],
+            [
+              "Punch",
+              "30 s",
+              "90 s"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Going offline pauses the timer. Sleeping through the night or dying clears all points. To make punch, press dewberries in a §<link;cvera:juicer#overview;Juicer>, then add §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup> in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool>."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;Brewing guide>",
+            "§<link;cvera:brewing_pairings#overview;Flavors and pairings>",
+            "§<link;cvera:brewing_barrels#overview;Aging and distilling>"
+          ]
+        }
+      ]
+    }
+  ]
+}

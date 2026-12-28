@@ -1,0 +1,30 @@
+{
+  "id": "flour_sorghum",
+  "category": "kitchen",
+  "order": 317,
+  "title": "Flour Sorghum",
+  "summary": "Sorghum that yields two portions of flour per grind.",
+  "icon": "cvera:flour_sorghum",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:flour_sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Switch the §<link;cvera:food_processor#overview;Food Processor> to Milling mode and load one portion for two portions of §<link;cvera:sorghum_flour#overview;Sorghum Flour>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;Selecting this form> · §<link;cvera:field_harvest#overview;Harvest timing>"
+        }
+      ]
+    }
+  ]
+}

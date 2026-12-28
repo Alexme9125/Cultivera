@@ -1,0 +1,41 @@
+{
+  "id": "spruce_chips",
+  "category": "materials",
+  "order": 207,
+  "title": "云杉木片",
+  "summary": "烘烤后用来给酒添香。",
+  "icon": "cvera:spruce_chips",
+  "tags": [
+    "材料与容器"
+  ],
+  "item_bindings": [
+    "cvera:spruce_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制取木片",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一根对应的原木放入合成栏，可以得到 8 份木片。放进熔炉或烟熏炉烘烤，得到§<link;cvera:toasted_spruce_chips#overview;烘烤云杉木片>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_spruce;松脂香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:spruce_chips",
+          "title": "云杉木片"
+        }
+      ]
+    }
+  ]
+}

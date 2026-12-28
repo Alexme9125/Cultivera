@@ -23,6 +23,10 @@
         {
           "type": "paragraph",
           "text": "In Mill mode, each wheat or §<link;cvera:sorghum#overview;Sorghum> grinds into 1 §<link;cvera:wheat_flour#overview;Wheat Flour> or §<link;cvera:sorghum_flour#overview;Sorghum Flour> without water. Take flour from the item output slot and pipe purée out from the fluid port."
+        },
+        {
+          "type": "paragraph",
+          "text": "Mill one portion of §<link;cvera:flour_sorghum#overview;Flour Sorghum> for two portions of §<link;cvera:sorghum_flour#overview;Sorghum Flour>. Switch to Purée mode to blend §<link;cvera:dewberry#overview;Dewberry> into §<link;cvera:bottle_sauce_cvera_dewberry#overview;dewberry purée>."
         }
       ]
     },

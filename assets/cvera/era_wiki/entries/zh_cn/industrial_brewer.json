@@ -1,0 +1,67 @@
+{
+  "id": "industrial_brewer",
+  "category": "machines",
+  "order": 115,
+  "title": "工业酿酒机",
+  "summary": "把农作物和水酿成工业果酒、工业谷物酒或工业糖蜜酒。可用管道把原酒送至精馏机。",
+  "icon": "cvera:industrial_brewer",
+  "tags": [
+    "机器与厨具"
+  ],
+  "item_bindings": [
+    "cvera:industrial_brewer"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "使用方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每批耗水 1,000 mB，基础耗时 320 刻（16 秒），共消耗 2,560 FE。4 个苹果或 6 颗甜浆果可酿 750 mB 工业果酒。4 串§<link;cvera:grape#overview;葡萄>或 3 串§<link;cvera:juicy_grape#overview;多汁葡萄>可酿 1,000 mB。"
+        },
+        {
+          "type": "paragraph",
+          "text": "8 份小麦、4 根§<link;cvera:corn#overview;玉米>或 4 份大米各可酿 750 mB 工业谷物酒。4 份§<link;cvera:millet_grain#overview;脱粒粟米>、4 粒§<link;cvera:sorghum#overview;高粱>或 3 粒§<link;cvera:brewing_sorghum#overview;酿造高粱>各可酿 1,000 mB。"
+        },
+        {
+          "type": "paragraph",
+          "text": "8 份糖可酿 500 mB 工业糖蜜酒。8 份§<link;cvera:honey_sorghum#overview;蜜秆粱>或 1 份§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>可酿 1,000 mB。"
+        },
+        {
+          "type": "paragraph",
+          "text": "安装环保纪元后，开工时有 50 mB 培养液可使本批增产 20%，不足时照常生产。开工后补充的培养液从下一批生效。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;工业酿酒与发电> · §<link;cvera:industrial_fruit_wine#overview;工业果酒> · §<link;cvera:industrial_grain_wine#overview;工业谷物酒> · §<link;cvera:industrial_molasses_wine#overview;工业糖蜜酒>"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "title": "供电与升级",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "基础功耗 8 FE/t，输入上限 4,096 FE/t。"
+        },
+        {
+          "type": "paragraph",
+          "text": "四个升级槽支持§<link;mhera:overclocker_upgrade#overview;超频升级>和 §<link;mhera:transformer_upgrade#overview;I/O升级>，也可以安装§<link;mhera:energy_storage_upgrade#overview;储能升级>或§<link;mhera:redstone_inverter_upgrade#overview;红石信号反转升级>。每片 I/O升级会把输入上限提高至原来的 4 倍（最多 4 片），储能升级每片增加 40,000 FE。做自动化时兼容物品抽入（§<link;mhera:pulling_upgrade#overview;抽入升级>、§<link;mhera:advanced_pulling_upgrade#overview;高级抽入升级>）与弹出（§<link;mhera:ejector_upgrade#overview;弹出升级>、§<link;mhera:advanced_ejector_upgrade#overview;高级弹出升级>），流体接口还可以安装§<link;mhera:fluid_pulling_upgrade#overview;流体抽入升级>和§<link;mhera:fluid_ejector_upgrade#overview;流体弹出升级>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:industrial_brewer",
+          "title": "工业酿酒机"
+        }
+      ]
+    }
+  ]
+}

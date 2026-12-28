@@ -1,0 +1,47 @@
+{
+  "id": "toasted_acacia_chips",
+  "category": "materials",
+  "order": 214,
+  "title": "烘烤金合欢木片",
+  "summary": "佳品及以上的酒带有烟熏香，还可搭配熟肉。",
+  "icon": "cvera:toasted_acacia_chips",
+  "tags": [
+    "材料与容器",
+    "烟熏香",
+    "烟熏谷香",
+    "烟熏蜜香"
+  ],
+  "item_bindings": [
+    "cvera:toasted_acacia_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "桶香与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在熔炉或烟熏炉里烘烤§<link;cvera:acacia_chips#overview;金合欢木片>。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_acacia;烟熏香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "典藏组合",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:sorghum#overview;高粱>的粮香可形成烟熏谷香。挖掘方块消耗减半。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:honey_sorghum#overview;蜜秆粱>的蜜糖香可形成烟熏蜜香。疾跑时移速提高 5%。"
+        }
+      ]
+    }
+  ]
+}

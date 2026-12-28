@@ -38,11 +38,30 @@ final class MachinePanel {
                 case "output" -> {
                     if (layout.path().equals("can_shaper")
                             || layout.path().equals("soil_enricher")
+                            || layout.passive()
+                            || layout.path().equals("distiller") && i == 1
                             || layout.path().equals("electric_skillet"))
                         c.blit(COMMON, x - 5, y - 5, 99, 35, 26, 26);
                     else c.slot(x, y);
                 }
                 default -> c.slot(x, y);
+            }
+            if (!menu.getSlot(i).hasItem()) {
+                boolean chip = slot.role().equals("chip");
+                if (chip
+                        || slot.role().equals("bottle")
+                        || layout.path().equals("distiller") && i == 2) {
+                    c.blit(
+                            "cvera:textures/gui/cellar_slots",
+                            x,
+                            y,
+                            chip ? 16 : 0,
+                            0,
+                            16,
+                            16,
+                            32,
+                            16);
+                }
             }
             if (slot.power() && !menu.getSlot(i).isActive())
                 c.fill(x, y, x + 16, y + 16, 0x99101923);

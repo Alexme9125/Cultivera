@@ -39,6 +39,6 @@ abstract class ServingItem extends Item {
             net.minecraft.world.level.Level world,
             List<Component> lines,
             TooltipFlag flag) {
-        ((Serving) this).describe(lines);
+        ((Serving) this).describe(stack, lines);
     }
 }

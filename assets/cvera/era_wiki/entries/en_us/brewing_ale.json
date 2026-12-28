@@ -1,0 +1,152 @@
+{
+  "id": "brewing_ale",
+  "category": "cellar_guides",
+  "order": 1005,
+  "title": "Dewberry White Ale",
+  "summary": "Dewberries and Golden Hops come from the same parents. Their two flavors apiece give four possible notes in Dewberry White Ale.",
+  "icon": "cvera:bottle/wine/dewberry_ale/young",
+  "tags": [
+    "Brewing guides",
+    "Dewberry",
+    "Golden Hops",
+    "Co-fermentation",
+    "Fruit Beer",
+    "Green citrus",
+    "Green peach",
+    "Sweet orange",
+    "Honey peach"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "One pair of parents, two canopies",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Put a wooden fence beside the mother and cross grapes with hops using §<link;cvera:field_breeding#overview;Field pollination>. A leaf canopy gives §<link;cvera:dewberry#overview;dewberries> and a glass canopy gives §<link;cvera:golden_hops#overview;Golden Hops>. Select a flavor within each species before harvesting."
+        },
+        {
+          "type": "paragraph",
+          "text": "Load two dewberries first, followed by three wheat and one portion of Golden Hops. Supply 1,000 mB of water and add four glass bottles last. Lock the ale recipe once the barrel seals so automation waits for all three ingredients."
+        },
+        {
+          "type": "paragraph",
+          "text": "If wheat, Golden Hops, water and bottles arrive before the berries, an unlocked barrel can seal with the recipe for §<link;cvera:bottle_wine_fruit_beer_young#overview;Standard Fruit Beer>."
+        }
+      ]
+    },
+    {
+      "id": "combinations",
+      "title": "When both ingredients have a flavor",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Dewberry",
+            "Golden Hops",
+            "Ale flavor"
+          ],
+          "rows": [
+            [
+              "Tart",
+              "Citrus",
+              "Green citrus"
+            ],
+            [
+              "Tart",
+              "Peach",
+              "Green peach"
+            ],
+            [
+              "Fresh",
+              "Citrus",
+              "Sweet orange"
+            ],
+            [
+              "Fresh",
+              "Peach",
+              "Honey peach"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If just one ingredient has a flavor, the ale keeps that note. Chips can add food pairings to the four combined notes, but none forms a further Reserve blend."
+        }
+      ]
+    },
+    {
+      "id": "tasting",
+      "title": "Drinking with or without food",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Food",
+            "Effect"
+          ],
+          "rows": [
+            [
+              "Green citrus",
+              "Fish and kelp",
+              "Double underwater mining speed, or fivefold with food"
+            ],
+            [
+              "Green peach",
+              "Bread and pastries",
+              "Jump Boost I for 10 s, or 20 s with food"
+            ],
+            [
+              "Sweet orange",
+              "Cooked meat",
+              "Fire Resistance for 8 s, or 16 s with food"
+            ],
+            [
+              "Honey peach",
+              "Desserts and honey",
+              "Slow Falling for 10 s, or 20 s with food"
+            ]
+          ]
+        },
+        {
+          "type": "item_showcase",
+          "title": "Effects and brewing times by grade",
+          "items": [
+            {
+              "item": "cvera:bottle/wine/dewberry_ale/young",
+              "label": "Standard",
+              "target": "cvera:bottle_wine_dewberry_ale_young#overview"
+            },
+            {
+              "item": "cvera:bottle/wine/dewberry_ale/aged",
+              "label": "Premium",
+              "target": "cvera:bottle_wine_dewberry_ale_aged#overview"
+            },
+            {
+              "item": "cvera:bottle/wine/dewberry_ale/reserve",
+              "label": "Reserve",
+              "target": "cvera:bottle_wine_dewberry_ale_reserve#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;Brewing guide>",
+            "§<link;cvera:brewing_flavors#overview;Breeding for flavor>",
+            "§<link;cvera:brewing_barrels#overview;Aging and distilling>",
+            "§<link;cvera:brewing_pairings#overview;Flavors and pairings>"
+          ]
+        }
+      ]
+    }
+  ]
+}

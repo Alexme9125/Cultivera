@@ -1,0 +1,30 @@
+{
+  "id": "golden_hops_seeds",
+  "category": "production",
+  "order": 24,
+  "title": "Golden Hops Seeds",
+  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "icon": "cvera:golden_hops_seeds",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:golden_hops_seeds"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To breed §<link;cvera:golden_hops#overview;Golden Hops>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#vines;Show parents and site> · §<link;cvera:field_seed_farm#overview;Seed production>"
+        }
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 # Dark edge, pulp, body, lit edge, glint. The same ink is used for a fruit's juice, jar and tin.
 FLAVOURS = {
     "apple": "661729 a41e24 e53928 ff7951 ffc391",
+    "jade": "15413f 197260 34ab82 98edb2 e4ffd1",
+    "azure": "2a245d 3d4f9d 6998f5 b2efff f4ffff",
     "cherry": "5c1429 9b1633 cf1e47 ff5071 ffa091",
     "berry": "481533 86143f bf2157 f34678 ffa3a6",
     "plum": "3b153b 742054 aa3360 dd5c86 ff9bb3",
@@ -74,6 +76,10 @@ LABELS = {
     "smoked_ham": "mutton ham",
     "fried_egg": "corn egg",
     "grape": "grape grape",
+    "honey_sorghum": "gold wheat",
+    "dewberry": "jade berry",
+    "dewberry_punch": "lime berry",
+    "moon_grape": "azure grape",
     "corn": "corn corn",
     "roasted_corn": "toast roast",
     "sorghum_flatbread": "toast bread",
@@ -104,11 +110,19 @@ for _fruit, _color in (
 
 PORRIDGE_COLORS = {
     "bowl/corn_porridge": "#fac24d",
+    "bowl/waxy_corn_porridge": "#fbdfa0",
+    "bowl/pearl_millet_porridge": "#e6b267",
+    "bowl/pumpkin_millet_porridge": "#f59238",
     "bowl/sorghum_porridge": "#ae4255",
     "bowl/rice_porridge": "#f6dcaf",
 }
 
-MASH_COLOR = "#b88646"
+INDUSTRIAL = {
+    "industrial_fruit_wine": ("wine", "#bc4962", "工业果酒", "Industrial Fruit Wine"),
+    "industrial_grain_wine": ("mash", "#dea946", "工业谷物酒", "Industrial Grain Wine"),
+    "industrial_molasses_wine": ("mash", "#8d4c2d", "工业糖蜜酒", "Industrial Molasses Wine"),
+    "industrial_spirit": ("wine", "#b6e1e7", "工业烈酒", "Industrial Spirit"),
+}
 
 
 def food_fluid(path):
@@ -123,9 +137,9 @@ def _argb(hex_color, alpha="FF"):
     return (alpha + hex_color.lstrip("#")).upper()
 
 
-def fluid_visuals(liquids, drinks, wines):
+def fluid_visuals(liquids, drinks=None, wines=None):
     """Return {local_fluid_path: [style, argb_hex]} for every registered cvera fluid."""
-    by_drink = {d["id"]: d for d in drinks}
+    from catalog_data import INDUSTRIAL_FLUIDS
     visuals = {}
     for row in liquids:
         fid = row["id"]
@@ -135,13 +149,7 @@ def fluid_visuals(liquids, drinks, wines):
         kind = row["type"]
         pkg = row["package"][6:]
         visuals[local] = [kind, _argb(food_fluid(pkg))]
-    for row in wines:
-        fid = row["id"]
-        if fid.startswith("cvera:"):
-            local = fid[6:]
-            typ = local.split("/")[1]
-            visuals[local] = ["wine", _argb(by_drink[typ]["liquid"])]
-        bp = row["barrel_product"]
-        if bp.startswith("cvera:mash/"):
-            visuals[bp[6:]] = ["mash", _argb(MASH_COLOR)]
+    for local in INDUSTRIAL_FLUIDS:
+        style, tint, _, _ = INDUSTRIAL[local]
+        visuals[local] = [style, _argb(tint)]
     return dict(sorted(visuals.items()))

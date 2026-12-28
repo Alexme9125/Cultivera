@@ -13,7 +13,7 @@ import net.minecraftforge.fluids.ForgeFlowingFluid;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 
-/** Food, mash and wine stay in tanks. Machinera owns the ethanol family. */
+/** Tank fluids include kitchen products and industrial brews. Machinera owns ethanol. */
 final class Ingredients {
     private static final DeferredRegister<FluidType> TYPES =
             DeferredRegister.create(ForgeRegistries.Keys.FLUID_TYPES, "cvera");
@@ -65,7 +65,8 @@ final class Ingredients {
 
         private static FluidType.Properties typeProperties(String path) {
             boolean thick = path.startsWith("sauce/") || path.startsWith("porridge/");
-            boolean mash = path.startsWith("mash/");
+            boolean mash =
+                    path.equals("industrial_grain_wine") || path.equals("industrial_molasses_wine");
             return FluidType.Properties.create()
                     .descriptionId("fluid.cvera." + path.replace('/', '.'))
                     .density(thick ? 1250 : mash ? 1150 : 1020)

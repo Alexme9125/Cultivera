@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 114,
   "title": "精馏机",
-  "summary": "从酿好的酒里提炼乙醇，每批处理 250 mB，产出量只看酒种不看品质。",
+  "summary": "把工业酒精馏成乙醇，或先提浓为工业烈酒以提高每批乙醇产量。",
   "icon": "cvera:rectifier",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "不同的酒能提炼出的乙醇量各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过§<link;cvera:distiller#overview;蒸馏机>。"
+          "text": "接入§<link;cvera:industrial_brewer#overview;工业酿酒机>的出液管。精馏模式每 80 刻处理 250 mB 工业果酒、工业谷物酒或工业糖蜜酒，依次产出 40、60 或 80 mB §<link;mhera:ethanol#overview;乙醇>。"
         },
         {
           "type": "paragraph",
-          "text": "储罐里每积攒 1,000 mB §<link;mhera:ethanol#overview;乙醇>，就能装满 1 个通用流体单元或 1 只铁桶。把这 1,000 mB 乙醇送进§<link;mhera:semifluid_generator#overview;半流质发电机>烧完，可发出 96,000 FE。"
+          "text": "提浓模式每 480 刻处理 1,000 mB 原酒，三类原酒依次得到 250、375 或 500 mB 工业烈酒。切回精馏模式，每 125 mB 工业烈酒可得 100 mB 乙醇。提浓能多回收四分之一乙醇，但需要更多加工时间和电力。"
+        },
+        {
+          "type": "paragraph",
+          "text": "用乙醇发电时可直接精馏。将 1,000 mB 乙醇送进§<link;mhera:semifluid_generator#overview;半流质发电机>烧完，共能发出 96,000 FE。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;工业酿酒与发电> · §<link;cvera:industrial_spirit#overview;工业烈酒>"
         }
       ]
     },

@@ -55,6 +55,22 @@ public final class MachineInput {
         return node.tanks[tank].amount();
     }
 
+    /** Whether the in-flight batch reserved this liquid at startup. */
+    public boolean reservedTank(int tank) {
+        return node.batch.locksTank(tank);
+    }
+
+    /** Only identified food crop data may pass non-template ingredient checks. */
+    public static boolean crop(ItemStack stack) {
+        if (standard(stack)) return true;
+        return !stack.isEmpty()
+                && com.cultivera.cvera.cellar.WineData.clean(stack)
+                && com.cultivera.cvera.cellar.WineData.wood(stack).isEmpty()
+                && com.cultivera.cvera.agriculture.FieldVarieties.acceptsFlavor(
+                        MachineAutomation.id(stack),
+                        com.cultivera.cvera.cellar.WineData.flavor(stack));
+    }
+
     /** Selected processing mode. */
     public int mode() {
         return node.mode;

@@ -130,7 +130,8 @@ mods.each { id, jar ->
 def generated = layout.buildDirectory.dir('generated/data')
 def dataTask = tasks.register('generateResources', Exec) {
     inputs.files(rootProject.fileTree('src/datagen'), rootProject.file('tools/catalog_data.py'),
-                 rootProject.file('tools/guide.py'), rootProject.file('tools/generate_data.py'))
+                 rootProject.file('tools/guide.py'), rootProject.file('tools/advancements.py'),
+                 rootProject.file('tools/wine_lang.py'), rootProject.file('tools/generate_data.py'))
     inputs.property('target',target)
     if (modern) inputs.dir(rootProject.file('assets/cvera/models/item'))
     doFirst { project.delete(generated.get()) }
@@ -167,8 +168,11 @@ if (providers.gradleProperty('cvera.qa').map { it.toBoolean() }.getOrElse(false)
         sourceSets.main.resources.srcDir rootProject.file("src/qa/$structures/src/main/resources")
         tasks.named("compileJava") {
             source(rootProject.fileTree("src/qa/shared/src/main/java") {
-                include '**/FarmChecks.java', '**/WorkshopExtension.java'
+                include '**/FarmChecks.java', '**/FieldChecks.java', '**/WorkshopExtension.java'
                 if (!modern) include '**/KitchenMatrix.java'
+            })
+            if (!modern) source(rootProject.fileTree("src/qa/$structures/src/main/java") {
+                include '**/FieldStateProbe.java'
             })
             source(rootProject.fileTree("src/qa/$platform/shared/src/main/java") {
                 include '**/CropGrowthProbe.java'
@@ -180,7 +184,7 @@ if (providers.gradleProperty('cvera.qa').map { it.toBoolean() }.getOrElse(false)
                 include '**/HeadExpansion.java'
             })
             if (!modern) source(rootProject.fileTree("src/qa/$platform/$mc/src/main/java") {
-                include '**/PanelCapture.java'
+                include '**/PanelCapture.java', '**/ProbePlayer.java'
             })
         }
     } else {

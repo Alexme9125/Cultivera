@@ -73,6 +73,7 @@ public final class RemovalCheck {
                             !stack.isEmpty() && barrel.put(slot++, stack).isEmpty(),
                             "failed to prime barrel");
                 }
+                barrel.put(3, WorkshopPlatform.itemStack("minecraft:glass_bottle", 4));
                 barrel.fill(0, "minecraft:water", 1000, false);
                 barrel.mode = 2;
                 FarmChecks.run(level, barrel, 10000, 6005);
@@ -106,8 +107,11 @@ public final class RemovalCheck {
                     "raw stack changed");
             FarmChecks.test(
                     batch.getInt("grade") == 1
-                            && batch.getString("fluid1").equals(brew + "/young")
-                            && batch.getInt("amount1") == 1000
+                            && batch.getCompound("signature")
+                                    .getString("grade0")
+                                    .equals(brew + "/young")
+                            && batch.getCompound("signature").getInt("take3") == 4
+                            && !batch.contains("fluid1")
                             && batch.getInt("paid") == 5,
                     "grade or progress changed " + batch);
             FarmChecks.test(
@@ -131,16 +135,26 @@ public final class RemovalCheck {
                 FarmChecks.test(
                         barrel.batch.sealed()
                                 && barrel.batch.grade() == 1
-                                && barrel.amount(1) == 1000,
+                                && barrel.item(5).isEmpty(),
                         "restored grade");
                 if (phase.equals("restore")) {
                     barrel.redstone = 1;
                     FarmChecks.run(level, barrel, 20000, 5995);
                     FarmChecks.test(
-                            barrel.batch.grade() == 2
-                                    && barrel.amount(1) == 1000
-                                    && barrel.fluid(1).equals(brew + "/aged"),
+                            barrel.batch.grade() == 2 && barrel.item(5).isEmpty(),
                             "resuming restored batch");
+                    barrel.batch.open();
+                    FarmChecks.test(
+                            barrel.item(5).getCount() == 4
+                                    && barrel.item(5)
+                                            .is(
+                                                    WorkshopPlatform.itemStack(
+                                                                    Catalogs.active()
+                                                                            .vintageItem(
+                                                                                    brew + "/aged"),
+                                                                    1)
+                                                            .getItem()),
+                            "restored bottles");
                 }
             }
             LogUtils.getLogger()

@@ -1,0 +1,37 @@
+{
+  "id": "millet_grain",
+  "category": "kitchen",
+  "order": 319,
+  "title": "Threshed Millet",
+  "summary": "Grains threshed from pearl millet.",
+  "icon": "cvera:millet_grain",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:millet_grain"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook two portions with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two servings of §<link;cvera:bowl_pearl_millet_porridge#overview;Pearl Millet Porridge>. Combine one portion with a pumpkin for §<link;cvera:pumpkin_millet_mix#overview;Pumpkin Millet Mix>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:millet_grain",
+          "title": "Threshed Millet"
+        }
+      ]
+    }
+  ]
+}

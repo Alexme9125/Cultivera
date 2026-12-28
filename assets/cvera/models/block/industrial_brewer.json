@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "cvera:block/industrial_brewer",
+    "top": "cvera:block/industrial_brewer_top",
+    "side": "cvera:block/industrial_brewer_side"
+  }
+}

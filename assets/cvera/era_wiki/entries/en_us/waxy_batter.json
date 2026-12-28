@@ -1,0 +1,37 @@
+{
+  "id": "waxy_batter",
+  "category": "kitchen",
+  "order": 322,
+  "title": "Waxy Corn Batter",
+  "summary": "A batter made with waxy corn and sugar.",
+  "icon": "cvera:waxy_batter",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:waxy_batter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mix an ear of §<link;cvera:waxy_corn#overview;Waxy Corn> with sugar in the crafting grid and cook it over a campfire for §<link;cvera:waxy_corn_cake#overview;Waxy Corn Cake>."
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:waxy_batter",
+          "title": "Waxy Corn Batter"
+        }
+      ]
+    }
+  ]
+}

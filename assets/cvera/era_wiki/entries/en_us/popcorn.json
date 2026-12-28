@@ -1,0 +1,26 @@
+{
+  "id": "popcorn",
+  "category": "kitchen",
+  "order": 324,
+  "title": "Popcorn",
+  "summary": "A handful of kernels popped over a fire.",
+  "icon": "cvera:popcorn",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:popcorn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roast one ear of §<link;cvera:popping_corn#overview;Popping Corn> over a campfire for a serving that restores 4 hunger and 3 saturation."
+        }
+      ]
+    }
+  ]
+}

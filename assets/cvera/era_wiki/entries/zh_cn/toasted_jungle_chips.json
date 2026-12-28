@@ -1,0 +1,47 @@
+{
+  "id": "toasted_jungle_chips",
+  "category": "materials",
+  "order": 212,
+  "title": "烘烤丛林木片",
+  "summary": "佳品及以上的酒带有热带木香，还可搭配水果。",
+  "icon": "cvera:toasted_jungle_chips",
+  "tags": [
+    "材料与容器",
+    "热带木香",
+    "百果香",
+    "雨林蜜香"
+  ],
+  "item_bindings": [
+    "cvera:toasted_jungle_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "桶香与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在熔炉或烟熏炉里烘烤§<link;cvera:jungle_chips#overview;丛林木片>。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_jungle;热带木香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "典藏组合",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:lantern_fruit#overview;灯笼果>的热带果香可形成百果香。灯笼果酒的摔落减伤提高至 40%。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:lantern_fruit#overview;灯笼果>的蜜香可形成雨林蜜香。缓降结束后 15 秒内，摔落伤害减半。"
+        }
+      ]
+    }
+  ]
+}

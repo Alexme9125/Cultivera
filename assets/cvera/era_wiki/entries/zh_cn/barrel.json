@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 111,
   "title": "酒桶",
-  "summary": "不耗电的木质发酵桶，每批用 1,000 mB 水酿酒，酿到设定的目标品质后自动开阀出液。",
+  "summary": "每批用 1,000 mB 水、4 个玻璃瓶和一份酒方的原料。达到目标品质后自动装瓶。",
   "icon": "cvera:barrel",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,33 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "往酒桶里按配方精确放入原料和 1,000 mB 水就会自动密封发酵，比如 4 串§<link;cvera:grape#overview;葡萄>配水能酿出 1,000 mB 红葡萄酒。每轮发酵耗时 6,000 刻（5 分钟），最多可以连续发酵三轮，品质依次升为标准、佳品和典藏，到达你设定的目标品质后酒桶会自动开阀。"
+          "text": "先选品质，再把 4 串§<link;cvera:grape#overview;葡萄>、4 个玻璃瓶和一桶水放进酒桶。每轮耗时 6,000 刻（5 分钟），完成一、二、三轮分别得到标准、佳品、典藏品质的 4 瓶红葡萄酒。"
         },
         {
           "type": "paragraph",
-          "text": "同一批酒只要取走了一部分，桶里剩下的酒就会锁定在当前品质，不会再继续升级。想一次多酿几批可以改用§<link;cvera:iron_barrel#overview;铁皮酒桶>，而高粱和玉米酿出的酒醪不能直接饮用，需要送进§<link;cvera:distiller#overview;蒸馏机>继续蒸馏。"
+          "text": "想保留原料风味，直接封桶即可。可选放一片§<link;cvera:toasted_oak_chips#overview;烘烤橡木片>等烘烤木片，第二轮起可多搭配一类食物，第三轮能与指定风味形成复合香型。也可以用一块冰代替木片，冷浸酒直接获得配餐效果，风味持续时间减半。"
+        },
+        {
+          "type": "paragraph",
+          "text": "未满一轮时中止只退回空玻璃瓶，原料和水全部损失。满一轮后提前开阀，按已完成的最高品质装瓶。要一次酿几批，可以改用§<link;cvera:iron_barrel#overview;铁皮酒桶>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "啤酒每瓶增加 1 点酒意，果酒和谷物酿造酒增加 2 点，烈酒增加 3 点。4 至 6 点为微醺。达到 7 点后暂时不能喝酒，移速降低 10%。最后一口酒后每 20 秒退 1 点，§<link;cvera:bottle_juice_cvera_dewberry#overview;青露果汁>和§<link;cvera:bottle_juice_cvera_dewberry_punch#overview;蜜露果饮>可加快消退。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_guide#overview;酿造指南> · §<link;cvera:brewing_barrels#overview;封桶与蒸馏> · §<link;cvera:brewing_casks#overview;桶香与复合香型>"
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "酿酒手册",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "主手拿普通书右击酒桶，查阅酿酒手册。再次右击翻到下一页，潜行右击返回上一页。取酒或饮用时可记录风味。"
         }
       ]
     },

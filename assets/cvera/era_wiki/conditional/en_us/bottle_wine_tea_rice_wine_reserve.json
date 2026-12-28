@@ -1,7 +1,7 @@
 {
   "id": "bottle_wine_tea_rice_wine_reserve",
   "category": "wine",
-  "order": 827,
+  "order": 833,
   "title": "Reserve Tea Rice Wine",
   "summary": "Drinking this grants +8% attack speed and +0.05 knockback resistance for 60 seconds.",
   "icon": "cvera:bottle/wine/tea_rice_wine/reserve",
@@ -22,25 +22,25 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each batch takes 3 Rice, 1 portion of Dried Tea Leaves, and 1,000 mB of water. Set the target grade to Reserve and ferment for 3 rounds; a §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes), while an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
+          "text": "Use 3 Rice, 1 portion of Dried Tea Leaves, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
         },
         {
           "type": "paragraph",
-          "text": "One batch yields 1,000 mB, enough for 4 bottles. Rice from either Farmer's Delight or Kaleidoscope Cookery works, as long as each batch uses only one mod's rice."
+          "text": "The barrel fills four bottles at the selected grade. Rice from either Farmer's Delight or Kaleidoscope Cookery works, as long as each batch uses only one mod's rice."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
         }
       ]
     },
     {
       "id": "serving",
-      "title": "Drinking and refining",
+      "title": "Drinking and pairings",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
-        },
-        {
-          "type": "paragraph",
-          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 35 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
+          "text": "Each bottle adds 2 alcohol points and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
         },
         {
           "type": "paragraph",

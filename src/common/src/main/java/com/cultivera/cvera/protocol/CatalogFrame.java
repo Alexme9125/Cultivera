@@ -1,6 +1,7 @@
 package com.cultivera.cvera.protocol;
 
 import com.cultivera.cvera.catalog.CatalogSnapshot;
+import com.cultivera.cvera.cellar.IndustrialBrewing;
 import java.io.*;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
@@ -14,7 +15,7 @@ import java.util.*;
  */
 public final class CatalogFrame {
     /** Required channel revision. */
-    public static final String VERSION = "6"; // Kitchen order requests and expanded menu slots.
+    public static final String VERSION = "7"; // Bottled vintages and three synchronized tanks.
 
     /** Hard cap below the smallest supported clientbound transport limit. */
     public static final int MAX_BYTES = 768 * 1024;
@@ -36,7 +37,20 @@ public final class CatalogFrame {
         names.addAll(plan.wines().keySet());
         names.addAll(plan.crops().keySet());
         plan.liquids().values().forEach(l -> names.add(l.filled()));
-        plan.wines().values().forEach(w -> names.add(w.barrelProduct()));
+        plan.wines()
+                .values()
+                .forEach(
+                        w -> {
+                            names.add(w.barrelProduct());
+                            names.add(w.bottle());
+                        });
+        plan.stills().keySet().forEach(key -> names.add(plan.vintageItem(key)));
+        names.addAll(IndustrialBrewing.FLUIDS);
+        IndustrialBrewing.WOOD.forEach(
+                wood -> {
+                    names.add("cvera:" + wood + "_chips");
+                    names.add("cvera:toasted_" + wood + "_chips");
+                });
         names.forEach(s -> digest.update((s + "\n").getBytes(StandardCharsets.UTF_8)));
         StringBuilder path = new StringBuilder("cvera:catalog/fe4/");
         new TreeMap<>(modules)

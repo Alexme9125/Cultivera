@@ -1,0 +1,378 @@
+{
+  "id": "brewing_casks",
+  "category": "cellar_guides",
+  "order": 1004,
+  "title": "Wood and Reserve blends",
+  "summary": "Ten woods give 19 Reserve blends. Round two adds food pairings. Round three brings out a matching blend.",
+  "icon": "cvera:toasted_oak_chips",
+  "tags": [
+    "Brewing guides",
+    "Wood chips",
+    "Finish",
+    "Blend",
+    "Vanilla oak",
+    "Pine resin",
+    "Fresh wood",
+    "Tropical wood",
+    "Smoked",
+    "Charred oak",
+    "Briny wood",
+    "Cherry blossom",
+    "Fiery",
+    "Dusky wood",
+    "Spring blossom",
+    "Vanilla honey",
+    "Woodland",
+    "Flame spice",
+    "Sea breeze",
+    "Spring fruit",
+    "Midnight",
+    "Snowy pine",
+    "Orchard",
+    "Jungle honey",
+    "Salted citrus",
+    "White peach",
+    "Smoked grain",
+    "Warm cellar",
+    "Vanilla cream",
+    "Toasted caramel",
+    "Smoked honey",
+    "Fresh rice",
+    "Roasted nuts"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Match the flavor to a wood",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft a log or stem into eight portions of chips, then toast them in a furnace or smoker. On 1.19.2, combine §<link;cvera:birch_chips#overview;Birch Chips> with a pink tulip for one portion of §<link;cvera:cherry_chips#overview;Cherry Chips>, then toast those chips."
+        },
+        {
+          "type": "paragraph",
+          "text": "Add one portion of toasted chips per batch before sealing. After two rounds the finish expands the range of foods that can trigger the ingredient’s bonus. After three rounds the combinations below also grant a blend effect."
+        },
+        {
+          "type": "paragraph",
+          "text": "For example, floral grapes and §<link;cvera:toasted_cherry_chips#overview;Toasted Cherry Chips> pair with fruit or desserts at Premium grade. At Reserve grade, Spring blossom heals an extra 1 HP after three seconds and again after six."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_oak;Vanilla oak> · §<link;cvera:brewing_casks#wood_spruce;Pine resin> · §<link;cvera:brewing_casks#wood_birch;Fresh wood> · §<link;cvera:brewing_casks#wood_jungle;Tropical wood> · §<link;cvera:brewing_casks#wood_acacia;Smoked> · §<link;cvera:brewing_casks#wood_dark_oak;Charred oak> · §<link;cvera:brewing_casks#wood_mangrove;Briny wood> · §<link;cvera:brewing_casks#wood_cherry;Cherry blossom> · §<link;cvera:brewing_casks#wood_crimson;Fiery> · §<link;cvera:brewing_casks#wood_warped;Dusky wood>"
+        }
+      ]
+    },
+    {
+      "id": "wood_oak",
+      "title": "Vanilla oak",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_oak_chips#overview;Toasted Oak Chips> also allow pairings with bread and pastries."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Honeyed",
+              "Vanilla honey",
+              "Absorption lasts 90 s"
+            ],
+            [
+              "Creamy",
+              "Vanilla cream",
+              "Restores 2 extra hunger points"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_spruce",
+      "title": "Pine resin",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_spruce_chips#overview;Toasted Spruce Chips> also allow pairings with fish and kelp and mushrooms."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Herbal",
+              "Woodland",
+              "Also shortens new Weakness and Slowness effects"
+            ],
+            [
+              "Crisp",
+              "Snowy pine",
+              "Sprint exhaustion −25%"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_birch",
+      "title": "Fresh wood",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_birch_chips#overview;Toasted Birch Chips> also allow pairings with vegetables and porridge and rice."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Fresh",
+              "Spring fruit",
+              "Uses 25% less air underwater"
+            ],
+            [
+              "Peach",
+              "White peach",
+              "+10% mining speed with axes, hoes and shovels"
+            ],
+            [
+              "Rice",
+              "Fresh rice",
+              "Restores 2 more saturation"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_jungle",
+      "title": "Tropical wood",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_jungle_chips#overview;Toasted Jungle Chips> also allow pairings with fruit."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Tropical",
+              "Orchard",
+              "Lantern Fruit Wine reduces fall damage by 40%"
+            ],
+            [
+              "Nectar",
+              "Jungle honey",
+              "Halves fall damage for 15 s after Slow Falling ends"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_acacia",
+      "title": "Smoked",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_acacia_chips#overview;Toasted Acacia Chips> also allow pairings with cooked meat."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Grain",
+              "Smoked grain",
+              "Halves mining exhaustion"
+            ],
+            [
+              "Molasses",
+              "Smoked honey",
+              "+5% movement speed while sprinting"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_dark_oak",
+      "title": "Charred oak",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_dark_oak_chips#overview;Toasted Dark Oak Chips> also allow pairings with stews and soups."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Caramel",
+              "Toasted caramel",
+              "Fire Resistance lasts 12 s, or 24 s with food"
+            ],
+            [
+              "Nutty",
+              "Roasted nuts",
+              "+0.15 knockback resistance while sneaking"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_mangrove",
+      "title": "Briny wood",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_mangrove_chips#overview;Toasted Mangrove Chips> also allow pairings with fish and kelp."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Tart",
+              "Sea breeze",
+              "Swim 15% faster during this drink’s Water Breathing"
+            ],
+            [
+              "Citrus",
+              "Salted citrus",
+              "Take 15% less projectile damage"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_cherry",
+      "title": "Cherry blossom",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_cherry_chips#overview;Toasted Cherry Chips> also allow pairings with desserts and honey."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Floral",
+              "Spring blossom",
+              "Heals 1 more HP after 3 s and again after 6 s"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_crimson",
+      "title": "Fiery",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_crimson_chips#overview;Toasted Crimson Chips> also allow pairings with spicy dishes or pork chops."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Spiced",
+              "Flame spice",
+              "+1 melee damage to burning targets, once per target per second"
+            ],
+            [
+              "Cellar",
+              "Warm cellar",
+              "+0.2 knockback resistance below half health"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wood_warped",
+      "title": "Dusky wood",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:toasted_warped_chips#overview;Toasted Warped Chips> also allow pairings with mushrooms and glow berries and chorus fruit."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Blend",
+            "Extra effect"
+          ],
+          "rows": [
+            [
+              "Delicate",
+              "Midnight",
+              "Sneak 25% faster during this drink’s Night Vision"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;Brewing guide>",
+            "§<link;cvera:brewing_flavors#overview;Breeding for flavor>",
+            "§<link;cvera:brewing_barrels#overview;Aging and distilling>",
+            "§<link;cvera:brewing_pairings#overview;Flavors and pairings>"
+          ]
+        }
+      ]
+    }
+  ]
+}
