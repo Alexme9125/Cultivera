@@ -3,7 +3,7 @@
   "category": "production",
   "order": 22,
   "title": "Moon Grape",
-  "summary": "One bunch makes a bottle of night vision juice.",
+  "summary": "Press one bunch for night vision juice, or ferment four bunches into moon grape wine.",
   "icon": "cvera:moon_grape",
   "tags": [
     "Growing and harvesting"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Press a bunch in a §<link;cvera:juicer#overview;Juicer> for 250 mB of §<link;cvera:bottle_juice_cvera_moon_grape#overview;moon grape juice>. Drinking the bottled juice grants 30 seconds of Night Vision. Eating the fruit gives no effect."
+          "text": "Press a bunch in a §<link;cvera:juicer#overview;Juicer> for 250 mB of §<link;cvera:bottle_juice_cvera_moon_grape#overview;moon grape juice>; drinking the bottled juice grants 30 seconds of Night Vision, while eating the fruit gives no effect. Four bunches with four glass bottles and 1,000 mB of water ferment into §<link;cvera:bottle_wine_moon_wine_young#overview;moon grape wine> in a §<link;cvera:barrel#overview;Barrel>."
         },
         {
           "type": "paragraph",

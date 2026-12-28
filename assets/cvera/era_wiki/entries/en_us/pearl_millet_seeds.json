@@ -1,9 +1,9 @@
 {
   "id": "pearl_millet_seeds",
   "category": "production",
-  "order": 30,
+  "order": 27,
   "title": "Pearl Millet Seeds",
-  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "summary": "Hybrid seeds for pearl millet. The crop grows two blocks tall, so leave one empty block above the farmland.",
   "icon": "cvera:pearl_millet_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To breed §<link;cvera:pearl_millet#overview;Pearl Millet>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+          "text": "Breed §<link;cvera:pearl_millet#overview;Pearl Millet> in the field and stabilize its §<link;mhera:crop_seed_bag#overview;Seed Bag> on crop sticks before planting on farmland or rich soil farmland. Starting at stage 4 it grows two blocks tall, and any block overhead stalls it at stage 3. No fence is needed. Harvesting with an empty hand leaves the bred plant in the soil to regrow, so use shears or seed production mode to multiply seed bags."
         },
         {
           "type": "paragraph",

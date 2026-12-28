@@ -3,7 +3,7 @@
   "category": "production",
   "order": 16,
   "title": "蜜秆粱",
-  "summary": "成熟的甜秆可以榨汁、熬糖浆。",
+  "summary": "成熟的甜秆可以榨汁、熬糖浆，也能酿造蜜秆甜酒或工业糖蜜酒。",
   "icon": "cvera:honey_sorghum",
   "tags": [
     "种植与收获"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "把两份甜秆放进§<link;cvera:juicer#overview;榨汁机>，不加水就能榨出 250 mB §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;蜜秆粱甜汁>。攒到 500 mB 就能熬§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>。"
+          "text": "把两份甜秆放进§<link;cvera:juicer#overview;榨汁机>，不加水就能榨出 250 mB §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;蜜秆粱甜汁>，攒到 500 mB 就能熬§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>。用 4 份甜秆配 4 个玻璃瓶和 1,000 mB 水在§<link;cvera:barrel#overview;酒桶>中可酿出§<link;cvera:bottle_wine_sweet_wine_young#overview;蜜秆甜酒>，蒸馏后成为§<link;cvera:bottle_wine_sorghum_rum_young#overview;蜜秆朗姆酒>。在§<link;cvera:industrial_brewer#overview;工业酿酒机>中投入 8 份甜秆和 1,000 mB 水，可酿出 1,000 mB §<link;cvera:industrial_molasses_wine#overview;工业糖蜜酒>。"
         },
         {
           "type": "paragraph",

@@ -3,7 +3,7 @@
   "category": "production",
   "order": 21,
   "title": "灯笼果",
-  "summary": "会发光的果实，可以直接吃。",
+  "summary": "会发光的果实，可直接食用、整串悬挂照明，或酿造灯笼果酒。",
   "icon": "cvera:lantern_fruit",
   "tags": [
     "种植与收获"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "想把果实挂起来照明，等植株成熟时用剪刀取下整枝§<link;cvera:hanging_lantern_fruit#overview;灯笼果串>。已经摘下的散果不能再拼回去。"
+          "text": "想把果实挂起来照明，等植株成熟时用剪刀取下整枝§<link;cvera:hanging_lantern_fruit#overview;灯笼果串>，已经摘下的散果不能再拼回去。把 4 颗灯笼果、4 个玻璃瓶和 1,000 mB 水放入§<link;cvera:barrel#overview;酒桶>，可以酿造§<link;cvera:bottle_wine_lantern_wine_young#overview;灯笼果酒>。"
         },
         {
           "type": "paragraph",

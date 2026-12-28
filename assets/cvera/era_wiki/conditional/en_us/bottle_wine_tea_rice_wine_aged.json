@@ -22,11 +22,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use 3 Rice and 1 portion of Dried Tea Leaves, 4 empty glass bottles and 1,000 mB of water per batch. Set the grade to Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds)."
+          "text": "Use 3 Rice and 1 portion of Dried Tea Leaves, 4 empty glass bottles and 1,000 mB of water per batch. Set the grade to Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds). Rice from either Farmer's Delight or Kaleidoscope Cookery works, as long as each batch uses only one mod's rice."
         },
         {
           "type": "paragraph",
-          "text": "The barrel fills four bottles at the selected grade. Rice from either Farmer's Delight or Kaleidoscope Cookery works, as long as each batch uses only one mod's rice."
+          "text": "The barrel fills four bottles at the selected grade."
         },
         {
           "type": "paragraph",

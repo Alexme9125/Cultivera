@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 316,
   "title": "Popping Corn",
-  "summary": "Corn selected for popping over a fire.",
+  "summary": "Corn selected for popping over a fire or brewing whiskey mash.",
   "icon": "cvera:popping_corn",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Roast an ear on a campfire for §<link;cvera:popcorn#overview;Popcorn>. Ordinary §<link;cvera:corn#overview;Corn> gives §<link;cvera:roasted_corn#overview;Roasted Corn>."
+          "text": "Roast an ear on a campfire for §<link;cvera:popcorn#overview;Popcorn>, whereas ordinary §<link;cvera:corn#overview;Corn> gives §<link;cvera:roasted_corn#overview;Roasted Corn>. Four ears can also replace ordinary corn in a §<link;cvera:barrel#overview;Barrel> for §<link;cvera:bottle_mash_corn_whiskey_young#overview;corn mash>. Keep one corn variety per batch."
         },
         {
           "type": "paragraph",

@@ -1,9 +1,9 @@
 {
   "id": "moon_grape_seeds",
   "category": "production",
-  "order": 29,
+  "order": 26,
   "title": "月露葡萄种子",
-  "summary": "杂交作物的种子，野生植株不会掉落这种种子。",
+  "summary": "月露葡萄的杂交种子，野生葡萄不会掉落，种植时需搭藤蔓支架。",
   "icon": "cvera:moon_grape_seeds",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "培育§<link;cvera:moon_grape#overview;月露葡萄>要先用§<link;cvera:pollination_brush#overview;采粉刷>给田里的母株授粉。从种子袋中选育出稳定品系后，可以种回田里。留种时请保留种子袋里的品系记录。"
+          "text": "培育§<link;cvera:moon_grape#overview;月露葡萄>要先用§<link;cvera:pollination_brush#overview;采粉刷>在田间授粉，在作物架上把品系选育稳定后再用§<link;mhera:crop_seed_bag#overview;种子袋>种回耕地。同其他葡萄藤一样，旁边需立一格木栅栏或在正上方挂农夫乐事的绳索，否则会停在第 3 阶段。成熟后空手采摘果实，植株退回第 4 阶段继续生长。"
         },
         {
           "type": "paragraph",

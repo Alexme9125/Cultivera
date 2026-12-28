@@ -3,7 +3,7 @@
   "category": "production",
   "order": 16,
   "title": "Honey Sorghum",
-  "summary": "Ripe stalks yield sweet juice for making syrup.",
+  "summary": "Ripe stalks can be pressed for juice and syrup, or brewed into sweet wine and industrial molasses wine.",
   "icon": "cvera:honey_sorghum",
   "tags": [
     "Growing and harvesting"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Press two stalks in a §<link;cvera:juicer#overview;Juicer> without added water for 250 mB of §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;sweet sorghum juice>. Save 500 mB to cook into §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup>."
+          "text": "Press two stalks in a §<link;cvera:juicer#overview;Juicer> without added water for 250 mB of §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;sweet sorghum juice>, and save 500 mB to cook into §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup>. Ferment four stalks with four glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> for §<link;cvera:bottle_wine_sweet_wine_young#overview;sweet sorghum wine>, which distills into §<link;cvera:bottle_wine_sorghum_rum_young#overview;sweet sorghum rum>. Eight stalks with 1,000 mB of water in an §<link;cvera:industrial_brewer#overview;Industrial Brewer> produce 1,000 mB of §<link;cvera:industrial_molasses_wine#overview;Industrial Molasses Wine>."
         },
         {
           "type": "paragraph",

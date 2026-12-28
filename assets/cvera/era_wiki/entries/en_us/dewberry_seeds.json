@@ -3,7 +3,7 @@
   "category": "production",
   "order": 23,
   "title": "Dewberry Seeds",
-  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "summary": "Hybrid seeds for dewberries. Wild plants never drop these, and the vine needs a support on farmland.",
   "icon": "cvera:dewberry_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To breed §<link;cvera:dewberry#overview;Dewberry>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+          "text": "To breed §<link;cvera:dewberry#overview;Dewberry>, pollinate a mother plant in the field with a §<link;cvera:pollination_brush#overview;Pollination Brush> and stabilize a line from the resulting §<link;mhera:crop_seed_bag#overview;Seed Bag> on crop sticks. Once planted on farmland or rich soil farmland, place a wooden fence directly beside it or hang a Farmer's Delight rope above it, or the vine stalls at stage 3. Pick ripe fruit with an empty hand to let the vine regrow from stage 4, and keep stable seed bags to expand."
         },
         {
           "type": "paragraph",

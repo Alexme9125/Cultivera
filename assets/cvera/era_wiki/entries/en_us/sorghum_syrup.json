@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 321,
   "title": "Sweet Sorghum Syrup",
-  "summary": "Concentrated sweet sorghum juice for blending drinks.",
+  "summary": "Concentrated sweet sorghum juice for blending drinks or brewing industrial molasses wine.",
   "icon": "cvera:sorghum_syrup",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Cook 500 mB of §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;sweet sorghum juice> in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> for 8 seconds at a total cost of 2,560 FE. Mix the syrup with 250 mB of §<link;cvera:bottle_juice_cvera_dewberry#overview;dewberry juice> in the same machine for §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch>."
+          "text": "Cook 500 mB of §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;sweet sorghum juice> in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> for 8 seconds at a total cost of 2,560 FE. Mix one portion with 250 mB of §<link;cvera:bottle_juice_cvera_dewberry#overview;dewberry juice> in the same machine for §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch>. One portion with 1,000 mB of water in an §<link;cvera:industrial_brewer#overview;Industrial Brewer> yields 1,000 mB of §<link;cvera:industrial_molasses_wine#overview;Industrial Molasses Wine>, which takes half as many §<link;cvera:honey_sorghum#overview;Honey Sorghum> stalks as loading stalks directly."
         }
       ]
     }

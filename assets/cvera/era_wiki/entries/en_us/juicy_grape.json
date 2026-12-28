@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 312,
   "title": "Juicy Grapes",
-  "summary": "Fruit from a grape vine selected for juice.",
+  "summary": "Fruit from a grape vine selected for higher juice yield and brewing.",
   "icon": "cvera:juicy_grape",
   "tags": [
     "Ingredients and meals"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "One bunch yields 250 mB of §<link;cvera:bottle_juice_cvera_grape#overview;grape juice> in a §<link;cvera:juicer#overview;Juicer> without water, matching two bunches of ordinary §<link;cvera:grape#overview;Grape>."
+          "text": "One bunch yields 250 mB of §<link;cvera:bottle_juice_cvera_grape#overview;grape juice> in a §<link;cvera:juicer#overview;Juicer> without water, the same as two bunches of ordinary §<link;cvera:grape#overview;Grape>. Four bunches ferment into §<link;cvera:bottle_wine_red_wine_young#overview;red wine> in a §<link;cvera:barrel#overview;Barrel>, and three bunches with 1,000 mB of water yield 1,000 mB of §<link;cvera:industrial_fruit_wine#overview;Industrial Fruit Wine> in an §<link;cvera:industrial_brewer#overview;Industrial Brewer>."
         },
         {
           "type": "paragraph",

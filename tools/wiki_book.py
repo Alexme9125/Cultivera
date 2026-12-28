@@ -293,6 +293,8 @@ class Book:
         if key.startswith("mhera:"):
             return MACHINERA[key.split(":")[1]][self.i]
         key = local(key)
+        if key in INDUSTRIAL_FLUIDS:
+            return self.strings["fluid.cvera." + key]
         prefix = "block" if key in self.machines else "item"
         return self.strings[prefix + ".cvera." + key.replace("/", ".")]
 
@@ -1142,13 +1144,13 @@ class Book:
                 f"Distill four bottles of {self.link(base)} in the {{distiller}} for two bottles of spirits and two empty glass bottles. Grade, flavor and finish must match and carry over.",
             )
         if drink_id == "sorghum_spirit":
-            output += self.t(
+            process += self.t(
                 "每批也可以改用 3 份{brewing_sorghum}。两种高粱不能混用，用水量和产出的酒醪都相同。",
-                " You can replace the ordinary grain with three portions of {brewing_sorghum}. Keep the two types separate. Both recipes use the same amount of water and produce the same mash.",
+                " You can also replace the ordinary grain with three portions of {brewing_sorghum}. Keep the two types separate. Both recipes use the same amount of water and produce the same mash.",
             )
         if drink_id in ("tea_rice_wine", "rice_wine"):
             module = module or MODULES["farmersdelight"][self.i]
-            output += self.t(
+            process += self.t(
                 "农夫乐事和森罗厨房的大米都能用，但同一批里只能用同一个模组的大米。",
                 " Rice from either Farmer's Delight or Kaleidoscope Cookery works, as long as each batch uses only one mod's rice.",
             )
@@ -1166,7 +1168,7 @@ class Book:
             self.page(base, "wine", self.t("不可直接饮用，四瓶酒醪可蒸馏成两瓶烈酒。", "Undrinkable mash. Four bottles yield two bottles of spirits."),
                       [section("overview", self.t("酿造与蒸馏", "Brewing and distilling"),
                                self.links(process),
-                               self.links(self.t(f"取出 4 瓶同品质、同风味和工艺的酒醪，用{{distiller}}制成 2 瓶{self.link(key)}并收回 2 个空瓶。",
+                               self.links(self.t(f"取出 4 瓶品质、风味和工艺一致的酒醪，用{{distiller}}制成 2 瓶{self.link(key)}并收回 2 个空瓶。",
                                f"Use a {{distiller}} to turn four bottles of matching mash into two bottles of {self.link(key)} and recover two empty bottles.")))])
         amount = 3 if route != "ferment" else 1 if drink_id.endswith(("_beer", "_ale")) else 2
         serving = self.t(

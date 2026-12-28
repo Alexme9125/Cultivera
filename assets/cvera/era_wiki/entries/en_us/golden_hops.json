@@ -3,7 +3,7 @@
   "category": "production",
   "order": 18,
   "title": "Golden Hops",
-  "summary": "The golden cones lend a fruity aroma to beer.",
+  "summary": "The golden cones brew fruit beer on their own or dewberry white ale with dewberries.",
   "icon": "cvera:golden_hops",
   "tags": [
     "Growing and harvesting"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Ferment one portion with three wheat, four glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> to brew §<link;cvera:bottle_wine_fruit_beer_young#overview;fruit beer>. Select the aging target before starting a premium or reserve batch."
+          "text": "Ferment one portion with three wheat, four glass bottles, and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> to brew §<link;cvera:bottle_wine_fruit_beer_young#overview;fruit beer>. Load two §<link;cvera:dewberry#overview;dewberries> first with the same ingredients to co-ferment §<link;cvera:bottle_wine_dewberry_ale_young#overview;dewberry white ale>. Select the aging target before starting a premium or reserve batch."
         },
         {
           "type": "paragraph",

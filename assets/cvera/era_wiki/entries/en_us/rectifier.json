@@ -22,7 +22,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Concentrate mode takes 480 ticks per 1,000 mB of the same three brews, yielding 250, 375 or 500 mB of industrial spirit. Switch to Rectify to recover 100 mB of ethanol per 125 mB of spirit. Concentration yields 25% more ethanol at a higher processing cost."
+          "text": "Concentrate mode takes 480 ticks per 1,000 mB of the same three brews and produces 250, 375, or 500 mB of industrial spirit. Switch to Rectify to recover 100 mB of ethanol per 125 mB of spirit. Concentration yields 25% more ethanol at a higher processing cost."
         },
         {
           "type": "paragraph",

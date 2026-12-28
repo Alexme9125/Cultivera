@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place the board on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Select the result, feed ingredients from above and tools from the left. One raw beef yields two minced beef with Farmer's Delight or three raw cow offal with Cookery. Free cooking prefers Farmer's Delight recipes."
+          "text": "Place the board on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Select the result, feed ingredients from above and tools from the left. One raw beef yields two minced beef with Farmer's Delight or three raw cow offal with Kaleidoscope Cookery. Free cooking prefers Farmer's Delight recipes."
         },
         {
           "type": "paragraph",
-          "text": "Farmer's Delight retains Fortune and chance drops. Quick Knife reduces cutting time for Cookery. Leave room for all byproducts. The machine applies durability costs when the batch finishes."
+          "text": "Farmer's Delight retains Fortune and chance drops. Quick Knife reduces cutting time for Kaleidoscope Cookery. Leave room for all byproducts. The machine applies durability costs when the batch finishes."
         }
       ]
     },

@@ -3,7 +3,7 @@
   "category": "kitchen",
   "order": 319,
   "title": "脱粒粟米",
-  "summary": "珍珠粟脱粒后得到的粟米。",
+  "summary": "珍珠粟脱粒后得到的粟米，用于煮粥或酿造工业谷物酒。",
   "icon": "cvera:millet_grain",
   "tags": [
     "面点与备料"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "两份粟米加 500 mB 水在§<link;cvera:porridge_cooker#overview;电粥锅>中可煮出两碗§<link;cvera:bowl_pearl_millet_porridge#overview;碗装珍珠粟粥>。也可以用一份粟米和一个南瓜合成§<link;cvera:pumpkin_millet_mix#overview;南瓜粟米粥料>。"
+          "text": "两份粟米加 500 mB 水在§<link;cvera:porridge_cooker#overview;电粥锅>中可煮出两碗§<link;cvera:bowl_pearl_millet_porridge#overview;碗装珍珠粟粥>，也可以用一份粟米和一个南瓜合成§<link;cvera:pumpkin_millet_mix#overview;南瓜粟米粥料>。在§<link;cvera:industrial_brewer#overview;工业酿酒机>中放入 4 份粟米和 1,000 mB 水，可酿出 1,000 mB §<link;cvera:industrial_grain_wine#overview;工业谷物酒>。"
         }
       ]
     },

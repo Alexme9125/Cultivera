@@ -1,9 +1,9 @@
 {
   "id": "honey_flax_seeds",
   "category": "production",
-  "order": 25,
+  "order": 29,
   "title": "蜜绒麻种子",
-  "summary": "杂交作物的种子，野生植株不会掉落这种种子。",
+  "summary": "蜜绒麻的杂交种子，种在普通耕地上即可，不需要搭支架或预留额外高度。",
   "icon": "cvera:honey_flax_seeds",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "培育§<link;cvera:honey_flax#overview;蜜绒麻>要先用§<link;cvera:pollination_brush#overview;采粉刷>给田里的母株授粉。从种子袋中选育出稳定品系后，可以种回田里。留种时请保留种子袋里的品系记录。"
+          "text": "野生亚麻不会掉落这种种子。通过田间授粉获得后代§<link;mhera:crop_seed_bag#overview;种子袋>，在作物架上选育稳定后再种回耕地或沃土耕地，就能收获§<link;cvera:honey_flax#overview;蜜绒麻>。植株只占一格高度，不需要木栅栏或绳索。扩种时请保留稳定品系的种子袋，或切换为批量制种。"
         },
         {
           "type": "paragraph",

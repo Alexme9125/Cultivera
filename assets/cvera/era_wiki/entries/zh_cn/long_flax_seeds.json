@@ -1,9 +1,9 @@
 {
   "id": "long_flax_seeds",
   "category": "production",
-  "order": 28,
+  "order": 30,
   "title": "长缕麻种子",
-  "summary": "杂交作物的种子，野生植株不会掉落这种种子。",
+  "summary": "长缕麻的杂交种子，只需种在耕地上，不用搭架，也不占两格高度。",
   "icon": "cvera:long_flax_seeds",
   "tags": [
     "种植与收获"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "培育§<link;cvera:long_flax#overview;长缕麻>要先用§<link;cvera:pollination_brush#overview;采粉刷>给田里的母株授粉。从种子袋中选育出稳定品系后，可以种回田里。留种时请保留种子袋里的品系记录。"
+          "text": "培育§<link;cvera:long_flax#overview;长缕麻>要先经田间授粉，再将§<link;mhera:crop_seed_bag#overview;种子袋>放上作物架稳定品系。种回耕地或沃土耕地后，植株只占一格高度，无需木栅栏或绳索支撑。稳定后可用剪刀留种、切换批量制种或配合§<link;cvera:seed_tape#overview;播种带>成行补种。"
         },
         {
           "type": "paragraph",

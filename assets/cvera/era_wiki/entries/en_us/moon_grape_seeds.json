@@ -1,9 +1,9 @@
 {
   "id": "moon_grape_seeds",
   "category": "production",
-  "order": 29,
+  "order": 26,
   "title": "Moon Grape Seeds",
-  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "summary": "Hybrid seeds for moon grapes. Wild vines never drop these, and the plant needs a fence or rope.",
   "icon": "cvera:moon_grape_seeds",
   "tags": [
     "Growing and harvesting"
@@ -18,7 +18,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "To breed §<link;cvera:moon_grape#overview;Moon Grape>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+          "text": "Breed §<link;cvera:moon_grape#overview;Moon Grape> with a §<link;cvera:pollination_brush#overview;Pollination Brush> in the field, stabilize the line on crop sticks, and plant its §<link;mhera:crop_seed_bag#overview;Seed Bag> on farmland. Like regular grapevines, it needs a wooden fence beside it or a Farmer's Delight rope overhead to grow past stage 3. Pick ripe bunches with an empty hand and the vine regrows from stage 4."
         },
         {
           "type": "paragraph",

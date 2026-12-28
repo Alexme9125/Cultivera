@@ -3,7 +3,7 @@
   "category": "production",
   "order": 17,
   "title": "青露果",
-  "summary": "可以鲜食，也可以榨汁或做成果酱。",
+  "summary": "可以鲜食、榨汁或做成果酱，也能酿造青露果酒和青露白啤。",
   "icon": "cvera:dewberry",
   "tags": [
     "种植与收获"
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "两份青露果可以榨出 250 mB §<link;cvera:bottle_juice_cvera_dewberry#overview;青露果汁>，加§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>制成§<link;cvera:bottle_juice_cvera_dewberry_punch#overview;瓶装蜜露果饮>。想做§<link;cvera:bottle_sauce_cvera_dewberry#overview;青露果酱>，就把§<link;cvera:food_processor#overview;料理机>调到制酱模式。"
+          "text": "两份青露果可在§<link;cvera:juicer#overview;榨汁机>中榨出 250 mB §<link;cvera:bottle_juice_cvera_dewberry#overview;青露果汁>，加§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>调成§<link;cvera:bottle_juice_cvera_dewberry_punch#overview;瓶装蜜露果饮>；把§<link;cvera:food_processor#overview;料理机>切到制酱模式则能打成§<link;cvera:bottle_sauce_cvera_dewberry#overview;青露果酱>。在§<link;cvera:barrel#overview;酒桶>中放入 4 份青露果、4 个玻璃瓶和 1,000 mB 水可酿成§<link;cvera:bottle_wine_dewberry_wine_young#overview;青露果酒>；改放 2 份青露果、3 份小麦和 1 份§<link;cvera:golden_hops#overview;金香穗>则可合酿§<link;cvera:bottle_wine_dewberry_ale_young#overview;青露白啤>（先放青露果，避免提前封桶成果香啤酒）。"
         },
         {
           "type": "paragraph",

@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use 4 §<link;cvera:sorghum#overview;Sorghum>, 4 empty glass bottles and 1,000 mB of water per batch. Set the grade to Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds)."
+          "text": "Use 4 §<link;cvera:sorghum#overview;Sorghum>, 4 empty glass bottles and 1,000 mB of water per batch. Set the grade to Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds). You can also replace the ordinary grain with three portions of §<link;cvera:brewing_sorghum#overview;Brewing Sorghum>. Keep the two types separate. Both recipes use the same amount of water and produce the same mash."
         },
         {
           "type": "paragraph",
-          "text": "Distill four bottles of §<link;cvera:bottle_mash_sorghum_spirit_aged#overview;Premium Bottled Sorghum Mash> in the §<link;cvera:distiller#overview;Distiller> for two bottles of spirits and two empty glass bottles. Grade, flavor and finish must match and carry over. You can replace the ordinary grain with three portions of §<link;cvera:brewing_sorghum#overview;Brewing Sorghum>. Keep the two types separate. Both recipes use the same amount of water and produce the same mash."
+          "text": "Distill four bottles of §<link;cvera:bottle_mash_sorghum_spirit_aged#overview;Premium Bottled Sorghum Mash> in the §<link;cvera:distiller#overview;Distiller> for two bottles of spirits and two empty glass bottles. Grade, flavor and finish must match and carry over."
         },
         {
           "type": "paragraph",
