@@ -126,7 +126,7 @@ def pages(book):
                 inline(t("先种一株{grape}和一株{hops}，两株旁边都要有木栅栏。在葡萄上方留一格空气，再搭树叶棚。两株都开花后，用{pollination_brush}右击啤酒花，再右击葡萄。",
                          "Grow {grape} and {hops}. Place wooden fences beside both vines. Leave one air block above the grapevine and cover it with leaves. Once both plants flower, use a {pollination_brush} on the hops, then on the vine.")),
                 inline(t("看到橙色花标后，等葡萄成熟再空手右击，收下一袋后代种子。下一次换成玻璃棚试试。用剪刀会留下母株的品系，放弃这次杂交。",
-                         "An orange flower marks the pollinated vine. When ripe, right-click with an empty hand to collect a bag of offspring. Try glass overhead for the next cross. Shearing saves the mother’s line and discards this cross.")),
+                         "An orange flower marks the pollinated vine. When ripe, right-click with an empty hand to collect a bag of offspring. Try glass overhead for the next cross. Shearing saves the mother's line and discards this cross.")),
                 cards([("pollination_brush", "field_pollination", "人工授粉", "Pollination"),
                        ("grape", "field_selection", "作物架选育", "Selection"),
                        ("seed_tape", "field_seed_farm", "扩种", "Seed plots"),
@@ -152,7 +152,7 @@ def pages(book):
                          "One loaded {pollination_brush} covers one plant. A {silk_brush} made with {honey_flax} covers four. Sneak while collecting to replace any pollen left on the brush."))),
             section("site", t("检查母株", "Inspect the mother plant"),
                 inline(t("把带花粉的刷子放到副手，主手拿{mhera:cropnalyzer}，站直右击母株。分析器会列出可用的棚顶或底块。只检查母株所在的位置，供粉株附近的布置不影响结果。",
-                         "Hold the loaded brush in your off hand and the {mhera:cropnalyzer} in your main hand. Use it on the mother without sneaking to check canopy or soil options. Only the mother’s site counts.")),
+                         "Hold the loaded brush in your off hand and the {mhera:cropnalyzer} in your main hand. Use it on the mother without sneaking to check canopy or soil options. Only the mother's site counts.")),
                 t("换回刷子授粉。母株一旦出现橙色花标，后代就已确定。再换棚顶或底块，只会影响以后的授粉。",
                   "Switch back to the brush to pollinate. Once the orange flower appears, the offspring is fixed. Later changes to the canopy or soil only affect future crosses.")),
             section("blocked", t("刷子没有生效", "If the brush has no effect"),
@@ -161,18 +161,18 @@ def pages(book):
                 topic("field_crosses", t("核对亲本、棚顶和底块", "Check the parents and the site"))),
         ], t(["花粉", "采粉刷", "母株", "开花"], ["pollen", "brush", "mother plant", "flowering"]))
 
-    sections = [section("overview", t("看母株的位置", "Read the mother’s site"),
+    sections = [section("overview", t("看母株的位置", "Read the mother's site"),
         t("以下四组亲本各有两种结果。底块放在紧贴耕地的正下方。棚顶在植株正上方一格，或中间留一格空气。普通玻璃块既能做棚顶，也能做底块，位置取决于亲本。",
           "The following sections reveal all outcomes. Put the base block directly under the farmland. Place a canopy above the plant with at most one air block in between. Plain glass can be either a canopy or a base, depending on the parents."))]
     for group, (mother, pollen, results) in PAIRS.items():
         site = t(CROPS[mother]["zh"], book.name(mother))
         title = site + " × " + book.name(pollen)
         if group == "vines":
-            rule = t("两种藤蔓都能做母株。母株旁边的东、南、西、北任一格必须有木栅栏。平时能支撑藤蔓的绳索不能代替这段栅栏。",
+            rule = t("两种藤蔓都能做母株。母株旁边的东南西北四个方向中，至少有一格必须立着木栅栏。平时能支撑藤蔓的绳索不能代替这段栅栏。",
                      "Either vine can be the mother. A wooden fence must be directly north, south, east or west of it. A supporting rope alone does not satisfy this cross.")
         elif group == "grain":
             rule = t("玉米和高粱都能做母株。给高秆留出头顶一格，把底块放在母株的耕地下方。",
-                     "Either grain can be the mother. Leave room above for the upper stalk and put the base block under the mother’s farmland.")
+                     "Either grain can be the mother. Leave room above for the upper stalk and put the base block under the mother's farmland.")
         else:
             rule = t("从作物架上成熟的" + link(pollen) + "采粉，再给普通田里的" + link(mother, site) + "授粉。看母株的底块。",
                      "Collect pollen from mature " + link(pollen) + " on a crop stick. Apply it to " + link(mother) + " in the field. Check the base block under that plant.")
@@ -187,14 +187,14 @@ def pages(book):
     rows = [(t(CROPS[key]["zh"], book.name(key)), *[pair[book.i] for pair in FORMS[key]]) for key in CROPS if key in FOUNDERS]
     rows.append((t("八种杂交作物", "All eight hybrids"), *[pair[book.i] for pair in FORMS["dewberry"]]))
     add("field_selection", t("从田间到作物架", "From farmland to crop sticks"),
-        t("田间收种能找到新品系。选留后代，逐项固定生长、产量、抗性、分型和风味。",
+        t("田间收种能找到新品系。选留后代，逐项固定生长、产量和抗性，以及分型与风味。",
           "Field pollination starts a line. Select offspring to stabilize growth, gain, resistance, form and flavor independently."),
         "grape_seeds", [
             section("overview", t("保住选中的植株", "Save the chosen line"),
                 inline(t("用{mhera:cropnalyzer}鉴定田里收来的种子袋。在空交叉架两侧各放一座作物架，种下两株相同品种的作物。亲本不足时，可以先用剪刀对成熟的架上植株留种，再栽下第二株。",
                          "Scan the new bags with a {mhera:cropnalyzer}. Plant two bags of the same species on opposite sides of an empty crossing stick. If you have only one plant, use shears on it when ripe and plant the saved seed beside the crossing.")),
                 t("从交叉架选出合意的后代，让它接替亲本。每项性状连续保留三代就会稳定。田间再次授粉得到的是新一轮候选种，稳定进度从头计算。",
-                  "Choose an offspring on the crossing stick to replace a parent. Each trait stabilizes after three generations of selection. Pollinating a field plant again starts the offspring’s counters from zero."),
+                  "Choose an offspring on the crossing stick to replace a parent. Each trait stabilizes after three generations of selection. Pollinating a field plant again starts the offspring's counters from zero."),
                 topic("mhera:crop_selection", t("查看性状继承与主亲本规则", "Inheritance and the main parent"))),
             section("forms", t("同一作物的两个分型", "Two forms of each crop"),
                 table(t(["作物", "分型一", "分型二"], ["Crop", "First form", "Second form"]), rows),
@@ -210,7 +210,7 @@ def pages(book):
         "seed_tape", [
             section("overview", t("田间标记", "Field markers"),
                 inline(t("对成熟植株使用剪刀，放弃这一茬收成，保留母株品系的一袋种子。灯笼果要潜行剪取才能留种。已授粉的母株若要收取后代，务必空手采收。",
-                         "Shear a ripe crop to trade the harvest for one bag of the mother’s seed. Sneak while shearing lantern fruit to save seed. To take the offspring of a pollinated plant, pick with an empty hand.")),
+                         "Shear a ripe crop to trade the harvest for one bag of the mother's seed. Sneak while shearing lantern fruit to save seed. To take the offspring of a pollinated plant, pick with an empty hand.")),
                 table(t(["标记", "手动收获", "收割机"], ["Marker", "Hand harvest", "Harvester"]),
                       t([["橙色花标", "空手收后代", "跳过"], ["蓝色保留株", "可采粉", "跳过"],
                          ["绿色制种株", "2 袋，多籽型 4 袋", "收种"], ["晚收葡萄", "等晚收标记再摘", "等到晚收"]],

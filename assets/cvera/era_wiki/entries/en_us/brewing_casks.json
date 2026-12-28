@@ -52,11 +52,11 @@
         },
         {
           "type": "paragraph",
-          "text": "Add one portion of toasted chips per batch before sealing. After two rounds the finish expands the range of foods that can trigger the ingredient’s bonus. After three rounds the combinations below also grant a blend effect."
+          "text": "Add one portion of toasted chips per batch before sealing. After two rounds the finish expands the range of foods that can trigger the ingredient's bonus. After three rounds the combinations below also grant a blend effect."
         },
         {
           "type": "paragraph",
-          "text": "For example, floral grapes and §<link;cvera:toasted_cherry_chips#overview;Toasted Cherry Chips> pair with fruit or desserts at Premium grade. At Reserve grade, Spring blossom heals an extra 1 HP after three seconds and again after six."
+          "text": "For example, floral grapes and §<link;cvera:toasted_cherry_chips#overview;Toasted Cherry Chips> pair with fruit or desserts at Premium grade. At Reserve grade, Spring blossom heals an extra 1 health after three seconds and again after six."
         },
         {
           "type": "paragraph",
@@ -268,7 +268,7 @@
             [
               "Tart",
               "Sea breeze",
-              "Swim 15% faster during this drink’s Water Breathing"
+              "Swim 15% faster during this drink's Water Breathing"
             ],
             [
               "Citrus",
@@ -353,7 +353,7 @@
             [
               "Delicate",
               "Midnight",
-              "Sneak 25% faster during this drink’s Night Vision"
+              "Sneak 25% faster during this drink's Night Vision"
             ]
           ]
         }

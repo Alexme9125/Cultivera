@@ -1118,16 +1118,13 @@ class Book:
         summary = self.t(f"饮用后获得{benefit}，持续 {seconds} 秒。", f"Drinking this grants {benefit} for {seconds} seconds.")
         input_row = self.drinks[route] if route not in ("ferment", "mash") else drink
         ingredients = [part.split("@") for part in input_row["ingredients"].split()]
-        batch_inputs = [self.quantity(raw, count) for raw, count in ingredients] + [
-            self.t("4 个空玻璃瓶", "4 empty glass bottles"), self.t("1,000 mB 水", "1,000 mB of water")
-        ]
-        batch_text = self.join(batch_inputs)
+        ing_text = self.join([self.quantity(raw, count) for raw, count in ingredients])
         wood_dur = self.duration(int(self.machines["barrel"]["ticks"]) * n)
         iron_dur = self.duration(int(self.machines["iron_barrel"]["ticks"]) * n)
         rounds = self.t(f"{n} 轮", f"{n} round" if n == 1 else f"{n} rounds")
         process = self.t(
-            f"每批需要{batch_text}。目标品质选“{grade_name}”，共酿 {rounds}。用{{barrel}}需要 {wood_dur}，用{{iron_barrel}}需要 {iron_dur}。",
-            f"Use {batch_text} per batch. Set the grade to {grade_name} and ferment for {rounds}. A {{barrel}} takes {wood_dur}. An {{iron_barrel}} takes {iron_dur}.",
+            f"每批投入 {ing_text}，并配 4 个空玻璃瓶和 1,000 mB 水。目标品质选“{grade_name}”，共酿 {rounds}。用{{barrel}}需要 {wood_dur}，用{{iron_barrel}}需要 {iron_dur}。",
+            f"Use {ing_text}, 4 empty glass bottles and 1,000 mB of water per batch. Set the grade to {grade_name} and ferment for {rounds}. A {{barrel}} takes {wood_dur}. An {{iron_barrel}} takes {iron_dur}.",
         )
         if route == "ferment":
             output = self.t("达到目标品质后自动装成 4 瓶。", "The barrel fills four bottles at the selected grade.")
@@ -1253,7 +1250,7 @@ def generate(save, zh, en):
             accent_color="#7CB060",
             title=dict(zh_cn="农厨纪元", en_us="Cultivera"),
             subtitle=dict(
-                zh_cn="田间杂交、烹饪、酒桶酿造与工业酿酒", en_us="Field breeding, cooking, barrel aging and industrial brewing"
+                zh_cn="田间杂交、厨房烹饪与酿造工艺", en_us="Field breeding, cooking, barrel aging and industrial brewing"
             ),
             landing_entry="cvera:field",
         ),

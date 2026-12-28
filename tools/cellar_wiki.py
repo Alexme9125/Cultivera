@@ -96,7 +96,7 @@ def pages(book):
                 text(f"酒款决定基础增益，品质决定它持续多久。要让同一种酒适合不同用途，先看{field}和{frames}，再挑带风味的收获物。酿酒时可加木片扩展配餐，或用冰冷浸。",
                      f"The drink sets the base bonus and its grade sets the duration. For different uses of the same drink, see {field} and {frames} to select flavorful produce. Toasted chips add food pairings, while ice allows a cold steep."),
                 text("只安装机电纪元和农厨纪元可以制作 18 款酒。农夫乐事或森罗厨房的大米可酿清米酒，森罗厨房的干茶叶还能用来酿茶香米酒。森罗酒馆另有冰葡萄可酿冰葡萄酿。",
-                     "Machinera and Cultivera provide 18 drinks. Rice from Farmer’s Delight or Kaleidoscope Cookery adds rice wine. Dried tea leaves from Kaleidoscope Cookery allow tea rice wine, and ice grapes from Kaleidoscope Tavern allow ice wine."),
+                     "Machinera and Cultivera provide 18 drinks. Rice from Farmer's Delight or Kaleidoscope Cookery adds rice wine. Dried tea leaves from Kaleidoscope Cookery allow tea rice wine, and ice grapes from Kaleidoscope Tavern allow ice wine."),
                 shelf(t("酒庄与工厂", "Cellar and factory"),
                       ["barrel", "iron_barrel", "distiller", "industrial_brewer", "rectifier"]),
             ),
@@ -150,7 +150,7 @@ def pages(book):
             ),
             _section(
                 "distilling", t("四瓶原料蒸成两瓶烈酒", "Four bottles in, two spirits out"),
-                text(f"{{distiller}}每次收 4 瓶同种、同品质、同风味和同工艺的原酒或酒醪，退回 2 个空瓶。两瓶烈酒继承品质、风味和桶香。每次消耗 {batch_cost('distiller'):,} FE，耗时 200 刻。酒醪不能直接喝。",
+                text(f"{{distiller}}每次收 4 瓶同种且品质、风味和工艺一致的原酒或酒醪，退回 2 个空瓶。两瓶烈酒继承品质、风味和桶香。每次消耗 {batch_cost('distiller'):,} FE，耗时 200 刻。酒醪不能直接喝。",
                      f"The {{distiller}} takes four bottles of the same wine or mash with matching grades, flavors and finishes. It returns two empty bottles and two spirits that retain those traits. Each run costs {batch_cost('distiller'):,} FE over 200 ticks. Mash cannot be drunk."),
                 _table(t(("原酒或酒醪", "蒸馏成品"), ("Wine or mash", "Spirit")), [
                     [book.name("bottle/" + source + "/young"), book.name("bottle/wine/" + product + "/young")]
@@ -178,7 +178,7 @@ def pages(book):
             _section(
                 "overview", t("先选品种，再选风味", "Select the crop, then the flavor"),
                 text(f"想酿花香红葡萄酒，先在母株的耕地下放苔藓块，再用{{pollination_brush}}给两株无风味的葡萄做同种授粉。收下后代种子袋，种到作物架上，就能收获带花香的葡萄。要蜜甜风味，另取两株无风味亲本，把底块换成蜂蜜块。操作见{field}。",
-                     f"For floral red wine, cross two unflavored grapevines with a {{pollination_brush}}. Put moss below the mother’s farmland. Plant the offspring seed bag on a crop stick to grow floral grapes. For honeyed grapes, use a fresh pair of unflavored vines over a honey block. See {field}."),
+                     f"For floral red wine, cross two unflavored grapevines with a {{pollination_brush}}. Put moss below the mother's farmland. Plant the offspring seed bag on a crop stick to grow floral grapes. For honeyed grapes, use a fresh pair of unflavored vines over a honey block. See {field}."),
                 text("其他底块会随机选出一种风味。亲本已有风味后，换底块不会改香。品种间杂交可获得青露果等新作物，随后再用两株同种后代选育风味。",
                      "Other substrates give a random first flavor. Changing the block cannot rewrite a selected flavor. A cross between species may produce a new crop such as a dewberry. Breed two plants of that species to select its flavor."),
             ),
@@ -192,7 +192,7 @@ def pages(book):
             ),
             _section(
                 "line", t("固定风味与扩种", "Stabilizing a line"),
-                text(f"未稳定的植株已经能收获带风味的作物。想批量制种，在{frames}中连续保留目标风味三代，并把生长、产量、抗性和分型分别固定。",
+                text(f"未稳定的植株已经能收获带风味的作物。想批量制种，在{frames}中连续保留目标风味三代，并分别固定生长、产量和抗性以及分型。",
                      f"Harvest flavored produce as soon as the trait appears. For bulk seed production, retain the desired flavor for three generations on crop sticks. Stabilize growth, yield, resistance and form as well. See {frames}."),
                 text("只有一方稳定时，后代优先继承该亲本的风味。两个不同风味都稳定时，以主亲本为准。田间授粉以母株为主亲本。两种风味都没稳定时，记得逐株检查后代。",
                      "A stable flavor takes priority. If both parents have different stable flavors, the primary parent decides. The mother is primary in the field. Inspect the offspring individually when neither flavor is stable."),
@@ -217,9 +217,9 @@ def pages(book):
             text("把一根原木或菌柄合成 8 份木片，再用熔炉或烟熏炉烘烤。1.19.2 版可用 1 份{birch_chips}和 1 朵粉红色郁金香合成 1 份{cherry_chips}，仍需烘烤。",
                  "Craft a log or stem into eight portions of chips, then toast them in a furnace or smoker. On 1.19.2, combine {birch_chips} with a pink tulip for one portion of {cherry_chips}, then toast those chips."),
             text("封桶前每批放 1 份烘烤木片。满两轮后，即使没有形成复合香型，桶香也能让更多食物触发原料的配餐效果。满三轮时，下面列出的组合还会获得额外效果。",
-                 "Add one portion of toasted chips per batch before sealing. After two rounds the finish expands the range of foods that can trigger the ingredient’s bonus. After three rounds the combinations below also grant a blend effect."),
+                 "Add one portion of toasted chips per batch before sealing. After two rounds the finish expands the range of foods that can trigger the ingredient's bonus. After three rounds the combinations below also grant a blend effect."),
             text("例如，花香葡萄加{toasted_cherry_chips}，酿到佳品时可用水果或甜点配餐。酿到典藏会形成春樱花香，饮用后第 3 秒和第 6 秒还能各恢复 1 点生命。",
-                 "For example, floral grapes and {toasted_cherry_chips} pair with fruit or desserts at Premium grade. At Reserve grade, Spring blossom heals an extra 1 HP after three seconds and again after six."),
+                 "For example, floral grapes and {toasted_cherry_chips} pair with fruit or desserts at Premium grade. At Reserve grade, Spring blossom heals an extra 1 health after three seconds and again after six."),
         )
     ]
     casks[0]["blocks"].append(dict(type="paragraph", text=" · ".join(
@@ -259,7 +259,7 @@ def pages(book):
                      f"Put a wooden fence beside the mother and cross grapes with hops using {field}. A leaf canopy gives {{dewberry|dewberries}} and a glass canopy gives {{golden_hops}}. Select a flavor within each species before harvesting."),
                 text("先放 2 份青露果，再放 3 份小麦和 1 份金香穗，备好 1,000 mB 水，最后放 4 个玻璃瓶。封桶后锁定青露白啤配方，自动投料时就会等齐三种原料。",
                      "Load two dewberries first, followed by three wheat and one portion of Golden Hops. Supply 1,000 mB of water and add four glass bottles last. Lock the ale recipe once the barrel seals so automation waits for all three ingredients."),
-                text("如果先备齐小麦、金香穗、水和玻璃瓶，未锁定配方的酒桶可能会提前酿成{bottle/wine/fruit_beer/young}。",
+                text("如果先备齐小麦和金香穗，并放好水与玻璃瓶，未锁定配方的酒桶可能会提前酿成{bottle/wine/fruit_beer/young}。",
                      "If wheat, Golden Hops, water and bottles arrive before the berries, an unlocked barrel can seal with the recipe for {bottle/wine/fruit_beer/young}."),
             ),
             _section(
@@ -289,7 +289,7 @@ def pages(book):
             text("单饮就有酒款和原料风味的效果。饮酒前 30 秒内，或饮酒后基础酒效仍在时，吃一道相配的食物即可增强风味。罐头沿用原食材的类别。每瓶只增强一次，后吃只补差额。",
                  "The drink and its flavor take effect on their own. Eat a matching food in the 30 seconds before drinking or while the base bonus lasts. Cans count as their original ingredient. Each bottle pairs once. Eating afterwards grants only the difference."),
             text("花香红葡萄酒单饮恢复 2 点生命。先吃苹果再喝酒，一次恢复 4 点。先喝酒再吃{can/minecraft/apple}，会补回另外 2 点。再吃水果不会重复触发。",
-                 "A floral red wine heals 2 HP. Eat an apple first and it heals 4 HP at once. If you drink first, {can/minecraft/apple} supplies the other 2 HP. Another fruit will not trigger the bonus again."),
+                 "A floral red wine heals 2 health. Eat an apple first and it heals 4 health at once. If you drink first, {can/minecraft/apple} supplies the other 2 health. Another fruit will not trigger the bonus again."),
             text(f"表内列出各风味相配的食物。佳品和典藏还可按{topic('casks')}搭配其他料理。冷浸直接按配餐强度结算，风味时长减半，进食不会再次增强。",
                  f"These lists give the original food matches. For extra matches at Premium and Reserve grades, see {topic('casks')}. Cold steeping gives paired strength for half the flavor duration and cannot be enhanced again by eating."),
         )
@@ -309,7 +309,7 @@ def pages(book):
         "examples", t("带什么出门", "Packing for a trip"),
         text("下矿前可以用{bowl/sorghum_porridge}搭配粮香高粱烧，挖掘速度提高 20%。准备潜水时，带上熟鳕鱼和青酸青露果酒，水下呼吸可持续 40 秒。",
              "Before mining, pair {bowl/sorghum_porridge} with a grain-flavored sorghum spirit for 20% faster mining. For a dive, pack cooked cod and tart dewberry wine for 40 seconds of Water Breathing."),
-        text(f"查找青柑、青桃、蜜橙和蜜桃的配餐，见{topic('ale')}。",
+        text(f"查找青柑和青桃，以及蜜橙和蜜桃的配餐，见{topic('ale')}。",
              f"For green citrus, green peach, sweet orange and honey peach pairings, see {topic('ale')}."),
     ))
     publish(
@@ -329,7 +329,7 @@ def pages(book):
         [
             _section(
                 "overview", t("一瓶增加多少酒意", "Alcohol per bottle"),
-                text("所有酒共用 5 秒饮用冷却。换酒会替换上一瓶的持续效果，酒意则继续累加。木片、冰、风味和品质都不改变每瓶的酒意。可在酒瓶提示里查看饮用后的预计点数。",
+                text("所有酒共用 5 秒饮用冷却。换酒会替换上一瓶的持续效果，酒意则继续累加。木片和冰，以及风味与品质，都不改变每瓶的酒意。可在酒瓶提示里查看饮用后的预计点数。",
                      "All alcoholic drinks share a five-second cooldown. Switching drinks replaces the previous lasting bonus, but alcohol accumulates. Grade, flavor, wood and ice do not change the points per bottle. Check the bottle tooltip before drinking."),
                 _table(t(("酒类", "每瓶酒意"), ("Drink", "Points per bottle")), [
                     [t("啤酒，含青露白啤", "Beer, including Dewberry White Ale"), "+1"],
@@ -343,12 +343,12 @@ def pages(book):
                 "threshold", t("酒意状态", "Thresholds"),
                 _table(t(("点数", "状态", "影响"), ("Points", "State", "Effect")), [
                     ["0", t("清醒", "Sober"), t("无惩罚", "None")],
-                    ["1–3", t("小酌", "Light"), t("无惩罚", "None")],
-                    ["4–6", t("微醺", "Tipsy"), t("不改变属性", "No attribute changes")],
-                    ["7–9", t("醉酒", "Drunk"), t("移速降低 10%，暂停饮酒", "Move 10% slower. No more alcohol.")],
+                    [t("1 至 3", "1 to 3"), t("小酌", "Light"), t("无惩罚", "None")],
+                    [t("4 至 6", "4 to 6"), t("微醺", "Tipsy"), t("不改变属性", "No attribute changes")],
+                    [t("7 至 9", "7 to 9"), t("醉酒", "Drunk"), t("移速降低 10%，暂停饮酒", "Move 10% slower. No more alcohol.")],
                 ]),
                 text("酒意降至 6 点时，减速与饮用限制同时解除。牛奶可清除酒类增益，但不会降低酒意。",
-                     "At 6 points, movement returns to normal and the drinking restriction ends. Milk can clear a drink’s bonuses but cannot lower alcohol points."),
+                     "At 6 points, movement returns to normal and the drinking restriction ends. Milk can clear a drink's bonuses but cannot lower alcohol points."),
             ),
             _section(
                 "recovery", t("缩短清醒时间", "Sobering up faster"),
@@ -422,7 +422,7 @@ def pages(book):
                 "supplies", t("每批任选一种原料", "Choose one input per batch"),
                 _table(t(("工业酒", "原料与数量", "产量 mB"), ("Brew", "Input per batch", "Output mB")), supplies),
                 text("大米来自农夫乐事或森罗厨房。想省耕地，可以把 4 份{honey_sorghum}先榨成 500 mB 甜汁，再制成 1 份{sorghum_syrup}。这两步合计多用 5,120 FE，原料用量减半。",
-                     "Rice comes from Farmer’s Delight or Kaleidoscope Cookery. To save farmland, press four portions of {honey_sorghum} for 500 mB of juice and make one {sorghum_syrup}. These steps cost an extra 5,120 FE and halve the crop requirement."),
+                     "Rice comes from Farmer's Delight or Kaleidoscope Cookery. To save farmland, press four portions of {honey_sorghum} for 500 mB of juice and make one {sorghum_syrup}. These steps cost an extra 5,120 FE and halve the crop requirement."),
             ),
             _section(
                 "concentrate", t("按乙醇用途选择模式", "Choosing the rectifier mode"),
@@ -452,7 +452,7 @@ def pages(book):
                 text("增产后每批葡萄酿出 1,200 mB 工业果酒。直馏四次先得 160 mB 乙醇，剩下的 200 mB 原酒可留到下一批。连续酿五批，正好能直馏 24 次，合计得到 960 mB 乙醇。",
                      "A boosted grape batch produces 1,200 mB of fruit wine. Four direct passes yield 160 mB of ethanol and leave 200 mB of brew for the next batch. Five batches supply 24 passes for 960 mB of ethanol in total."),
                 text("增产后要持续烧满 6 台半流质发电机，可用 5 台工业酿酒机加工蜜秆粱，再接 6 台精馏机。每 320 刻共需 40 份蜜秆粱、5,000 mB 水和 250 mB 培养液，最终产出 1,920 mB 乙醇。按菌种培育机每 100 mB 耗 800 FE 计，平均净功率为 433.75 FE/t。",
-                     "For six generators at full load, run five boosted brewers on honey sorghum with six rectifiers. Every 320 ticks the line takes 40 stalks, 5,000 mB of water and 250 mB of medium for 1,920 mB of ethanol. At the culture incubator’s default 800 FE per 100 mB, net output averages 433.75 FE/t."),
+                     "For six generators at full load, run five boosted brewers on honey sorghum with six rectifiers. Every 320 ticks the line takes 40 stalks, 5,000 mB of water and 250 mB of medium for 1,920 mB of ethanol. At the culture incubator's default 800 FE per 100 mB, net output averages 433.75 FE/t."),
             ),
         ],
         [*fluid_labels, t("工业酿酒", "Industrial brewing"), t("精馏", "Rectification"), t("提浓", "Concentration"), t("发电", "Power generation"),

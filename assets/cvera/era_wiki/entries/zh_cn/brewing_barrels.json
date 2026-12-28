@@ -91,7 +91,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<link;cvera:distiller#overview;蒸馏机>每次收 4 瓶同种、同品质、同风味和同工艺的原酒或酒醪，退回 2 个空瓶。两瓶烈酒继承品质、风味和桶香。每次消耗 6,400 FE，耗时 200 刻。酒醪不能直接喝。"
+          "text": "§<link;cvera:distiller#overview;蒸馏机>每次收 4 瓶同种且品质、风味和工艺一致的原酒或酒醪，退回 2 个空瓶。两瓶烈酒继承品质、风味和桶香。每次消耗 6,400 FE，耗时 200 刻。酒醪不能直接喝。"
         },
         {
           "type": "table",
