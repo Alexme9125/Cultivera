@@ -1,0 +1,64 @@
+{
+  "id": "field_pollination",
+  "category": "field_guides",
+  "order": 902,
+  "title": "采粉与人工授粉",
+  "summary": "认准花期和母株。副手拿带花粉的刷子，可以用作物分析器查条件。",
+  "icon": "cvera:silk_brush",
+  "tags": [
+    "田间杂交与选育",
+    "花粉",
+    "采粉刷",
+    "母株",
+    "开花"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "花粉从哪里来",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "普通田里的作物从第 4 阶段到成熟的第 7 阶段都能采粉和授粉。野生植株只能供粉。作物架上的植株要等成熟才能采粉，杂草不能供粉。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:pollination_brush#overview;采粉刷>采一次能授粉一株。用§<link;cvera:honey_flax#overview;蜜绒麻>制成的§<link;cvera:silk_brush#overview;蜜绒刷>一次能授粉四株。潜行采粉会换掉刷上剩余的花粉。"
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "title": "检查母株",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把带花粉的刷子放到副手，主手拿§<link;mhera:cropnalyzer#overview;作物分析器>，站直右击母株。分析器会列出可用的棚顶或底块。只检查母株所在的位置，供粉株附近的布置不影响结果。"
+        },
+        {
+          "type": "paragraph",
+          "text": "换回刷子授粉。母株一旦出现橙色花标，后代就已确定。再换棚顶或底块，只会影响以后的授粉。"
+        }
+      ]
+    },
+    {
+      "id": "blocked",
+      "title": "刷子没有生效",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "先看生长阶段，再看母株标记。蓝色保留株和绿色制种株要用分析器潜行右击，切回生产后才能授粉。已授粉的植株要先收种。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#overview;核对亲本、棚顶和底块>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;返回田间杂交>"
+        }
+      ]
+    }
+  ]
+}

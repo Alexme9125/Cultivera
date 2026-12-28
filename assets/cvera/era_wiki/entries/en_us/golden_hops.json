@@ -1,0 +1,35 @@
+{
+  "id": "golden_hops",
+  "category": "production",
+  "order": 18,
+  "title": "Golden Hops",
+  "summary": "The golden cones lend a fruity aroma to beer.",
+  "icon": "cvera:golden_hops",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:golden_hops",
+    "cvera:golden_hops_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ferment one portion with three wheat, four glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> to brew §<link;cvera:bottle_wine_fruit_beer_young#overview;fruit beer>. Select the aging target before starting a premium or reserve batch."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for citrus or peach notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#vines;Show parents and site> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
+        }
+      ]
+    }
+  ]
+}

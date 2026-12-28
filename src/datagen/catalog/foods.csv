@@ -72,3 +72,6 @@ kaleidoscope_tavern:grape,葡萄,2,2,2,0,葡萄汁,葡萄酱,,1,0
 kaleidoscope_tavern:ice_grape,冰葡萄,2,2,2,0,冰葡萄汁,冰葡萄酱,,1,0
 kaleidoscope_tavern:green_grape,青提葡萄,2,2,2,0,青提葡萄汁,青提葡萄酱,,1,0
 kaleidoscope_tavern:gold_grape,黄金葡萄,2,2,2,0,黄金葡萄汁,黄金葡萄酱,,1,0
+cvera:honey_sorghum,蜜秆粱,1,0.6,2,0,蜜秆粱甜汁,,,0,0
+cvera:dewberry,青露果,2,1.2,2,0,青露果汁,青露果酱,,0,0
+cvera:moon_grape,月露葡萄,2,1.2,1,0,月露葡萄汁,,,0,1

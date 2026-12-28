@@ -1,0 +1,60 @@
+{
+  "id": "bottle_juice_cvera_dewberry",
+  "category": "juice",
+  "order": 553,
+  "title": "Dewberry Juice",
+  "summary": "Each 250 mB bottle restores 4 hunger and 2.4 saturation.",
+  "icon": "cvera:bottle/juice/cvera/dewberry",
+  "tags": [
+    "Juices",
+    "Dewberry",
+    "Juicer"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/cvera/dewberry"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Load 2 §<link;cvera:dewberry#overview;Dewberry> into a §<link;cvera:juicer#overview;Juicer> to press 250 mB of juice, enough for one bottle, with no water needed."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 80 ticks (4 seconds) and uses 1,280 FE."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle the liquid; drinking it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Related recipes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "This drink reduces alcohol by one point every 15 seconds. Add one portion of §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup> in a §<link;mhera:chemical_reaction_pool#overview;Chemical Reaction Pool> for §<link;cvera:bottle_juice_cvera_dewberry_punch#overview;Sweet Dewberry Punch>."
+        },
+        {
+          "type": "paragraph",
+          "text": "The same ingredient can also be turned into §<link;cvera:bottle_sauce_cvera_dewberry#overview;Dewberry Purée>."
+        }
+      ]
+    }
+  ]
+}

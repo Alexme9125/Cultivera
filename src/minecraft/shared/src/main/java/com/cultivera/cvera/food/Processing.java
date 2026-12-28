@@ -48,6 +48,7 @@ public final class Processing implements MachineRecipe {
     }
 
     private static String flour(ItemStack stack) {
+        if (MachineAutomation.id(stack).equals("cvera:flour_sorghum")) return "cvera:sorghum_flour";
         if (stack.is(ItemTags.create(GameBindings.parse("cvera:milling/wheat"))))
             return "cvera:wheat_flour";
         if (stack.is(ItemTags.create(GameBindings.parse("cvera:milling/sorghum"))))
@@ -57,7 +58,7 @@ public final class Processing implements MachineRecipe {
 
     @Override
     public boolean accepts(String role, ItemStack stack) {
-        if (!MachineInput.standard(stack)) return false;
+        if (!MachineInput.crop(stack)) return false;
         String id = MachineAutomation.id(stack);
         var catalog = Catalogs.active();
         if (!catalog.processes(machine, id).isEmpty()) return true;
@@ -78,7 +79,7 @@ public final class Processing implements MachineRecipe {
     public MachinePlan resolve(MachineInput in) {
         var extra = special(in);
         if (extra != null) return extra.resolve(in);
-        if (!in.standard(0)) return null;
+        if (!MachineInput.crop(in.item(0))) return null;
         var catalog = Catalogs.active();
         var spec = catalog.machines().get(machine);
         String input = in.id(0);
@@ -122,7 +123,7 @@ public final class Processing implements MachineRecipe {
                     ? null
                     : MachinePlan.of(powder, spec.ticks(), spec.fePerTick())
                             .take(0, 1)
-                            .give("powder", powder, 1);
+                            .give("powder", powder, input.equals("cvera:flour_sorghum") ? 2 : 1);
         }
         var food = catalog.liquid(type, input);
         if (food == null

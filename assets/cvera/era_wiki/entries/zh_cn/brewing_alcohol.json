@@ -1,0 +1,147 @@
+{
+  "id": "brewing_alcohol",
+  "category": "cellar_guides",
+  "order": 1007,
+  "title": "酒意与醒酒",
+  "summary": "酒意在 0 至 9 点之间累积。达到 7 点进入醉酒状态，降到 6 点就可以再次饮酒。",
+  "icon": "cvera:bottle/juice/cvera/dewberry_punch",
+  "tags": [
+    "酿造指南",
+    "微醺",
+    "醉酒",
+    "冷却",
+    "瓶装青露果汁",
+    "瓶装蜜露果饮"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "一瓶增加多少酒意",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "所有酒共用 5 秒饮用冷却。换酒会替换上一瓶的持续效果，酒意则继续累加。木片、冰、风味和品质都不改变每瓶的酒意。可在酒瓶提示里查看饮用后的预计点数。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "酒类",
+            "每瓶酒意"
+          ],
+          "rows": [
+            [
+              "啤酒，含青露白啤",
+              "+1"
+            ],
+            [
+              "果酒与未蒸馏的谷物酒",
+              "+2"
+            ],
+            [
+              "蒸馏烈酒",
+              "+3"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "例如，连续喝两瓶§<link;cvera:bottle_wine_brandy_young#overview;葡萄白兰地（标准）>会累积 6 点酒意。此时再喝 1 瓶啤酒，啤酒照常生效，同时进入醉酒状态。"
+        }
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "酒意状态",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "点数",
+            "状态",
+            "影响"
+          ],
+          "rows": [
+            [
+              "0",
+              "清醒",
+              "无惩罚"
+            ],
+            [
+              "1–3",
+              "小酌",
+              "无惩罚"
+            ],
+            [
+              "4–6",
+              "微醺",
+              "不改变属性"
+            ],
+            [
+              "7–9",
+              "醉酒",
+              "移速降低 10%，暂停饮酒"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "酒意降至 6 点时，减速与饮用限制同时解除。牛奶可清除酒类增益，但不会降低酒意。"
+        }
+      ]
+    },
+    {
+      "id": "recovery",
+      "title": "缩短清醒时间",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "最后一次饮酒后，每过 20 秒减少 1 点。喝§<link;cvera:bottle_juice_cvera_dewberry#overview;瓶装青露果汁>后每点只要 15 秒，喝§<link;cvera:bottle_juice_cvera_dewberry_punch#overview;瓶装蜜露果饮>后只要 10 秒。两种饮料取较快的一种，再次饮酒会恢复原速并重新计时。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "从 9 点开始",
+            "降至 6 点",
+            "完全清醒"
+          ],
+          "rows": [
+            [
+              "自然消退",
+              "60 秒",
+              "180 秒"
+            ],
+            [
+              "青露果汁",
+              "45 秒",
+              "135 秒"
+            ],
+            [
+              "蜜露果饮",
+              "30 秒",
+              "90 秒"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "离线期间酒意不会消退。睡过整夜或死亡后酒意清零。要制作蜜露果饮，可用§<link;cvera:juicer#overview;榨汁机>加工青露果，再用§<link;mhera:chemical_reaction_pool#overview;化学反应池>加入§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关条目",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;酿造指南>",
+            "§<link;cvera:brewing_pairings#overview;餐酒搭配与风味效果>",
+            "§<link;cvera:brewing_barrels#overview;封桶、陈酿与蒸馏>"
+          ]
+        }
+      ]
+    }
+  ]
+}

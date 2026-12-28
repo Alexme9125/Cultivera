@@ -1,0 +1,46 @@
+{
+  "id": "bottle_juice_cvera_moon_grape",
+  "category": "juice",
+  "order": 554,
+  "title": "Moon Grape Juice",
+  "summary": "Each 250 mB bottle restores 2 hunger and 1.2 saturation.",
+  "icon": "cvera:bottle/juice/cvera/moon_grape",
+  "tags": [
+    "Juices",
+    "Moon Grape",
+    "Juicer"
+  ],
+  "item_bindings": [
+    "cvera:bottle/juice/cvera/moon_grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Load 1 §<link;cvera:moon_grape#overview;Moon Grape> into a §<link;cvera:juicer#overview;Juicer> to press 250 mB of juice, enough for one bottle, with no water needed."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 80 ticks (4 seconds) and uses 1,280 FE."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle the liquid; drinking it returns the empty glass bottle. You can also load the liquid into a §<link;cvera:meal_flask#overview;Meal Flask>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Drinking this grants Night Vision for 30 seconds."
+        }
+      ]
+    }
+  ]
+}

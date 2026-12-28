@@ -1,0 +1,10 @@
+{
+  "id": "field_guides",
+  "parent": "",
+  "order": 12,
+  "icon": "cvera:pollination_brush",
+  "title": {
+    "zh_cn": "田间杂交与选育",
+    "en_us": "Field breeding"
+  }
+}

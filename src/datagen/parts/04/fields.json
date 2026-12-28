@@ -93,5 +93,157 @@
       "seed_min": 1,
       "seed_max": 2
     }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/pearl_millet",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:pearl_millet_seeds",
+    "produce": "cvera:pearl_millet",
+    "block": "cvera:pearl_millet_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 2,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/honey_sorghum",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:honey_sorghum_seeds",
+    "produce": "cvera:honey_sorghum",
+    "block": "cvera:honey_sorghum_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 2,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/dewberry",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:dewberry_seeds",
+    "produce": "cvera:dewberry",
+    "block": "cvera:dewberry_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 2,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/golden_hops",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:golden_hops_seeds",
+    "produce": "cvera:golden_hops",
+    "block": "cvera:golden_hops_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 2,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/honey_flax",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:honey_flax_seeds",
+    "produce": "cvera:honey_flax",
+    "block": "cvera:honey_flax_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 1,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/long_flax",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:long_flax_seeds",
+    "produce": "cvera:long_flax",
+    "block": "cvera:long_flax_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 1,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/lantern_fruit",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:lantern_fruit_seeds",
+    "produce": "cvera:lantern_fruit",
+    "block": "cvera:lantern_fruit_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 1,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
+  },
+  {
+    "schema": 1,
+    "kind": "crop",
+    "id": "cvera:crop/moon_grape",
+    "requires": [
+      "cvera"
+    ],
+    "seed": "cvera:moon_grape_seeds",
+    "produce": "cvera:moon_grape",
+    "block": "cvera:moon_grape_crop",
+    "max_age": 7,
+    "profile": "cvera:annual",
+    "harvest": {
+      "min": 1,
+      "max": 3,
+      "seed_min": 0,
+      "seed_max": 0
+    }
   }
 ]

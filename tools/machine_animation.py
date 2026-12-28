@@ -1,4 +1,4 @@
-"""Eight-frame instrument windows for the eleven full-block Cultivera machines.
+"""Eight-frame instrument windows for the full-block Cultivera machines.
 
 The windows use local coordinates 0..9 by 0..7 within the existing front bezel. The static
 panels, illuminated switches, family stripes, and cookware sheets live in generate_assets.py.
@@ -10,6 +10,7 @@ TIMING = {
     "organic_chamber": 5, "soil_enricher": 4, "kitchen_base": 3,
     "can_shaper": 3, "juicer": 3, "food_processor": 2, "porridge_cooker": 4,
     "barrel": 7, "iron_barrel": 5, "distiller": 4, "rectifier": 3,
+    "industrial_brewer": 4,
 }
 
 INK, IRON, RIM, WHITE = "#202d3c", "#667d8d", "#b5ced6", "#eef7ea"
@@ -168,6 +169,26 @@ def window(path, t):
             dot(8, 4, IRON)
         else:
             dot(4, 0, WHITE if t in (2, 6) else FOAM)
+    elif path == "industrial_brewer":
+        # Cylindrical vat, copper inlet and a sliding agitator behind a sight glass.
+        bar(0, 1, 1, 1, COPPER)
+        bar(8, 6, 9, 6, COPPER)
+        fill(1, 1, 8, 6, IRON)
+        bar(2, 0, 7, 0, RIM)
+        bar(2, 7, 7, 7, RIM)
+        fill(2, 1, 7, 3, INK)
+        fill(2, 4, 7, 6, RUST)
+        bar(2, 4, 7, 4, COPPER)
+        bar(4, 0, 5, 0, WHITE)
+        bar(4, 1, 4, 5, RIM)
+        width = (1, 2, 2, 1, 0, 1, 2, 1)[t]
+        bar(4-width, 5, 5+width, 5, GOLD)
+        for x, lag in ((2, 3), (5, 0), (7, 5)):
+            y = 6 - ((t + lag) % 8)
+            if y > 0:
+                dot(x, y, FOAM if y > 3 else ICE)
+        dot(1, 1, GOLD if t < 4 else RUST)
+        dot(8, 6, TEAL if t < 4 else MINT)
     elif path == "distiller":
         # Copper boiler at left, descending condensation and a receiving flask at right.
         fill(0, 4, 4, 6, RUST)

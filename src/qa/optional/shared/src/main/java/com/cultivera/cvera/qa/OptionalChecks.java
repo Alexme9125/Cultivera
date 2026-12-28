@@ -36,10 +36,10 @@ final class OptionalChecks {
                 catalog.cans().size() == 45 + 21 * kitchen + 4 * tavern,
                 "cans " + catalog.cans().size());
         check(
-                catalog.liquids().size() == 80 + 39 * kitchen + 10 * tavern,
+                catalog.liquids().size() == 88 + 39 * kitchen + 10 * tavern,
                 "fluids " + catalog.liquids().size());
         check(
-                catalog.wines().size() == 24 + 3 * kitchen + 3 * tavern,
+                catalog.wines().size() == 57 + 3 * kitchen + 3 * tavern,
                 "wines " + catalog.wines().size());
         check(
                 catalog.boosterMb("cvera:organic_chamber", "ecera:culture_medium") == eco * 100,
@@ -47,6 +47,11 @@ final class OptionalChecks {
         check(
                 catalog.boosterMb("cvera:organic_chamber", "mhera:fertilizer_slurry") == 100,
                 "slurry");
+        check(
+                catalog.boosterMb("cvera:industrial_brewer", "ecera:culture_medium") == eco * 50,
+                "industrial culture medium");
+        for (String key : com.cultivera.cvera.cellar.IndustrialBrewing.FLUIDS)
+            check(registry.fluid(key), "missing " + key);
         int pool = FarmChecks.checkReactions();
         for (String id : catalog.cans().keySet()) check(registry.item(id), "missing " + id);
         for (var liquid : catalog.liquids().values())
@@ -55,7 +60,7 @@ final class OptionalChecks {
                     "missing " + liquid.fluid());
         for (var wine : catalog.wines().values())
             check(
-                    registry.fluid(wine.fluid()) && registry.item(wine.bottle()),
+                    !registry.fluid(wine.fluid()) && registry.item(wine.bottle()),
                     "missing " + wine.fluid());
         check(
                 registry.item("cvera:can/kaleidoscope_cookery/tomato") == (kitchen == 1),

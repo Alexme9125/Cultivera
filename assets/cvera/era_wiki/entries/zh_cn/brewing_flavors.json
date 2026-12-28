@@ -1,0 +1,231 @@
+{
+  "id": "brewing_flavors",
+  "category": "cellar_guides",
+  "order": 1003,
+  "title": "风味选育与采收",
+  "summary": "十种酿酒作物各有两种风味。首次同种选育时，苔藓块与蜂蜜块可以分别引导两个方向。",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "酿造指南",
+    "风味遗传",
+    "稳定",
+    "苔藓块",
+    "蜂蜜块",
+    "葡萄",
+    "啤酒花",
+    "青露果",
+    "月露葡萄",
+    "灯笼果",
+    "金香穗",
+    "高粱",
+    "玉米",
+    "蜜秆粱",
+    "珍珠粟",
+    "花香",
+    "蜜甜",
+    "草本香",
+    "辛香",
+    "青酸",
+    "清甜",
+    "幽香",
+    "清冽",
+    "热带果香",
+    "蜜香",
+    "柑香",
+    "桃香",
+    "粮香",
+    "窖香",
+    "奶香",
+    "焦糖香",
+    "蜜糖香",
+    "米香",
+    "坚果香"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "先选品种，再选风味",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "想酿花香红葡萄酒，先在母株的耕地下放苔藓块，再用§<link;cvera:pollination_brush#overview;采粉刷>给两株无风味的葡萄做同种授粉。收下后代种子袋，种到作物架上，就能收获带花香的葡萄。要蜜甜风味，另取两株无风味亲本，把底块换成蜂蜜块。操作见§<link;cvera:field_breeding#overview;田间杂交>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "其他底块会随机选出一种风味。亲本已有风味后，换底块不会改香。品种间杂交可获得青露果等新作物，随后再用两株同种后代选育风味。"
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "首次同种选育的底块",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "作物",
+            "苔藓块",
+            "蜂蜜块"
+          ],
+          "rows": [
+            [
+              "葡萄",
+              "花香",
+              "蜜甜"
+            ],
+            [
+              "啤酒花",
+              "草本香",
+              "辛香"
+            ],
+            [
+              "青露果",
+              "青酸",
+              "清甜"
+            ],
+            [
+              "月露葡萄",
+              "幽香",
+              "清冽"
+            ],
+            [
+              "灯笼果",
+              "热带果香",
+              "蜜香"
+            ],
+            [
+              "金香穗",
+              "柑香",
+              "桃香"
+            ],
+            [
+              "高粱",
+              "粮香",
+              "窖香"
+            ],
+            [
+              "玉米",
+              "奶香",
+              "焦糖香"
+            ],
+            [
+              "蜜秆粱",
+              "蜜糖香",
+              "焦糖香"
+            ],
+            [
+              "珍珠粟",
+              "米香",
+              "坚果香"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "玉米和蜜秆粱都能选出焦糖香，合计有 19 种原料风味。风味与多汁、耐挂等分型独立，同一株葡萄可以兼有耐挂和花香。"
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "title": "固定风味与扩种",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "未稳定的植株已经能收获带风味的作物。想批量制种，在§<link;mhera:crop_breeding#overview;作物架育种>中连续保留目标风味三代，并把生长、产量、抗性和分型分别固定。"
+        },
+        {
+          "type": "paragraph",
+          "text": "只有一方稳定时，后代优先继承该亲本的风味。两个不同风味都稳定时，以主亲本为准。田间授粉以母株为主亲本。两种风味都没稳定时，记得逐株检查后代。"
+        },
+        {
+          "type": "item_showcase",
+          "title": "十种可选育风味的作物",
+          "items": [
+            {
+              "item": "cvera:grape",
+              "label": "葡萄",
+              "target": "cvera:grape#overview"
+            },
+            {
+              "item": "cvera:hops",
+              "label": "啤酒花",
+              "target": "cvera:hops#overview"
+            },
+            {
+              "item": "cvera:dewberry",
+              "label": "青露果",
+              "target": "cvera:dewberry#overview"
+            },
+            {
+              "item": "cvera:moon_grape",
+              "label": "月露葡萄",
+              "target": "cvera:moon_grape#overview"
+            },
+            {
+              "item": "cvera:lantern_fruit",
+              "label": "灯笼果",
+              "target": "cvera:lantern_fruit#overview"
+            },
+            {
+              "item": "cvera:golden_hops",
+              "label": "金香穗",
+              "target": "cvera:golden_hops#overview"
+            },
+            {
+              "item": "cvera:sorghum",
+              "label": "高粱",
+              "target": "cvera:sorghum#overview"
+            },
+            {
+              "item": "cvera:corn",
+              "label": "玉米",
+              "target": "cvera:corn#overview"
+            },
+            {
+              "item": "cvera:honey_sorghum",
+              "label": "蜜秆粱",
+              "target": "cvera:honey_sorghum#overview"
+            },
+            {
+              "item": "cvera:pearl_millet",
+              "label": "珍珠粟",
+              "target": "cvera:pearl_millet#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harvest",
+      "title": "收获物会改变酒方",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "耐挂葡萄成熟后在田间再等 1,200 刻（1 分钟）可采§<link;cvera:late_grape#overview;晚收葡萄>，每茬会少一些。想要普通红葡萄酒，也可每批放 4 串§<link;cvera:juicy_grape#overview;多汁葡萄>。将同种、同风味的果实攒够一批再投料。"
+        },
+        {
+          "type": "paragraph",
+          "text": "酿酒用 4 份普通高粱或 3 份§<link;cvera:brewing_sorghum#overview;酿造高粱>都能得到 4 瓶高粱酒醪。珍珠粟酿饮用酒时直接投入§<link;cvera:pearl_millet#overview;珍珠粟>，送工业酿酒机时则先脱粒成§<link;cvera:millet_grain#overview;脱粒粟米>。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关条目",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;酿造指南>",
+            "§<link;cvera:brewing_barrels#overview;封桶、陈酿与蒸馏>",
+            "§<link;cvera:brewing_casks#overview;烘烤木片与复合香型>",
+            "§<link;cvera:brewing_ale#overview;青露白啤的四种合酿风味>",
+            "§<link;cvera:brewing_pairings#overview;餐酒搭配与风味效果>"
+          ]
+        }
+      ]
+    }
+  ]
+}

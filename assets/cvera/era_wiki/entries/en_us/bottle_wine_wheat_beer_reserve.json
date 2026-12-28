@@ -21,25 +21,37 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each batch takes 3 Wheat, 1 §<link;cvera:hops#overview;Hops>, and 1,000 mB of water. Set the target grade to Reserve and ferment for 3 rounds; a §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes), while an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
+          "text": "Use 3 Wheat, 1 §<link;cvera:hops#overview;Hops>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
         },
         {
           "type": "paragraph",
-          "text": "One batch yields 1,000 mB, enough for 4 bottles."
+          "text": "The barrel fills four bottles at the selected grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
         }
       ]
     },
     {
       "id": "serving",
-      "title": "Drinking and refining",
+      "title": "Drinking and pairings",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
+          "text": "Each bottle adds 1 alcohol point and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
         },
         {
           "type": "paragraph",
-          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 20 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair herbal notes with §<link;cvera:toasted_spruce_chips#overview;Toasted Spruce Chips>. New Poison and Hunger effects last 25% less, or 50% less with food. Pairs with vegetables."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair spiced notes with §<link;cvera:toasted_crimson_chips#overview;Toasted Crimson Chips>. Attack speed +5%, or +10% with food. Pairs with cooked meat."
         },
         {
           "type": "paragraph",

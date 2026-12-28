@@ -1,0 +1,41 @@
+{
+  "id": "mangrove_chips",
+  "category": "materials",
+  "order": 217,
+  "title": "Mangrove Chips",
+  "summary": "Toast these chips to finish a batch of wine or beer.",
+  "icon": "cvera:mangrove_chips",
+  "tags": [
+    "Materials and containers"
+  ],
+  "item_bindings": [
+    "cvera:mangrove_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparing chips",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft a matching log into eight portions of chips. Toast the chips in a furnace or smoker to make §<link;cvera:toasted_mangrove_chips#overview;Toasted Mangrove Chips>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_mangrove;Briny wood> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:mangrove_chips",
+          "title": "Mangrove Chips"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "hanging_lantern_fruit",
+  "category": "production",
+  "order": 14,
+  "title": "灯笼果串",
+  "summary": "挂在方块底面的果串，开始时有四颗果子。",
+  "icon": "cvera:hanging_lantern_fruit",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:hanging_lantern_fruit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在生产田用剪刀从成熟植株上取下果串，挂到结实的方块底下。想留种时，潜行使用剪刀。每次可以摘一颗§<link;cvera:lantern_fruit#overview;灯笼果>。果实越少，光越暗，摘完最后一颗就会熄灭。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_harvest#overview;查看田间操作> · §<link;cvera:field_breeding#overview;田间杂交>"
+        }
+      ]
+    }
+  ]
+}

@@ -321,6 +321,18 @@ BOWLS = {
         ".14cd8d8ddcbb21",
         "..134dccdcb321",
     ),
+    "pearl_millet_porridge": (
+        "", "", "", "....34444332", "..342656622221", ".34687666576431",
+        ".48767688687562", ".36768567686762", ".14667675666521", "..134666666321",
+    ),
+    "pumpkin_millet_porridge": (
+        "", "", "", "....34444332", "..342565622221", ".34685yzy576431",
+        ".4855zyyy567652", ".3565yxx5768552", ".14566755665521", "..134556565321",
+    ),
+    "waxy_corn_porridge": (
+        "", "", "", "....34444332", "..34278d722221", ".34d8d888d7d431",
+        ".48dd87887d7d82", ".37877887d8dd72", ".1478d87887c721", "..1347dd7dc321",
+    ),
     "sorghum_porridge": (
         "",
         "",
@@ -345,6 +357,7 @@ def food(name):
 
 # Legible 6x5 ingredient silhouettes. A green crown, bone, peel or ribbon is part of the mark.
 MARKS = {
+    "wheat": "..ded./.cdc../..dc../.cac../..a...",
     "apple": "..ag../.dccb./cdcccb/bccbbb/.baab.",
     "tomato": "..hg../.chgh./cdcccb/bccbbb/.baab.",
     "sauce": ".gcgh./.dccc./aebbbc/.aaab./..aa..",

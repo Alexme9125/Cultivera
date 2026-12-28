@@ -1,0 +1,45 @@
+{
+  "id": "seed_tape",
+  "category": "production",
+  "order": 13,
+  "title": "Seed Tape",
+  "summary": "Sows a row of seeds from one stable line.",
+  "icon": "cvera:seed_tape",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:seed_tape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sow from seed bags held in your off hand, or sneak and use the tape on farmland to load up to 16 seeds. Face along the row and use the tape. Each successful planting costs one seed. Sneak and use with your off hand empty to unload the rest."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sneak and use a Cropnalyzer on a field crop to reserve it as a parent. A blue marker appears. On a stable line, repeat to switch to seed production, marked in green. Harvest two bags per plant, or four from an extra-seed line."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_seed_farm#overview;Field instructions> · §<link;cvera:field_breeding#overview;Field breeding>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:seed_tape",
+          "title": "Seed Tape"
+        }
+      ]
+    }
+  ]
+}

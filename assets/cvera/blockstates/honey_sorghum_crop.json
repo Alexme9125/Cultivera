@@ -1,0 +1,144 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "age": "0"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_0"
+      }
+    },
+    {
+      "when": {
+        "age": "1"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_1"
+      }
+    },
+    {
+      "when": {
+        "age": "2"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_2"
+      }
+    },
+    {
+      "when": {
+        "age": "3"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_3"
+      }
+    },
+    {
+      "when": {
+        "age": "4",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_4"
+      }
+    },
+    {
+      "when": {
+        "age": "4",
+        "top": "true"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_top_4"
+      }
+    },
+    {
+      "when": {
+        "age": "5",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_5"
+      }
+    },
+    {
+      "when": {
+        "age": "5",
+        "top": "true"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_top_5"
+      }
+    },
+    {
+      "when": {
+        "age": "6",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_6"
+      }
+    },
+    {
+      "when": {
+        "age": "6",
+        "top": "true"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_top_6"
+      }
+    },
+    {
+      "when": {
+        "age": "7",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_7"
+      }
+    },
+    {
+      "when": {
+        "age": "7",
+        "top": "true"
+      },
+      "apply": {
+        "model": "cvera:block/honey_sorghum_crop_top_7"
+      }
+    },
+    {
+      "when": {
+        "mark": "1",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/field_mark_1"
+      }
+    },
+    {
+      "when": {
+        "mark": "2",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/field_mark_2"
+      }
+    },
+    {
+      "when": {
+        "mark": "3",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/field_mark_3"
+      }
+    },
+    {
+      "when": {
+        "mark": "4",
+        "top": "false"
+      },
+      "apply": {
+        "model": "cvera:block/field_mark_4"
+      }
+    }
+  ]
+}

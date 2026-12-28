@@ -4,19 +4,19 @@
 
 ![Cultivera (农厨纪元) project cover](assets/brand/cover.png)
 
-> `main` tracks 4.x, and `Legacy` retains 3.9.9. Keep your original world and upgrade only a copy on the same Minecraft and loader versions. Machinera 4.0.0 [backs up and migrates the copy](https://github.com/Alexme9125/Machinera/blob/v4.0.0/tools/migration/README.md) on first opening a 3.2.5 or 3.9.9 save.
+> **The brewing overhaul is incompatible with old saves.** Use a new world and keep existing worlds on their original version. See the [release notes](docs/BREWING_CHANGES.md).
 
-Cultivera (`cvera`) is the farming, food-processing, and brewing addon of the Era tech mod ecosystem, connecting crop cultivation, automated cooking, and barrel aging to Machinera's FE power grid and pipes. Version `4.1.0` includes five crops, nine machines, and food containers in the base mod, expanding to fourteen machines when Farmer's Delight is installed.
+Cultivera (`cvera`) connects farming, cooking and brewing to Machinera's FE power grid and pipes. Version `4.1.0` includes five wild crops, eight hybrids, ten base machines and food containers. Installing Farmer's Delight makes all fifteen machines available.
 
 ## Gallery
 
-The machine wall shows all fourteen machines available when paired with Farmer's Delight. Click an image to view it at full size.
+The cellar screens were captured on NeoForge 1.21.1 with Ecolera. The machine wall predates the brewing overhaul. Click an image to view it at full size.
 
 <table>
   <tr>
     <td align="center">
-      <a href="docs/gallery/01-machine-wall.png"><img src="docs/gallery/01-machine-wall.png" alt="Machine wall: all 14 machines" width="260"></a><br>
-      Machine wall: all 14 machines
+      <a href="docs/gallery/01-machine-wall.png"><img src="docs/gallery/01-machine-wall.png" alt="Earlier machine wall" width="260"></a><br>
+      Earlier machine wall
     </td>
     <td align="center">
       <a href="docs/gallery/en/01-organic-chamber.png"><img src="docs/gallery/en/01-organic-chamber.png" alt="Organic Chamber" width="260"></a><br>
@@ -25,6 +25,20 @@ The machine wall shows all fourteen machines available when paired with Farmer's
     <td align="center">
       <a href="docs/gallery/en/02-electric-pot.png"><img src="docs/gallery/en/02-electric-pot.png" alt="Electric Pot" width="260"></a><br>
       Electric Pot
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="docs/gallery/en/07-barrel.png"><img src="docs/gallery/en/07-barrel.png" alt="Barrel" width="260"></a><br>
+      Barrel
+    </td>
+    <td align="center">
+      <a href="docs/gallery/en/08-distiller.png"><img src="docs/gallery/en/08-distiller.png" alt="Distiller" width="260"></a><br>
+      Distiller
+    </td>
+    <td align="center">
+      <a href="docs/gallery/en/09-industrial-brewer.png"><img src="docs/gallery/en/09-industrial-brewer.png" alt="Industrial Brewer with Ecolera" width="260"></a><br>
+      Industrial Brewer with Ecolera
     </td>
   </tr>
 </table>
@@ -41,6 +55,10 @@ The machine wall shows all fourteen machines available when paired with Farmer's
     <td align="center">
       <a href="docs/gallery/en/04-iron-barrel.png"><img src="docs/gallery/en/04-iron-barrel.png" alt="Iron Barrel" width="260"></a><br>
       Iron Barrel
+    </td>
+    <td align="center">
+      <a href="docs/gallery/en/10-rectifier.png"><img src="docs/gallery/en/10-rectifier.png" alt="Rectifier" width="260"></a><br>
+      Rectifier
     </td>
   </tr>
 </table>
@@ -59,15 +77,23 @@ Install matching builds of Cultivera and Machinera 4.x on both the client and th
 | NeoForge 26.1.2 | 25 | 26.1.2.128 | Not yet integrated |
 | NeoForge 26.2 | 25 | 26.2.0.95 | Not yet integrated |
 
-Forge 1.20.1 and NeoForge 1.21.1 also support [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery) 1.7.x and 1.8.x. Install either cooking mod to unlock the Kitchen Base and all three appliances. When both are installed, select recipes from either mod on the same machine. Only Farmer's Delight enables the Soil Enricher. The nine base machines remain available without either mod.
+Forge 1.20.1 and NeoForge 1.21.1 also support [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery) 1.7.x and 1.8.x. Install either cooking mod to unlock the Kitchen Base and all three appliances. When both are installed, select recipes from either mod on the same machine. Only Farmer's Delight enables the Soil Enricher. The ten base machines remain available without either mod.
 
 All five targets support JEI, EMI ([EMI Port Forward](https://modrinth.com/mod/TfSvU3a3) on 26.x), Curios, Jade, The One Probe, WTHIT (with matching Bad Packets), Wikiera, and Ecolera. Back up your world and check stored items before adding or removing optional food mods; see [docs/optional.md](docs/optional.md) for details.
 
+## Wikiera
+
+Press `H` by default to open the encyclopedia. Start with Crop breeding in Machinera, then open Field breeding in Cultivera. Follow a bottle or toasted chip to its recipe, or open the Brewing guide for cask finishes, food pairings and alcohol. Each industrial brew has its own ingredient and rectification tables. Sneak and use the Era Handbook on a crop to open the corresponding page.
+
+[Crop breeding](docs/gallery/en/11-wiki-crop-breeding.png) · [Field breeding](docs/gallery/en/12-wiki-field-breeding.png) · [Brewing guide](docs/gallery/en/13-wiki-brewing.png)
+
+[Toasted chips and blends](docs/gallery/en/14-wiki-casks.png) · [Industrial brewing and culture medium](docs/gallery/en/15-wiki-industrial.png) · [Diareed forms](docs/gallery/en/16-wiki-diareed.png)
+
 ## Core features
 
-1. Crops and organic cultivation: Adds grapes, hops, corn, sorghum, and flax, alongside the Organic Chamber for continuous powered crop production using water and optional fertilizer slurry.
-2. Beverages, sauces, and canning: Includes the Juicer, Food Processor, Porridge Cooker, and Can Shaper, with recyclable food cans, bottled drinks, and high-capacity dining bottles compatible with Machinera canning machines and fluid pipes.
-3. Brewing and ethanol rectification: Ages drinks across three quality grades in wooden and iron barrels, and distills brewed beverages into Machinera ethanol (`mhera:ethanol`) in the Rectifier.
+1. Look for grapes, hops, corn, sorghum and flax in the wild. Craft a Pollination Brush with a stick, a feather and string. Collect pollen from a flowering or ripe plant. Put the loaded brush in your off hand and inspect a mother plant with the Cropnalyzer. Adjust the canopy or the block under the farmland before pollinating. Some Machinera crops on crop sticks can supply pollen too.
+2. Right-click a ripe pollinated plant with an empty hand to collect its offspring. Use shears to forgo the crop and save the mother's line instead. For Lantern Fruit in produce mode, shears collect the whole cluster. Sneak while shearing to save seeds. Breed successive generations on crop sticks. Once all traits are stable, including flavor if present, you can propagate the line in bulk. Enable field mode on the Crop Harvester to gather produce. It skips pollinated plants and reserved parents. The Organic Chamber still propagates ordinary samples.
+3. One bunch of Juicy Grapes yields 250 mB of juice. For late harvest wine, leave late-ripening grapes on the vine. Milling sorghum yields two portions of flour, while brewing sorghum takes just three grains per batch of mash. Cook grains into porridge or mix sweet sorghum syrup with dewberry juice for punch. Fill a Meal Flask with juice, purée or porridge. Add four glass bottles per batch to a barrel. Toasted wood chips add aromas during aging. Use a book in your main hand on either barrel to read the cellar journal. Use it again to advance, or sneak to go back. For ethanol, connect an industrial brewer to a rectifier. Beverage bottles and mash stay out of the fuel line.
 4. Place the Electric Pot, Electric Board or Electric Skillet on a powered Kitchen Base. Select a preset, supply ingredients from above, tools or containers from the left, and oil or soup buckets from the front. Extract results below the base. Adjust flexible recipes by left- or right-clicking an ingredient preview.
 
 [Addon development and datapacks](docs/catalog.md) · [Optional integrations and save safety](docs/optional.md) · [Testing guide](docs/testing.md)

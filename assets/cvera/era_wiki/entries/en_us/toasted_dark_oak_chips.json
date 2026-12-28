@@ -1,0 +1,47 @@
+{
+  "id": "toasted_dark_oak_chips",
+  "category": "materials",
+  "order": 216,
+  "title": "Toasted Dark Oak Chips",
+  "summary": "Adds a charred oak finish at Premium or Reserve grade. Also pairs with stews and soups.",
+  "icon": "cvera:toasted_dark_oak_chips",
+  "tags": [
+    "Materials and containers",
+    "Charred oak",
+    "Toasted caramel",
+    "Roasted nuts"
+  ],
+  "item_bindings": [
+    "cvera:toasted_dark_oak_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:dark_oak_chips#overview;Dark Oak Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_dark_oak;Charred oak> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Caramel notes from §<link;cvera:corn#overview;Corn> and §<link;cvera:honey_sorghum#overview;Honey Sorghum> produce Toasted caramel. Fire Resistance lasts 12 s, or 24 s with food."
+        },
+        {
+          "type": "paragraph",
+          "text": "Nutty notes from §<link;cvera:pearl_millet#overview;Pearl Millet> produce Roasted nuts. +0.15 knockback resistance while sneaking."
+        }
+      ]
+    }
+  ]
+}

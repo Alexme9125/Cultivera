@@ -4,6 +4,7 @@ import com.cultivera.cvera.agriculture.FarmRecipes;
 import com.cultivera.cvera.agriculture.Fields;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.cultivera.cvera.cellar.Cellar;
+import com.cultivera.cvera.cellar.IndustrialBrewing;
 import com.cultivera.cvera.flask.MealFlask;
 import com.cultivera.cvera.food.Processing;
 import com.cultivera.cvera.food.Serving;
@@ -78,11 +79,17 @@ public final class Content {
                         "wheat_flour",
                         "sorghum_flour",
                         "sorghum_dough",
+                        "millet_grain",
+                        "pumpkin_millet_mix",
+                        "sorghum_syrup",
+                        "waxy_batter",
                         "tomato_noodle_mix",
                         "corn_beef_patty_mix",
                         "grape_roll_dough"))
             add.accept(part, () -> new Item(GameBindings.item(part)));
         add.accept("roasted_corn", () -> edible("roasted_corn", 5, 6));
+        add.accept("waxy_corn_cake", () -> edible("waxy_corn_cake", 6, 6));
+        add.accept("popcorn", () -> edible("popcorn", 4, 3));
         add.accept("sorghum_flatbread", () -> edible("sorghum_flatbread", 5, 5));
         add.accept("corn_beef_patty", () -> edible("corn_beef_patty", 6, 7));
         add.accept("grape_roll", () -> edible("grape_roll", 5, 4));
@@ -104,10 +111,18 @@ public final class Content {
         plan.wines()
                 .forEach(
                         (key, wine) -> {
-                            fluid(key);
-                            fluid(wine.barrelProduct());
+                            if (wine.barrelProduct().startsWith("cvera:mash/")) {
+                                String mash = "bottle/" + wine.barrelProduct().substring(6);
+                                add.accept(
+                                        mash, () -> new Item(GameBindings.item(mash).stacksTo(16)));
+                            }
                             serving(add, wine.bottle(), Serving.Kind.WINE);
                         });
+        for (var wood : IndustrialBrewing.WOOD) {
+            for (String part : List.of(wood + "_chips", "toasted_" + wood + "_chips"))
+                add.accept(part, () -> new Item(GameBindings.item(part)));
+        }
+        IndustrialBrewing.FLUIDS.forEach(Content::fluid);
         FarmRecipes.register();
         Processing.register();
         Cellar.register();

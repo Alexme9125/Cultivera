@@ -1,0 +1,64 @@
+{
+  "id": "field_harvest",
+  "category": "field_guides",
+  "order": 906,
+  "title": "Field growth and harvest",
+  "summary": "Check plant height, supports, harvest timing and tool choice when a field stops producing.",
+  "icon": "cvera:late_grape",
+  "tags": [
+    "Field breeding",
+    "harvest",
+    "late grapes",
+    "lantern fruit",
+    "trellis"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Stuck at stage 3",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Keep light at the roots at 9 or higher. Set a wooden fence beside a vine or suspend a compatible rope above it. Tall crops need room for the upper stalk."
+        },
+        {
+          "type": "paragraph",
+          "text": "Vines · §<link;cvera:grape#overview;Grape>, §<link;cvera:hops#overview;Hops>, §<link;cvera:dewberry#overview;Dewberry>, §<link;cvera:golden_hops#overview;Golden Hops>, §<link;cvera:lantern_fruit#overview;Lantern Fruit>, and §<link;cvera:moon_grape#overview;Moon Grape>"
+        },
+        {
+          "type": "paragraph",
+          "text": "Tall crops · §<link;cvera:sorghum#overview;Sorghum>, §<link;cvera:corn#overview;Corn>, §<link;cvera:pearl_millet#overview;Pearl Millet>, and §<link;cvera:honey_sorghum#overview;Honey Sorghum>"
+        }
+      ]
+    },
+    {
+      "id": "late",
+      "title": "Late or juicy grapes",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Leave late-ripening grapes for 1,200 ticks (60 seconds) after maturity to get §<link;cvera:late_grape#overview;Late Harvest Grapes>. Picking early yields ordinary grapes. A late harvest yields one fewer bunch, with a minimum of one. Harvesters wait for the late crop."
+        },
+        {
+          "type": "paragraph",
+          "text": "Pick §<link;cvera:juicy_grape#overview;Juicy Grapes> as soon as they ripen. Press one bunch for 250 mB of juice or use four to make §<link;cvera:bottle_wine_red_wine_young#overview;red wine>."
+        }
+      ]
+    },
+    {
+      "id": "cluster",
+      "title": "Lantern fruit clusters",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Pick a ripe production plant by hand for loose fruit. Shear it standing up for a §<link;cvera:hanging_lantern_fruit#overview;Hanging Lantern Fruit>, or sneak and shear to save seed. Hang the cluster from a block. Its light goes out after you pick all four fruits."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;Back to field breeding>"
+        }
+      ]
+    }
+  ]
+}

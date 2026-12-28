@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:flax"
+    "cvera:flax",
+    "cvera:flax_crop"
   ],
   "sections": [
     {
@@ -19,6 +20,14 @@
         {
           "type": "paragraph",
           "text": "Grow §<link;cvera:flax_seeds#overview;Flax Seeds> and harvest the mature plants for flax stalks. Crafting one stalk by hand gives 1 §<link;cvera:flax_fiber#overview;Flax Fiber>. With Farmer's Delight installed, cutting a stalk with a knife on a cutting board or in an §<link;cvera:electric_board#overview;Electric Board> doubles the yield to 2 fibers."
+        },
+        {
+          "type": "paragraph",
+          "text": "Long-fiber flax yields extra stems. The extra-seed line is useful when starting a larger field. Cultivera and Machinera each have their own flax. Try bringing pollen from a crop stick to the field."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_selection#forms;Plant forms>"
         }
       ]
     }

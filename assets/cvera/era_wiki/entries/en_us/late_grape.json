@@ -1,0 +1,30 @@
+{
+  "id": "late_grape",
+  "category": "kitchen",
+  "order": 313,
+  "title": "Late Harvest Grapes",
+  "summary": "Leave late-ripening grapes on the vine until the late harvest marker appears.",
+  "icon": "cvera:late_grape",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:late_grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Late picking gives a smaller harvest. Ferment four bunches with four empty glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> for §<link;cvera:bottle_wine_late_harvest_wine_young#overview;late harvest wine>. Aging rounds determine the grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;Selecting this form> · §<link;cvera:field_harvest#overview;Harvest timing>"
+        }
+      ]
+    }
+  ]
+}

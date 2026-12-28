@@ -13,6 +13,15 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public final class BaseTests {
     private BaseTests() {}
 
+    static net.minecraft.advancements.AdvancementProgress progress(
+            net.minecraft.server.level.ServerPlayer player, String id) {
+        var entry =
+                player.getServer()
+                        .getAdvancements()
+                        .getAdvancement(com.cultivera.cvera.GameBindings.parse(id));
+        return entry == null ? null : player.getAdvancements().getOrStartProgress(entry);
+    }
+
     /** Runs inside the test server's temporary structure. */
     @GameTest(template = "farm", timeoutTicks = 150)
     public static void standalone(GameTestHelper helper) {
@@ -46,7 +55,11 @@ public final class BaseTests {
                         world,
                         new com.mojang.authlib.GameProfile(
                                 java.util.UUID.randomUUID(), "CveraTester"));
-        BaseChecks.ethanol(world, pos.south(2), player);
+        var profile =
+                new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "EraProgress");
+        var actor = ProbePlayer.create(world, profile);
+        actor.connection = player.connection;
+        BaseChecks.ethanol(world, pos.south(2), actor);
         if (com.cultivera.cvera.catalog.Catalogs.modules().enabled("curios")) {
             com.cultivera.cvera.compat.curios.HeadProbe.run(player);
         }

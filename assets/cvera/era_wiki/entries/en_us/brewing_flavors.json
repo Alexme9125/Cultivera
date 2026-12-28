@@ -1,0 +1,231 @@
+{
+  "id": "brewing_flavors",
+  "category": "cellar_guides",
+  "order": 1003,
+  "title": "Breeding for flavor",
+  "summary": "Ten crops each have two possible flavors. Moss and honey blocks guide the first selection between two unflavored parents of the same species.",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "Brewing guides",
+    "Flavor inheritance",
+    "Stability",
+    "Moss block",
+    "Honey block",
+    "Grape",
+    "Hops",
+    "Dewberry",
+    "Moon Grape",
+    "Lantern Fruit",
+    "Golden Hops",
+    "Sorghum",
+    "Corn",
+    "Honey Sorghum",
+    "Pearl Millet",
+    "Floral",
+    "Honeyed",
+    "Herbal",
+    "Spiced",
+    "Tart",
+    "Fresh",
+    "Delicate",
+    "Crisp",
+    "Tropical",
+    "Nectar",
+    "Citrus",
+    "Peach",
+    "Grain",
+    "Cellar",
+    "Creamy",
+    "Caramel",
+    "Molasses",
+    "Rice",
+    "Nutty"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Select the crop, then the flavor",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For floral red wine, cross two unflavored grapevines with a §<link;cvera:pollination_brush#overview;Pollination Brush>. Put moss below the mother’s farmland. Plant the offspring seed bag on a crop stick to grow floral grapes. For honeyed grapes, use a fresh pair of unflavored vines over a honey block. See §<link;cvera:field_breeding#overview;Field pollination>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Other substrates give a random first flavor. Changing the block cannot rewrite a selected flavor. A cross between species may produce a new crop such as a dewberry. Breed two plants of that species to select its flavor."
+        }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "First selection by substrate",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Crop",
+            "Moss block",
+            "Honey block"
+          ],
+          "rows": [
+            [
+              "Grape",
+              "Floral",
+              "Honeyed"
+            ],
+            [
+              "Hops",
+              "Herbal",
+              "Spiced"
+            ],
+            [
+              "Dewberry",
+              "Tart",
+              "Fresh"
+            ],
+            [
+              "Moon Grape",
+              "Delicate",
+              "Crisp"
+            ],
+            [
+              "Lantern Fruit",
+              "Tropical",
+              "Nectar"
+            ],
+            [
+              "Golden Hops",
+              "Citrus",
+              "Peach"
+            ],
+            [
+              "Sorghum",
+              "Grain",
+              "Cellar"
+            ],
+            [
+              "Corn",
+              "Creamy",
+              "Caramel"
+            ],
+            [
+              "Honey Sorghum",
+              "Molasses",
+              "Caramel"
+            ],
+            [
+              "Pearl Millet",
+              "Rice",
+              "Nutty"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Corn and honey sorghum share caramel, giving 19 distinct ingredient flavors. Flavor is independent of traits such as Juicy and Late Ripening. A vine can be both late-ripening and floral."
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "title": "Stabilizing a line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Harvest flavored produce as soon as the trait appears. For bulk seed production, retain the desired flavor for three generations on crop sticks. Stabilize growth, yield, resistance and form as well. See §<link;mhera:crop_breeding#overview;Breeding on crop sticks>."
+        },
+        {
+          "type": "paragraph",
+          "text": "A stable flavor takes priority. If both parents have different stable flavors, the primary parent decides. The mother is primary in the field. Inspect the offspring individually when neither flavor is stable."
+        },
+        {
+          "type": "item_showcase",
+          "title": "Crops with flavor traits",
+          "items": [
+            {
+              "item": "cvera:grape",
+              "label": "Grape",
+              "target": "cvera:grape#overview"
+            },
+            {
+              "item": "cvera:hops",
+              "label": "Hops",
+              "target": "cvera:hops#overview"
+            },
+            {
+              "item": "cvera:dewberry",
+              "label": "Dewberry",
+              "target": "cvera:dewberry#overview"
+            },
+            {
+              "item": "cvera:moon_grape",
+              "label": "Moon Grape",
+              "target": "cvera:moon_grape#overview"
+            },
+            {
+              "item": "cvera:lantern_fruit",
+              "label": "Lantern Fruit",
+              "target": "cvera:lantern_fruit#overview"
+            },
+            {
+              "item": "cvera:golden_hops",
+              "label": "Golden Hops",
+              "target": "cvera:golden_hops#overview"
+            },
+            {
+              "item": "cvera:sorghum",
+              "label": "Sorghum",
+              "target": "cvera:sorghum#overview"
+            },
+            {
+              "item": "cvera:corn",
+              "label": "Corn",
+              "target": "cvera:corn#overview"
+            },
+            {
+              "item": "cvera:honey_sorghum",
+              "label": "Honey Sorghum",
+              "target": "cvera:honey_sorghum#overview"
+            },
+            {
+              "item": "cvera:pearl_millet",
+              "label": "Pearl Millet",
+              "target": "cvera:pearl_millet#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harvest",
+      "title": "Which harvest belongs in the barrel",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Leave a mature late-ripening vine in the field for 1,200 more ticks (one minute) to pick §<link;cvera:late_grape#overview;late harvest grapes> at a lower yield. Four bunches of §<link;cvera:juicy_grape#overview;juicy grapes> can make regular red wine. Collect enough of one product and flavor for the entire batch."
+        },
+        {
+          "type": "paragraph",
+          "text": "Four ordinary sorghum grains or three §<link;cvera:brewing_sorghum#overview;brewing sorghum grains> yield four bottles of mash. Put §<link;cvera:pearl_millet#overview;Pearl Millet> straight into the barrel for a drink. For the industrial brewer, thresh it into §<link;cvera:millet_grain#overview;Threshed Millet> first."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;Brewing guide>",
+            "§<link;cvera:brewing_barrels#overview;Aging and distilling>",
+            "§<link;cvera:brewing_casks#overview;Wood and Reserve blends>",
+            "§<link;cvera:brewing_ale#overview;Dewberry White Ale>",
+            "§<link;cvera:brewing_pairings#overview;Flavors and pairings>"
+          ]
+        }
+      ]
+    }
+  ]
+}

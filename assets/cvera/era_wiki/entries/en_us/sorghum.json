@@ -9,7 +9,9 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:sorghum"
+    "cvera:sorghum",
+    "cvera:sorghum_crop",
+    "cvera:wild_sorghum"
   ],
   "sections": [
     {
@@ -22,7 +24,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Mill sorghum in a §<link;cvera:food_processor#overview;Food Processor> to make §<link;cvera:sorghum_flour#overview;Sorghum Flour>, or cook 2 grains in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two bowls of §<link;cvera:bowl_sorghum_porridge#overview;sorghum porridge>. Four grains ferment into mash in a §<link;cvera:barrel#overview;Barrel>, which a §<link;cvera:distiller#overview;Distiller> turns into §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Sorghum Spirit>."
+          "text": "Mill sorghum in a §<link;cvera:food_processor#overview;Food Processor> to make §<link;cvera:sorghum_flour#overview;Sorghum Flour>, or cook 2 grains in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> for two bowls of §<link;cvera:bowl_sorghum_porridge#overview;sorghum porridge>. Four grains, four glass bottles and a bucket of water make mash in a §<link;cvera:barrel#overview;Barrel>, which a §<link;cvera:distiller#overview;Distiller> turns into §<link;cvera:bottle_wine_sorghum_spirit_young#overview;Sorghum Spirit>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose §<link;cvera:flour_sorghum#overview;Flour Sorghum> for an extra portion of flour per grind. §<link;cvera:brewing_sorghum#overview;Brewing Sorghum> saves one grain per batch of mash. Planting ordinary sorghum grows the ordinary crop."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for grain or cellar notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
         }
       ]
     }

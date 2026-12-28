@@ -1,0 +1,47 @@
+{
+  "id": "toasted_acacia_chips",
+  "category": "materials",
+  "order": 214,
+  "title": "Toasted Acacia Chips",
+  "summary": "Adds a smoked finish at Premium or Reserve grade. Also pairs with cooked meat.",
+  "icon": "cvera:toasted_acacia_chips",
+  "tags": [
+    "Materials and containers",
+    "Smoked",
+    "Smoked grain",
+    "Smoked honey"
+  ],
+  "item_bindings": [
+    "cvera:toasted_acacia_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:acacia_chips#overview;Acacia Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_acacia;Smoked> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Grain notes from §<link;cvera:sorghum#overview;Sorghum> produce Smoked grain. Halves mining exhaustion."
+        },
+        {
+          "type": "paragraph",
+          "text": "Molasses notes from §<link;cvera:honey_sorghum#overview;Honey Sorghum> produce Smoked honey. +5% movement speed while sprinting."
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:corn_kernels"
+    "cvera:corn_kernels",
+    "cvera:wild_corn"
   ],
   "sections": [
     {
@@ -23,6 +24,10 @@
         {
           "type": "paragraph",
           "text": "Plant kernels on farmland with at least one empty block above them. Starting at stage 4, corn grows two blocks tall, and anything overhead will stall it at stage 3. A mature plant yields 1 to 2 ears of §<link;cvera:corn#overview;Corn> and 1 to 2 kernels."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_seed_farm#overview;Seed production>"
         }
       ]
     },

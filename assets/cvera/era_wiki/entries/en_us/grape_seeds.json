@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:grape_seeds"
+    "cvera:grape_seeds",
+    "cvera:wild_grape"
   ],
   "sections": [
     {
@@ -23,6 +24,10 @@
         {
           "type": "paragraph",
           "text": "Right-click a ripe vine to pick its fruit without removing the plant. If you want to move the vine somewhere else, break the root block to get the seed back."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_seed_farm#overview;Seed production>"
         }
       ]
     },

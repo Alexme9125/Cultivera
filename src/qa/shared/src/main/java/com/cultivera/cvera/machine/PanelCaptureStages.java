@@ -322,7 +322,8 @@ final class PanelCaptureStages {
                 }
                 case 11 -> {
                     if (!(mc.player.containerMenu instanceof MachineMenu menu)
-                            || menu.value(MachineMenu.Field.OPENED) != 1)
+                            || menu.getSlot(5).getItem().getCount() != 4
+                            || menu.value(MachineMenu.Field.DURATION) != 0)
                         throw new IllegalStateException("Valve confirmation did not reach server");
                     LogUtils.getLogger().info("CVERA CAPTURE valve confirmation acknowledged");
                     mc.player.closeContainer();
@@ -401,6 +402,8 @@ final class PanelCaptureStages {
                 switch (path) {
                     case "organic_chamber", "barrel", "iron_barrel", "juicer" -> "cvera:grape";
                     case "soil_enricher" -> "minecraft:dirt";
+                    case "industrial_brewer" -> "cvera:brewing_sorghum";
+                    case "distiller" -> "cvera:bottle/wine/red_wine/reserve";
                     case "electric_pot" -> "farmersdelight:tomato";
                     case "electric_board" -> "farmersdelight:rice_panicle";
                     case "electric_skillet" -> "minecraft:beef";
@@ -422,10 +425,13 @@ final class PanelCaptureStages {
             String fluid =
                     switch (tank.role()) {
                         case "water" -> "minecraft:water";
-                        case "booster" -> "mhera:fertilizer_slurry";
-                        case "base_wine" -> Catalogs.active().stills().keySet().iterator().next();
-                        case "finished_wine" ->
-                                Catalogs.active().wines().keySet().iterator().next();
+                        case "booster" ->
+                                path.equals("industrial_brewer")
+                                        ? (Catalogs.modules().enabled("ecera")
+                                                ? "ecera:culture_medium"
+                                                : "")
+                                        : "mhera:fertilizer_slurry";
+                        case "finished_wine" -> "cvera:industrial_grain_wine";
                         default -> "";
                     };
             if (!fluid.isEmpty()) node.fill(i, fluid, Math.min(tank.capacity(), 3000), false);
@@ -438,7 +444,11 @@ final class PanelCaptureStages {
                     default -> "";
                 };
         if (!second.isEmpty()) node.put(1, WorkshopPlatform.itemStack(second, 1));
-        if (layout.passive()) node.mode = 2;
+        if (layout.passive()) {
+            node.mode = 2;
+            node.put(3, WorkshopPlatform.itemStack("minecraft:glass_bottle", 8));
+            node.put(4, WorkshopPlatform.itemStack("cvera:toasted_oak_chips", 2));
+        }
         int ticks =
                 layout.passive()
                         ? 6400

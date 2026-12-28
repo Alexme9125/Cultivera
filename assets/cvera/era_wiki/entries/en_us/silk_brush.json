@@ -1,0 +1,41 @@
+{
+  "id": "silk_brush",
+  "category": "production",
+  "order": 12,
+  "title": "Honey Flax Brush",
+  "summary": "One sample can pollinate four plants.",
+  "icon": "cvera:silk_brush",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:silk_brush"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use §<link;cvera:honey_flax#overview;Honey Flax> for the bristles and bind them to a stick with string. The tooltip shows which plant supplied the pollen and how many uses remain. Hold the loaded brush in your off hand and inspect the mother plant with a Cropnalyzer for a more specific hint."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Field instructions> · §<link;cvera:field_breeding#overview;Field breeding>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:silk_brush",
+          "title": "Honey Flax Brush"
+        }
+      ]
+    }
+  ]
+}

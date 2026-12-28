@@ -1,5 +1,7 @@
 package com.cultivera.cvera.machine;
 
+import com.cultivera.cvera.GuideTriggers;
+import com.cultivera.cvera.cellar.IndustrialBrewing;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.wrench.WrenchTarget;
 import net.minecraft.core.BlockPos;
@@ -91,7 +93,14 @@ public final class MachineBlock extends MachineLoot implements EntityBlock, Wren
     static boolean interact(
             Level level, BlockPos pos, Player player, InteractionHand hand, Direction face) {
         if (!(level.getBlockEntity(pos) instanceof MachineNode node)) return false;
-        if (player.isShiftKeyDown() || node.isolated()) return false;
+        if (node.isolated()) return false;
+        if ((node.layout.path().equals("barrel") || node.layout.path().equals("iron_barrel"))
+                && hand == InteractionHand.MAIN_HAND
+                && player.getItemInHand(hand).is(net.minecraft.world.item.Items.BOOK)) {
+            if (player instanceof ServerPlayer sp) com.cultivera.cvera.cellar.WineGuide.read(sp);
+            return true;
+        }
+        if (player.isShiftKeyDown()) return false;
         if (node.layout.path().equals("porridge_cooker")
                 && player.getItemInHand(hand).is(net.minecraft.world.item.Items.BOWL)
                 && node.fluidPort(face, 1)
@@ -112,9 +121,36 @@ public final class MachineBlock extends MachineLoot implements EntityBlock, Wren
                 }
             }
         }
-        if (!node.exchangeHeldFluid(player, hand, face)
-                && player instanceof ServerPlayer sp
-                && MachineAccess.mayConfigure(node, player)) Machines.open(sp, node.work());
+        boolean brewer = node.layout.path().equals("industrial_brewer");
+        int output = brewer ? 2 : node.layout.path().equals("rectifier") ? 1 : -1;
+        int amount = output < 0 ? 0 : node.amount(output);
+        String produced = amount > 0 ? node.fluid(output) : "";
+        int medium = brewer ? node.amount(1) : 0;
+        if (!node.exchangeHeldFluid(player, hand, face)) {
+            if (player instanceof ServerPlayer sp && MachineAccess.mayConfigure(node, player))
+                Machines.open(sp, node.work());
+        } else if (output >= 0) {
+            if (amount > node.amount(output)) {
+                String criterion =
+                        switch (produced) {
+                            case IndustrialBrewing.FRUIT -> "fruit";
+                            case IndustrialBrewing.GRAIN -> "grain";
+                            case IndustrialBrewing.MOLASSES -> "molasses";
+                            case IndustrialBrewing.SPIRIT -> "spirit";
+                            case IndustrialBrewing.ETHANOL -> "ethanol";
+                            default -> "";
+                        };
+                if (!criterion.isEmpty()) {
+                    if (brewer) GuideTriggers.award(player, "industry/draw", "done");
+                    GuideTriggers.award(player, "industry/dry", criterion);
+                }
+            }
+            if (brewer
+                    && medium < 50
+                    && node.amount(1) >= 50
+                    && IndustrialBrewing.MEDIUM.equals(node.fluid(1)))
+                GuideTriggers.award(player, "industry/culture", "done");
+        }
         return true;
     }
 

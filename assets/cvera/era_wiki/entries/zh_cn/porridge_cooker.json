@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 110,
   "title": "电粥锅",
-  "summary": "把 2 份同种谷物和 500 mB 水煮成一锅 500 mB 的粥，正好够盛两碗。",
+  "summary": "每锅用 500 mB 水搭配谷物或粥料，煮出 500 mB 粥，正好够盛两碗。",
   "icon": "cvera:porridge_cooker",
   "tags": [
     "机器与厨具"
@@ -23,6 +23,10 @@
         {
           "type": "paragraph",
           "text": "如果装了森罗厨房，它的大米也能用来煮粥，但同一锅里的两份大米必须来自同一个模组，不能混放。切到“蒸制”模式后，每批用 250 mB 水，成品从下方取出。"
+        },
+        {
+          "type": "paragraph",
+          "text": "煮珍珠粟粥用 2 份§<link;cvera:millet_grain#overview;脱粒粟米>，煮糯玉米粥用 2 根§<link;cvera:waxy_corn#overview;糯玉米>。南瓜粟米粥要先合成§<link;cvera:pumpkin_millet_mix#overview;南瓜粟米粥料>，每锅只需放 1 份粥料，再通入 500 mB 水。"
         }
       ]
     },

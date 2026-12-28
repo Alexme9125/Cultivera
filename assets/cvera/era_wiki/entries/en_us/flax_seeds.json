@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:flax_seeds"
+    "cvera:flax_seeds",
+    "cvera:wild_flax"
   ],
   "sections": [
     {
@@ -19,6 +20,10 @@
         {
           "type": "paragraph",
           "text": "Plant flax seeds on regular farmland or rich soil farmland. Flax grows without any trellis or fence. Harvesting a mature plant drops 2 to 3 §<link;cvera:flax#overview;flax stalks> and 1 to 2 seeds, so save one seed to replant."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_seed_farm#overview;Seed production>"
         }
       ]
     }

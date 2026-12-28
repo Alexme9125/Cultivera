@@ -48,6 +48,8 @@ def run(args):
     if mc.startswith("26."):
         (home / "config").mkdir()
         (home / "config/neoforge-client.toml").write_text("showLoadWarnings = false\n")
+    if mc == "26.2":
+        (home / "config/fml.toml").write_text("earlyWindowControl = false\n")
     if args.full:
         for name in ("cookery", "tavern"):
             jar = require(ROOT / ".deps" / f"{name}-{mc}.jar")
@@ -64,12 +66,14 @@ def run(args):
             stderr=subprocess.STDOUT,
         )
     text = log.read_text(errors="replace")
-    items, captures = (267, 12) if args.full else (124, 8) if args.standalone else (187, 10)
+    items, captures = (368, 20) if args.full else (225, 16) if args.standalone else (288, 18)
+    captures += 18  # Direct chapter and section links across both books
     marker = f"CVERA WIKI PASS {items} items {captures} captures {args.language}"
     shots = list((home / "screenshots/wiki").glob("*.png"))
     if (
         result.returncode
         or marker not in text
+        or "18 field blocks, 33 stick hybrids, 7 searches" not in text
         or len(shots) != captures
     ):
         raise SystemExit(f"Missing Wikiera coverage, see {log}")

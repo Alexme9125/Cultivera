@@ -1,0 +1,30 @@
+{
+  "id": "waxy_corn",
+  "category": "kitchen",
+  "order": 315,
+  "title": "糯玉米",
+  "summary": "糯质品系的玉米，适合煮粥和做糕。",
+  "icon": "cvera:waxy_corn",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:waxy_corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把两根糯玉米和 500 mB 水放进§<link;cvera:porridge_cooker#overview;电粥锅>，可以盛出两碗§<link;cvera:bowl_waxy_corn_porridge#overview;碗装糯玉米粥>。也可以加糖拌成§<link;cvera:waxy_batter#overview;糯玉米糕糊>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;选育这种品系> · §<link;cvera:field_harvest#overview;采收时机>"
+        }
+      ]
+    }
+  ]
+}

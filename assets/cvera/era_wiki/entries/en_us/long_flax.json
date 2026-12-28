@@ -1,0 +1,31 @@
+{
+  "id": "long_flax",
+  "category": "production",
+  "order": 20,
+  "title": "Long Flax",
+  "summary": "Long fibers for weaving seed tape.",
+  "icon": "cvera:long_flax",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:long_flax",
+    "cvera:long_flax_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Combine two portions and one string to make a §<link;cvera:seed_tape#overview;Seed Tape>, then load seed bags from a stable line."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#fiber;Show parents and site> · §<link;cvera:field_selection#forms;Plant forms>"
+        }
+      ]
+    }
+  ]
+}

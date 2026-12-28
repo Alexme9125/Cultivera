@@ -34,6 +34,6 @@ abstract class ServingItem extends Item {
     @Override
     public void appendHoverText(
             ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        ((Serving) this).describe(lines);
+        ((Serving) this).describe(stack, lines);
     }
 }

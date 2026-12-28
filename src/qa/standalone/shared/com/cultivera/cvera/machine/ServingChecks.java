@@ -59,6 +59,14 @@ final class ServingChecks {
         check(level, player, "bottle/juice/cvera/grape", Items.GLASS_BOTTLE, 4, 24);
         check(level, player, "bottle/sauce/minecraft/apple", Items.GLASS_BOTTLE, 4, 24);
         check(level, player, "bowl/corn_porridge", Items.BOWL, 4, 40);
+        check(level, player, "bowl/pumpkin_millet_porridge", Items.BOWL, 6, 70);
+        check(level, player, "bottle/juice/cvera/dewberry_punch", Items.GLASS_BOTTLE, 6, 50);
+        check(level, player, "bottle/juice/cvera/moon_grape", Items.GLASS_BOTTLE, 2, 12);
+        var nightVision = net.minecraft.world.effect.MobEffects.NIGHT_VISION;
+        test(
+                player.hasEffect(nightVision) && player.getEffect(nightVision).getDuration() == 600,
+                "Moon grape night vision duration");
+        player.removeEffect(nightVision);
         check(level, player, "can/minecraft/golden_carrot", Content.item("empty_can"), 6, 144);
         check(level, player, "tomato_noodles", Items.BOWL, 8, 60);
         reload(level, pos, player);

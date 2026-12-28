@@ -1,0 +1,30 @@
+{
+  "id": "juicy_grape",
+  "category": "kitchen",
+  "order": 312,
+  "title": "Juicy Grapes",
+  "summary": "Fruit from a grape vine selected for juice.",
+  "icon": "cvera:juicy_grape",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:juicy_grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "One bunch yields 250 mB of §<link;cvera:bottle_juice_cvera_grape#overview;grape juice> in a §<link;cvera:juicer#overview;Juicer> without water, matching two bunches of ordinary §<link;cvera:grape#overview;Grape>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;Selecting this form> · §<link;cvera:field_harvest#overview;Harvest timing>"
+        }
+      ]
+    }
+  ]
+}

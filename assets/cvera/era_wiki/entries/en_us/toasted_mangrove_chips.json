@@ -1,0 +1,47 @@
+{
+  "id": "toasted_mangrove_chips",
+  "category": "materials",
+  "order": 218,
+  "title": "Toasted Mangrove Chips",
+  "summary": "Adds a briny wood finish at Premium or Reserve grade. Also pairs with fish and kelp.",
+  "icon": "cvera:toasted_mangrove_chips",
+  "tags": [
+    "Materials and containers",
+    "Briny wood",
+    "Sea breeze",
+    "Salted citrus"
+  ],
+  "item_bindings": [
+    "cvera:toasted_mangrove_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:mangrove_chips#overview;Mangrove Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_mangrove;Briny wood> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tart notes from §<link;cvera:dewberry#overview;Dewberry> produce Sea breeze. Swim 15% faster during this drink’s Water Breathing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Citrus notes from §<link;cvera:golden_hops#overview;Golden Hops> produce Salted citrus. Take 15% less projectile damage."
+        }
+      ]
+    }
+  ]
+}

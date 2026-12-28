@@ -30,6 +30,5 @@
       "duration": 1200
     }
   ],
-  "buff": "orchard:pear_swiftness",
-  "ethanol_mb_per_250": 25
+  "buff": "orchard:pear_swiftness"
 }

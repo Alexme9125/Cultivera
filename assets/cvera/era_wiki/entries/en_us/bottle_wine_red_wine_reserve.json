@@ -20,25 +20,37 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each batch takes 4 §<link;cvera:grape#overview;Grapes> and 1,000 mB of water. Set the target grade to Reserve and ferment for 3 rounds; a §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes), while an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
+          "text": "Use 4 §<link;cvera:grape#overview;Grapes>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds). Four portions of §<link;cvera:juicy_grape#overview;Juicy Grapes> or regular grapes from Kaleidoscope Tavern also work. Use one variety per batch."
         },
         {
           "type": "paragraph",
-          "text": "One batch yields 1,000 mB, enough for 4 bottles. You can also send the whole batch through a §<link;cvera:distiller#overview;Distiller> to make 500 mB of §<link;cvera:bottle_wine_brandy_reserve#overview;Reserve Brandy>. Regular grapes from Kaleidoscope Tavern work as well, though each batch must stick to one variety."
+          "text": "The barrel fills four bottles at the selected grade. Send all four to a §<link;cvera:distiller#overview;Distiller> for two bottles of §<link;cvera:bottle_wine_brandy_reserve#overview;Reserve Brandy> and two empty glass bottles."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
         }
       ]
     },
     {
       "id": "serving",
-      "title": "Drinking and refining",
+      "title": "Drinking and pairings",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
+          "text": "Each bottle adds 2 alcohol points and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
         },
         {
           "type": "paragraph",
-          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 40 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair floral notes with §<link;cvera:toasted_cherry_chips#overview;Toasted Cherry Chips>. Heals 2 HP, or 4 HP with food. Pairs with fruit."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair honeyed notes with §<link;cvera:toasted_oak_chips#overview;Toasted Oak Chips>. 2 absorption HP, or 4 with food. Pairs with desserts and honey."
         },
         {
           "type": "paragraph",

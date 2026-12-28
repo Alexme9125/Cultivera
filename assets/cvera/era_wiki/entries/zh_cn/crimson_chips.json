@@ -1,0 +1,41 @@
+{
+  "id": "crimson_chips",
+  "category": "materials",
+  "order": 221,
+  "title": "绯红菌柄片",
+  "summary": "烘烤后用来给酒添香。",
+  "icon": "cvera:crimson_chips",
+  "tags": [
+    "材料与容器"
+  ],
+  "item_bindings": [
+    "cvera:crimson_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制取木片",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一根对应的菌柄放入合成栏，可以得到 8 份木片。放进熔炉或烟熏炉烘烤，得到§<link;cvera:toasted_crimson_chips#overview;烘烤绯红菌柄片>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_crimson;炽烈香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:crimson_chips",
+          "title": "绯红菌柄片"
+        }
+      ]
+    }
+  ]
+}

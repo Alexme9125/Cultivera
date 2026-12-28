@@ -1,0 +1,10 @@
+{
+  "id": "cellar_guides",
+  "parent": "",
+  "order": 14,
+  "icon": "cvera:barrel",
+  "title": {
+    "zh_cn": "酿造指南",
+    "en_us": "Brewing guides"
+  }
+}

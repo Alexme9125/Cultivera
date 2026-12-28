@@ -609,13 +609,12 @@ public final class MachineNode extends MachineHost
 
     boolean canDrain(int tank, boolean manual) {
         if (layout.tanks().get(tank).input()) return manual && !batch.locksTank(tank);
-        return !layout.passive() || batch.canPour();
+        return !layout.passive();
     }
 
     int drain(int tank, int mb, boolean simulate) {
         int moved = tanks[tank].drain(mb, simulate);
         if (!simulate && moved > 0) {
-            if (batch.sealed()) batch.open();
             changed();
         }
         return moved;
@@ -688,7 +687,7 @@ public final class MachineNode extends MachineHost
             return;
         }
         var data = new CompoundTag();
-        if (layout.passive() && (batch.sealed() || amount(0) > 0 || amount(1) > 0)) {
+        if (layout.passive() && (batch.sealed() || amount(0) > 0)) {
             data = saveMachine(this::encode);
             data.remove("inventory");
         } else if (layout.kitchen() && tanks.length > 0 && amount(0) > 0) {

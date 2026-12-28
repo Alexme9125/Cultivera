@@ -3,7 +3,9 @@
 import json
 from collections import Counter
 
-from catalog_data import SOURCE, food_products, read, unique, wine_grades
+from catalog_data import (
+    SOURCE, FOUNDERS, HYBRIDS, SPECIAL_HARVESTS, food_products, read, unique, wine_grades,
+)
 
 
 def require(ok, key):
@@ -100,23 +102,21 @@ def check_costs(machines, samples, drinks, liquids):
         )
     for crop in ("wheat", "wheat_seeds", "sugar_cane", "cactus"):
         require(8 * grow("minecraft:" + crop) > 1600000, crop)
-    for crop in read("crops"):
-        for part in ("seed", "produce"):
-            require("cvera:" + crop[part] in samples, crop[part])
+    crops = unique(read("crops"))
+    require(crops.keys() == FOUNDERS | HYBRIDS, "founders and breeding-only species")
+    def material_ids(species):
+        return {"cvera:" + crops[c][k] for c in species for k in ("seed", "produce")}
 
+    ordinary = material_ids(FOUNDERS)
+    restricted = material_ids(HYBRIDS) | {"cvera:" + key for key in SPECIAL_HARVESTS}
+    require({key for key in samples if key.startswith("cvera:")} == ordinary, "ordinary samples")
+    require(samples.keys().isdisjoint(restricted | {"mhera:crop_seed_bag"}), "breeding bypass")
+
+    # Food vintages have no energy conversion. Fuel balance is checked against the runtime table.
     for name, drink in drinks.items():
-        distilled = drink["route"] != "ferment"
-        servings = 2 if distilled else 4
-        recovered = 96 * servings * int(drink["ethanol_per_250"])
-        spent = servings * fe("rectifier") + (fe("distiller") if distilled else 0)
-        cultivation = 0
-        for raw in drink["ingredients"].split():
-            key, amount = raw.split("@")
-            cultivation += grow(
-                key.replace(":dried_tea_leaves", ":fresh_tea_leaves")
-            ) * int(amount)
-        # A farm can generate power, but using a powered chamber must consume more than it returns.
-        require(0 < recovered - spent < cultivation, (name, "ethanol balance"))
+        require(drink["route"] in {"ferment","mash",*drinks.keys()}, name)
+        require(1 <= len(drink["ingredients"].split()) <= 3, name)
+    require(fe("industrial_brewer") == 2560 and fe("rectifier") == 1280, "ethanol costs")
 
     for sub in read("substitutions"):
         primary, alt = sub["primary"], sub["alternative"]
@@ -125,7 +125,11 @@ def check_costs(machines, samples, drinks, liquids):
             and alt.split(":")[0] == sub["requires"],
             alt,
         )
-        require(grow(primary) == grow(alt), (primary, alt))
+        if alt in restricted:
+            # Selected harvests are never growable from an organic chamber sample.
+            require(sub["process"] == "brew" and primary in samples and alt not in samples, alt)
+        else:
+            require(grow(primary) == grow(alt), (primary, alt))
         if sub["process"] == "brew":
             recipe = drinks[sub["recipe"].split("/")[-1]]
             require(primary + "@" + sub["count"] in recipe["ingredients"].split(), alt)
@@ -164,7 +168,10 @@ def check_food(foods, liquids):
         }
         for item in recipe["item_inputs"] + recipe["item_outputs"]:
             require(item["item"].split(":")[0] in allowed, path)
-        for fluid in recipe["fluid_inputs"]:
+        require(recipe["item_inputs"] or recipe["fluid_inputs"], (path, "missing input"))
+        require(recipe["item_outputs"] or recipe["fluid_outputs"], (path, "missing output"))
+        for fluid in recipe["fluid_inputs"] + recipe["fluid_outputs"]:
+            require(fluid["amount"] > 0, path)
             if "/farmersdelight/" in fluid["fluid"]:
                 require("farmersdelight" in recipe["required_mods"], path)
             require(

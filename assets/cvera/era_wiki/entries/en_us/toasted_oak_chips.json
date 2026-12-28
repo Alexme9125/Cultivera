@@ -1,0 +1,47 @@
+{
+  "id": "toasted_oak_chips",
+  "category": "materials",
+  "order": 206,
+  "title": "Toasted Oak Chips",
+  "summary": "Adds a vanilla oak finish at Premium or Reserve grade. Also pairs with bread and pastries.",
+  "icon": "cvera:toasted_oak_chips",
+  "tags": [
+    "Materials and containers",
+    "Vanilla oak",
+    "Vanilla honey",
+    "Vanilla cream"
+  ],
+  "item_bindings": [
+    "cvera:toasted_oak_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:oak_chips#overview;Oak Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_oak;Vanilla oak> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Honeyed notes from §<link;cvera:grape#overview;Grape> produce Vanilla honey. Absorption lasts 90 s."
+        },
+        {
+          "type": "paragraph",
+          "text": "Creamy notes from §<link;cvera:corn#overview;Corn> produce Vanilla cream. Restores 2 extra hunger points."
+        }
+      ]
+    }
+  ]
+}

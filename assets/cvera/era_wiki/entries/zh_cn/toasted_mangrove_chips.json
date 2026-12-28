@@ -1,0 +1,47 @@
+{
+  "id": "toasted_mangrove_chips",
+  "category": "materials",
+  "order": 218,
+  "title": "烘烤红树木片",
+  "summary": "佳品及以上的酒带有咸鲜木香，还可搭配鱼类和海带。",
+  "icon": "cvera:toasted_mangrove_chips",
+  "tags": [
+    "材料与容器",
+    "咸鲜木香",
+    "海风清香",
+    "海盐柑香"
+  ],
+  "item_bindings": [
+    "cvera:toasted_mangrove_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "桶香与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在熔炉或烟熏炉里烘烤§<link;cvera:mangrove_chips#overview;红树木片>。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_mangrove;咸鲜木香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "典藏组合",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:dewberry#overview;青露果>的青酸可形成海风清香。酒中水下呼吸生效时游泳速度额外提高 15%。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:golden_hops#overview;金香穗>的柑香可形成海盐柑香。受到的弹射物伤害减少 15%。"
+        }
+      ]
+    }
+  ]
+}

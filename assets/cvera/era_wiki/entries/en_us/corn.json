@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:corn"
+    "cvera:corn",
+    "cvera:corn_crop"
   ],
   "sections": [
     {
@@ -22,7 +23,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Two ears and 500 mB of water cook into two bowls of §<link;cvera:bowl_corn_porridge#overview;corn porridge> in a §<link;cvera:porridge_cooker#overview;Porridge Cooker>, and one ear goes into a batch of two §<link;cvera:corn_beef_patty_mix#overview;corn beef patty mixes>. Four ears ferment into mash in a §<link;cvera:barrel#overview;Barrel> so a §<link;cvera:distiller#overview;Distiller> can turn it into §<link;cvera:bottle_wine_corn_whiskey_young#overview;Corn Whiskey>."
+          "text": "Two ears and 500 mB of water cook into two bowls of §<link;cvera:bowl_corn_porridge#overview;corn porridge> in a §<link;cvera:porridge_cooker#overview;Porridge Cooker>, and one ear goes into a batch of two §<link;cvera:corn_beef_patty_mix#overview;corn beef patty mixes>. Four ears, four glass bottles and a bucket of water make mash in a §<link;cvera:barrel#overview;Barrel> so a §<link;cvera:distiller#overview;Distiller> can turn it into §<link;cvera:bottle_wine_corn_whiskey_young#overview;Corn Whiskey>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Grow §<link;cvera:waxy_corn#overview;Waxy Corn> for porridge and cakes, or select §<link;cvera:popping_corn#overview;Popping Corn> to roast over a campfire."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for creamy or caramel notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
         }
       ]
     }

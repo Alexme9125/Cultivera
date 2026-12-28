@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "cvera:press/juicy_grape",
+  "kind": "machine_process",
+  "requires": [
+    "cvera"
+  ],
+  "machine": "cvera:juicer",
+  "inputs": [
+    {
+      "item": "cvera:juicy_grape",
+      "count": 1
+    }
+  ],
+  "fluids": [],
+  "outputs": [],
+  "fluid_outputs": [
+    {
+      "fluid": "cvera:juice/cvera/grape",
+      "amount_mb": 250
+    }
+  ],
+  "ticks": 80,
+  "fe_per_tick": 16
+}

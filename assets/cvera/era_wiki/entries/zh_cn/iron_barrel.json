@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 112,
   "title": "铁皮酒桶",
-  "summary": "比普通酒桶更快、容量更大的铁皮酒桶，每轮只需 4,500 刻（3 分 45 秒），一次最多同时酿 4 批同种酒。",
+  "summary": "一次酿 1 至 4 批同种酒，每轮只需 4,500 刻（3 分 45 秒）。",
   "icon": "cvera:iron_barrel",
   "tags": [
     "机器与厨具"
@@ -18,11 +18,25 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "使用前先在界面选好 1 到 4 批，再按对应倍数投入原料和水。比如一次酿 4 批红葡萄酒，就需要 16 串§<link;cvera:grape#overview;葡萄>和 4,000 mB 水。多批酒会同步发酵，总耗时只取决于目标品质，不会因为批数增加而变慢。"
+          "text": "先选批数与目标品质，再按批数备料。四批红葡萄酒需要 16 串§<link;cvera:grape#overview;葡萄>、16 个玻璃瓶和 4,000 mB 水，可一并加入 4 份同种烘烤木片或 4 块冰。各批同时发酵。"
         },
         {
           "type": "paragraph",
-          "text": "和§<link;cvera:barrel#overview;酒桶>一样，只要开始取出酒液，桶里剩余酒液的品质就会立刻锁定；想换别的配方酿造前，也必须先把上一批完全排空。"
+          "text": "开阀规则与§<link;cvera:barrel#overview;酒桶>相同。未满一轮中止会损失原料和水，退回空瓶。提前取酒只能得到已完成的品质。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_guide#overview;酿造指南> · §<link;cvera:brewing_barrels#overview;封桶与蒸馏> · §<link;cvera:brewing_ale#overview;青露白啤合酿>"
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "酿酒手册",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "主手拿普通书右击酒桶，查阅酿酒手册。再次右击翻到下一页，潜行右击返回上一页。取酒或饮用时可记录风味。"
         }
       ]
     },

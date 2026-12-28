@@ -1,0 +1,227 @@
+{
+  "id": "brewing_pairings",
+  "category": "cellar_guides",
+  "order": 1006,
+  "title": "Flavors and pairings",
+  "summary": "Look up foods and bonuses for 19 ingredient flavors. Pair a meal before or after a drink, once per bottle.",
+  "icon": "cvera:bowl/sorghum_porridge",
+  "tags": [
+    "Brewing guides",
+    "Unpaired",
+    "Cans",
+    "Meals",
+    "Floral",
+    "Honeyed",
+    "Herbal",
+    "Spiced",
+    "Tart",
+    "Fresh",
+    "Delicate",
+    "Crisp",
+    "Tropical",
+    "Nectar",
+    "Citrus",
+    "Peach",
+    "Grain",
+    "Cellar",
+    "Creamy",
+    "Caramel",
+    "Molasses",
+    "Rice",
+    "Nutty"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pairing before or after a drink",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The drink and its flavor take effect on their own. Eat a matching food in the 30 seconds before drinking or while the base bonus lasts. Cans count as their original ingredient. Each bottle pairs once. Eating afterwards grants only the difference."
+        },
+        {
+          "type": "paragraph",
+          "text": "A floral red wine heals 2 HP. Eat an apple first and it heals 4 HP at once. If you drink first, §<link;cvera:can_minecraft_apple#overview;Canned Apple> supplies the other 2 HP. Another fruit will not trigger the bonus again."
+        },
+        {
+          "type": "paragraph",
+          "text": "These lists give the original food matches. For extra matches at Premium and Reserve grades, see §<link;cvera:brewing_casks#overview;Wood and Reserve blends>. Cold steeping gives paired strength for half the flavor duration and cannot be enhanced again by eating."
+        }
+      ]
+    },
+    {
+      "id": "orchard",
+      "title": "Grapes and fruit",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Food",
+            "Alone and paired"
+          ],
+          "rows": [
+            [
+              "Floral",
+              "Fruit",
+              "Heals 2 HP, or 4 HP with food"
+            ],
+            [
+              "Honeyed",
+              "Desserts and honey",
+              "2 absorption HP, or 4 with food"
+            ],
+            [
+              "Tart",
+              "Fish and kelp",
+              "Water Breathing for 20 s, or 40 s with food"
+            ],
+            [
+              "Fresh",
+              "Vegetables",
+              "Swim speed +15%, or +30% with food"
+            ],
+            [
+              "Delicate",
+              "Mushrooms",
+              "Night Vision for 45 s, or 90 s with food"
+            ],
+            [
+              "Crisp",
+              "Porridge and rice",
+              "Movement speed +8%, or +15% with food"
+            ],
+            [
+              "Tropical",
+              "Fruit",
+              "Jump Boost I for 20 s, or II with food"
+            ],
+            [
+              "Nectar",
+              "Desserts and honey",
+              "Slow Falling for 10 s, or 20 s with food"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hops",
+      "title": "Hops and Golden Hops",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Food",
+            "Alone and paired"
+          ],
+          "rows": [
+            [
+              "Herbal",
+              "Vegetables",
+              "New Poison and Hunger effects last 25% less, or 50% less with food"
+            ],
+            [
+              "Spiced",
+              "Cooked meat",
+              "Attack speed +5%, or +10% with food"
+            ],
+            [
+              "Citrus",
+              "Cooked meat",
+              "Knockback resistance +0.1, or +0.2 with food"
+            ],
+            [
+              "Peach",
+              "Bread and pastries",
+              "Mining speed +10%, or +20% with food"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grain",
+      "title": "Grains and honey sorghum",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Flavor",
+            "Food",
+            "Alone and paired"
+          ],
+          "rows": [
+            [
+              "Grain",
+              "Porridge and rice",
+              "Mining speed +10%, or +20% with food"
+            ],
+            [
+              "Cellar",
+              "Stews and soups",
+              "Take 5% less melee damage, or 10% less with food"
+            ],
+            [
+              "Creamy",
+              "Bread and pastries",
+              "Restores 1 saturation, or 3 with food"
+            ],
+            [
+              "Caramel",
+              "Baked foods",
+              "Fire Resistance for 8 s, or 16 s with food"
+            ],
+            [
+              "Molasses",
+              "Desserts and honey",
+              "Sprint exhaustion −20%, or −40% with food"
+            ],
+            [
+              "Rice",
+              "Porridge and rice",
+              "Exhaustion −10%, or −20% with food"
+            ],
+            [
+              "Nutty",
+              "Grain dishes",
+              "Knockback resistance +0.1, or +0.2 with food"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Packing for a trip",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Before mining, pair §<link;cvera:bowl_sorghum_porridge#overview;Sorghum Porridge> with a grain-flavored sorghum spirit for 20% faster mining. For a dive, pack cooked cod and tart dewberry wine for 40 seconds of Water Breathing."
+        },
+        {
+          "type": "paragraph",
+          "text": "For green citrus, green peach, sweet orange and honey peach pairings, see §<link;cvera:brewing_ale#overview;Dewberry White Ale>."
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "Related guides",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_guide#overview;Brewing guide>",
+            "§<link;cvera:brewing_flavors#overview;Breeding for flavor>",
+            "§<link;cvera:brewing_casks#overview;Wood and Reserve blends>",
+            "§<link;cvera:brewing_ale#overview;Dewberry White Ale>",
+            "§<link;cvera:brewing_alcohol#overview;Alcohol and sobering up>"
+          ]
+        }
+      ]
+    }
+  ]
+}

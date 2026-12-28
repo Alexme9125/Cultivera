@@ -1,0 +1,30 @@
+{
+  "id": "juicy_grape",
+  "category": "kitchen",
+  "order": 312,
+  "title": "多汁葡萄",
+  "summary": "多汁品系成熟时结出的葡萄。",
+  "icon": "cvera:juicy_grape",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:juicy_grape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一串放进§<link;cvera:juicer#overview;榨汁机>，不加水就能榨出 250 mB §<link;cvera:bottle_juice_cvera_grape#overview;葡萄汁>，与两串普通§<link;cvera:grape#overview;葡萄>的出汁量相同。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;选育这种品系> · §<link;cvera:field_harvest#overview;采收时机>"
+        }
+      ]
+    }
+  ]
+}

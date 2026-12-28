@@ -1,0 +1,45 @@
+{
+  "id": "pollination_brush",
+  "category": "production",
+  "order": 11,
+  "title": "Pollination Brush",
+  "summary": "Carries enough pollen for one plant.",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:pollination_brush"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Collect pollen from a flowering or ripe crop, including wild plants. Put the loaded brush in your off hand and inspect the mother plant with a Cropnalyzer in your main hand for a more specific hint. Brush the mother plant to pollinate it, then collect the offspring with an empty hand when ripe. Scan the seed bag with a Cropnalyzer. Select traits on crop sticks, then return stable lines to farmland."
+        },
+        {
+          "type": "paragraph",
+          "text": "An orange flower marks a pollinated mother. Pick with an empty hand for the offspring. Using shears saves the mother’s line and discards that cross. Sneak while collecting to replace the pollen on the brush."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Field instructions> · §<link;cvera:field_breeding#overview;Field breeding>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:pollination_brush",
+          "title": "Pollination Brush"
+        }
+      ]
+    }
+  ]
+}

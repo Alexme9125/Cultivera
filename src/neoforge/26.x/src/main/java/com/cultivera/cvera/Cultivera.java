@@ -45,6 +45,7 @@ public final class Cultivera {
         Content.define(
                 (path, factory) -> items.register(path, factory),
                 (path, factory) -> blocks.register(path, factory));
+        com.cultivera.cvera.agriculture.FieldPlatform.install(bus);
         blocks.register(bus);
         items.register(bus);
         Ingredients.register(bus, dist.isClient());

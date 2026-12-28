@@ -1,0 +1,41 @@
+{
+  "id": "crimson_chips",
+  "category": "materials",
+  "order": 221,
+  "title": "Crimson Chips",
+  "summary": "Toast these chips to finish a batch of wine or beer.",
+  "icon": "cvera:crimson_chips",
+  "tags": [
+    "Materials and containers"
+  ],
+  "item_bindings": [
+    "cvera:crimson_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparing chips",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Craft a matching stem into eight portions of chips. Toast the chips in a furnace or smoker to make §<link;cvera:toasted_crimson_chips#overview;Toasted Crimson Chips>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_crimson;Fiery> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "Crafting",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:crimson_chips",
+          "title": "Crimson Chips"
+        }
+      ]
+    }
+  ]
+}

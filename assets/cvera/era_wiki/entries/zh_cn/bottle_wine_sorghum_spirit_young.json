@@ -1,7 +1,7 @@
 {
   "id": "bottle_wine_sorghum_spirit_young",
   "category": "wine",
-  "order": 816,
+  "order": 817,
   "title": "高粱烧（标准）",
   "summary": "饮用后获得攻击伤害 +2，持续 30 秒。",
   "icon": "cvera:bottle/wine/sorghum_spirit/young",
@@ -20,25 +20,37 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "先在酒桶里放入 4 粒§<link;cvera:sorghum#overview;高粱>和 1,000 mB 水，把目标品质设为“标准”并发酵 1 轮，酿出 1,000 mB 酒醪。用§<link;cvera:barrel#overview;酒桶>一共需要 6,000 刻（5 分钟），改用§<link;cvera:iron_barrel#overview;铁皮酒桶>则只需 4,500 刻（3 分 45 秒）。"
+          "text": "每批需要4 粒§<link;cvera:sorghum#overview;高粱>、4 个空玻璃瓶和 1,000 mB 水。目标品质选“标准”，共酿 1 轮。用§<link;cvera:barrel#overview;酒桶>需要 6,000 刻（5 分钟），用§<link;cvera:iron_barrel#overview;铁皮酒桶>需要 4,500 刻（3 分 45 秒）。"
         },
         {
           "type": "paragraph",
-          "text": "酒醪不能直接喝，把这 1,000 mB 酒醪送进§<link;cvera:distiller#overview;蒸馏机>后，会蒸馏出 500 mB 同品质烈酒，够灌装 2 瓶。"
+          "text": "把 4 瓶§<link;cvera:bottle_mash_sorghum_spirit_young#overview;瓶装高粱酒醪（标准）>送进§<link;cvera:distiller#overview;蒸馏机>，得到 2 瓶烈酒和 2 个空玻璃瓶。四瓶原料的品质、风味和工艺必须完全相同，蒸馏时都会保留。每批也可以改用 3 份§<link;cvera:brewing_sorghum#overview;酿造高粱>。两种高粱不能混用，用水量和产出的酒醪都相同。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;饮用与配餐> · §<link;cvera:brewing_alcohol#overview;酒意与醒酒>"
         }
       ]
     },
     {
       "id": "serving",
-      "title": "饮用与精馏",
+      "title": "饮用与配餐",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "用§<link;mhera:fluid_bottler#overview;流体装罐机>（或§<link;mhera:canner#overview;流体/固体装罐机>的灌装模式）每瓶灌装 250 mB，喝完会退回空玻璃瓶。所有酒类共享 5 秒饮用冷却，而且身上同时只能保留一种酒类增益，喝下另一种酒会替换掉之前的增益。"
+          "text": "每瓶增加 3 点酒意，喝完退回空瓶。酒类共享 5 秒冷却，换酒会替换原来的持续效果。酒意达到 7 点后，暂时不能继续饮酒。"
         },
         {
           "type": "paragraph",
-          "text": "送进§<link;cvera:rectifier#overview;精馏机>后，每 250 mB 能提炼出 100 mB 乙醇。提高品质只会让饮用增益持续更久，不会多产乙醇。"
+          "text": "在饮酒前 30 秒内或酒效期间吃一份相配的食物，即可增强一次风味效果。对应罐头也适用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "粮香风味可配§<link;cvera:toasted_acacia_chips#overview;烘烤金合欢木片>酿成典藏复合香型。挖掘速度提高 10%，配餐提高 20%，推荐搭配粥和米饭。"
+        },
+        {
+          "type": "paragraph",
+          "text": "窖香风味可配§<link;cvera:toasted_crimson_chips#overview;烘烤绯红菌柄片>酿成典藏复合香型。近战伤害减免 5%，配餐减免 10%，推荐搭配炖肉和汤。"
         },
         {
           "type": "paragraph",

@@ -1,0 +1,94 @@
+{
+  "id": "field_selection",
+  "category": "field_guides",
+  "order": 904,
+  "title": "From farmland to crop sticks",
+  "summary": "Field pollination starts a line. Select offspring to stabilize growth, gain, resistance, form and flavor independently.",
+  "icon": "cvera:grape_seeds",
+  "tags": [
+    "Field breeding",
+    "line",
+    "traits",
+    "form",
+    "stability"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Save the chosen line",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Scan the new bags with a §<link;mhera:cropnalyzer#overview;Cropnalyzer>. Plant two bags of the same species on opposite sides of an empty crossing stick. If you have only one plant, use shears on it when ripe and plant the saved seed beside the crossing."
+        },
+        {
+          "type": "paragraph",
+          "text": "Choose an offspring on the crossing stick to replace a parent. Each trait stabilizes after three generations of selection. Pollinating a field plant again starts the offspring’s counters from zero."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;mhera:crop_selection#overview;Inheritance and the main parent>"
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Two forms of each crop",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": [
+            "Crop",
+            "First form",
+            "Second form"
+          ],
+          "rows": [
+            [
+              "Grape",
+              "Juicy",
+              "Late Ripening"
+            ],
+            [
+              "Hops",
+              "Aromatic",
+              "Many Cones"
+            ],
+            [
+              "Flax",
+              "Long Fiber",
+              "Extra Seeds"
+            ],
+            [
+              "Sorghum",
+              "Milling",
+              "Brewing"
+            ],
+            [
+              "Corn",
+              "Waxy",
+              "Popping"
+            ],
+            [
+              "All eight hybrids",
+              "High Yield",
+              "Extra Seeds"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "High Yield adds one unit per harvest. Many Cones adds one hops cone. Extra Seeds matters when producing seed. Choose §<link;cvera:brewing_sorghum#overview;Brewing Sorghum> for mash or §<link;cvera:flour_sorghum#overview;Flour Sorghum> for milling."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_flavors#overview;Selecting flavors with moss or honey> · §<link;cvera:field_seed_farm#overview;Multiplying a stable line>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;Back to field breeding>"
+        }
+      ]
+    }
+  ]
+}

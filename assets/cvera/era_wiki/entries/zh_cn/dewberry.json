@@ -1,0 +1,35 @@
+{
+  "id": "dewberry",
+  "category": "production",
+  "order": 17,
+  "title": "青露果",
+  "summary": "可以鲜食，也可以榨汁或做成果酱。",
+  "icon": "cvera:dewberry",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:dewberry",
+    "cvera:dewberry_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "两份青露果可以榨出 250 mB §<link;cvera:bottle_juice_cvera_dewberry#overview;青露果汁>，加§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>制成§<link;cvera:bottle_juice_cvera_dewberry_punch#overview;瓶装蜜露果饮>。想做§<link;cvera:bottle_sauce_cvera_dewberry#overview;青露果酱>，就把§<link;cvera:food_processor#overview;料理机>调到制酱模式。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留青酸或清甜。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#vines;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
+        }
+      ]
+    }
+  ]
+}

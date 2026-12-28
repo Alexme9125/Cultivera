@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 110,
   "title": "Porridge Cooker",
-  "summary": "Cooks two matching grains and 500 mB of water into 500 mB of porridge, enough for two bowls.",
+  "summary": "Cook grain or a prepared mix with 500 mB of water for 500 mB of porridge, enough for two bowls.",
   "icon": "cvera:porridge_cooker",
   "tags": [
     "Machines and appliances"
@@ -23,6 +23,10 @@
         {
           "type": "paragraph",
           "text": "Rice from Kaleidoscope Cookery also works, as long as both portions in the batch come from the same mod. Steam mode uses 250 mB of water per batch. Collect the result below the cooker."
+        },
+        {
+          "type": "paragraph",
+          "text": "For plain millet or waxy corn porridge, use two portions of §<link;cvera:millet_grain#overview;Threshed Millet> or §<link;cvera:waxy_corn#overview;Waxy Corn>. For pumpkin millet porridge, add one §<link;cvera:pumpkin_millet_mix#overview;Pumpkin Millet Mix> and 500 mB of water."
         }
       ]
     },

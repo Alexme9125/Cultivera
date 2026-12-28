@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "berries=0": {
+      "model": "cvera:block/hanging_lantern_fruit_0"
+    },
+    "berries=1": {
+      "model": "cvera:block/hanging_lantern_fruit_1"
+    },
+    "berries=2": {
+      "model": "cvera:block/hanging_lantern_fruit_2"
+    },
+    "berries=3": {
+      "model": "cvera:block/hanging_lantern_fruit_3"
+    },
+    "berries=4": {
+      "model": "cvera:block/hanging_lantern_fruit_4"
+    }
+  }
+}

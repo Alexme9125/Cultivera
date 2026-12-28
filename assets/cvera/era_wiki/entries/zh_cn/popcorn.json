@@ -1,0 +1,26 @@
+{
+  "id": "popcorn",
+  "category": "kitchen",
+  "order": 324,
+  "title": "爆米花",
+  "summary": "爆裂玉米加热后绽开的米花。",
+  "icon": "cvera:popcorn",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:popcorn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一根§<link;cvera:popping_corn#overview;爆裂玉米>放在营火上烤成一份爆米花。吃掉后恢复 4 点饱食度和 3 点饱和度。"
+        }
+      ]
+    }
+  ]
+}

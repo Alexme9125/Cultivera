@@ -1,0 +1,62 @@
+{
+  "id": "bottle_wine_sweet_wine_aged",
+  "category": "wine",
+  "order": 856,
+  "title": "蜜秆甜酒（佳品）",
+  "summary": "饮用后获得移动速度 +8%，持续 45 秒。",
+  "icon": "cvera:bottle/wine/sweet_wine/aged",
+  "tags": [
+    "酿造酒与烈酒",
+    "佳品",
+    "蜜秆粱"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/sweet_wine/aged"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "单批酿造",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每批需要4 份§<link;cvera:honey_sorghum#overview;蜜秆粱>、4 个空玻璃瓶和 1,000 mB 水。目标品质选“佳品”，共酿 2 轮。用§<link;cvera:barrel#overview;酒桶>需要 12,000 刻（10 分钟），用§<link;cvera:iron_barrel#overview;铁皮酒桶>需要 9,000 刻（7 分 30 秒）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "达到目标品质后自动装成 4 瓶。也可把 4 瓶一起送进§<link;cvera:distiller#overview;蒸馏机>，得到 2 瓶§<link;cvera:bottle_wine_sorghum_rum_aged#overview;蜜秆朗姆酒（佳品）>和 2 个空玻璃瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;饮用与配餐> · §<link;cvera:brewing_alcohol#overview;酒意与醒酒>"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "饮用与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每瓶增加 2 点酒意，喝完退回空瓶。酒类共享 5 秒冷却，换酒会替换原来的持续效果。酒意达到 7 点后，暂时不能继续饮酒。"
+        },
+        {
+          "type": "paragraph",
+          "text": "在饮酒前 30 秒内或酒效期间吃一份相配的食物，即可增强一次风味效果。对应罐头也适用。"
+        },
+        {
+          "type": "paragraph",
+          "text": "蜜糖香风味可配§<link;cvera:toasted_acacia_chips#overview;烘烤金合欢木片>酿成典藏复合香型。疾跑消耗减少 20%，配餐减少 40%，推荐搭配甜点和蜂蜜。"
+        },
+        {
+          "type": "paragraph",
+          "text": "焦糖香风味可配§<link;cvera:toasted_dark_oak_chips#overview;烘烤深色橡木片>酿成典藏复合香型。抗火 8 秒，配餐共 16 秒，推荐搭配烘烤食品。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种酒还可以酿成§<link;cvera:bottle_wine_sweet_wine_young#overview;蜜秆甜酒（标准）>和§<link;cvera:bottle_wine_sweet_wine_reserve#overview;蜜秆甜酒（典藏）>。"
+        }
+      ]
+    }
+  ]
+}

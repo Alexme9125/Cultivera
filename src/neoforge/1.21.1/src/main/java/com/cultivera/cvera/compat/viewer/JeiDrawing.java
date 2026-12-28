@@ -13,7 +13,7 @@ interface JeiDrawing extends JeiLayout {
     default void draw(
             Page recipe, IRecipeSlotsView slots, GuiGraphics canvas, double mouseX, double mouseY) {
         var font = Minecraft.getInstance().font;
-        gui().getRecipeArrowFilled().draw(canvas, 83, 5);
+        gui().getRecipeArrowFilled().draw(canvas, PageGeometry.arrowX(recipe), 5);
         canvas.drawString(font, recipe.cost(), 3, 29, 0xff414141, false);
         canvas.drawString(font, recipe.details(), 3, 41, 0xff5b5b5b, false);
     }

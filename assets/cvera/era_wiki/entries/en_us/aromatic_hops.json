@@ -1,0 +1,30 @@
+{
+  "id": "aromatic_hops",
+  "category": "kitchen",
+  "order": 314,
+  "title": "Aromatic Hops",
+  "summary": "Fragrant cones from aromatic hops.",
+  "icon": "cvera:aromatic_hops",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:aromatic_hops"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ferment one portion with three wheat, four glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> for §<link;cvera:bottle_wine_aromatic_beer_young#overview;aromatic beer>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;Selecting this form> · §<link;cvera:field_harvest#overview;Harvest timing>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "bottle_wine_sweet_wine_aged",
+  "category": "wine",
+  "order": 856,
+  "title": "Premium Sweet Sorghum Wine",
+  "summary": "Drinking this grants +8% movement speed for 45 seconds.",
+  "icon": "cvera:bottle/wine/sweet_wine/aged",
+  "tags": [
+    "Wines and spirits",
+    "Premium",
+    "Honey Sorghum"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/sweet_wine/aged"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Brewing one batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 4 §<link;cvera:honey_sorghum#overview;Honey Sorghum>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Premium and ferment for 2 rounds. A §<link;cvera:barrel#overview;Barrel> takes 12,000 ticks (10 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 9,000 ticks (7 minutes 30 seconds)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The barrel fills four bottles at the selected grade. Send all four to a §<link;cvera:distiller#overview;Distiller> for two bottles of §<link;cvera:bottle_wine_sorghum_rum_aged#overview;Premium Sweet Sorghum Rum> and two empty glass bottles."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each bottle adds 2 alcohol points and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair molasses notes with §<link;cvera:toasted_acacia_chips#overview;Toasted Acacia Chips>. Sprint exhaustion −20%, or −40% with food. Pairs with desserts and honey."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair caramel notes with §<link;cvera:toasted_dark_oak_chips#overview;Toasted Dark Oak Chips>. Fire Resistance for 8 s, or 16 s with food. Pairs with baked foods."
+        },
+        {
+          "type": "paragraph",
+          "text": "This drink also comes in §<link;cvera:bottle_wine_sweet_wine_young#overview;Standard Sweet Sorghum Wine> and §<link;cvera:bottle_wine_sweet_wine_reserve#overview;Reserve Sweet Sorghum Wine>."
+        }
+      ]
+    }
+  ]
+}

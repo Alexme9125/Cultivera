@@ -1,0 +1,63 @@
+{
+  "id": "bottle_wine_fruit_beer_reserve",
+  "category": "wine",
+  "order": 845,
+  "title": "Reserve Fruit Beer",
+  "summary": "Drinking this grants +5% attack speed and +10% movement speed for 60 seconds.",
+  "icon": "cvera:bottle/wine/fruit_beer/reserve",
+  "tags": [
+    "Wines and spirits",
+    "Reserve",
+    "Wheat",
+    "Golden Hops"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/fruit_beer/reserve"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Brewing one batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 3 Wheat, 1 §<link;cvera:golden_hops#overview;Golden Hops>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
+        },
+        {
+          "type": "paragraph",
+          "text": "The barrel fills four bottles at the selected grade."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each bottle adds 1 alcohol point and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair citrus notes with §<link;cvera:toasted_mangrove_chips#overview;Toasted Mangrove Chips>. Knockback resistance +0.1, or +0.2 with food. Pairs with cooked meat."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair peach notes with §<link;cvera:toasted_birch_chips#overview;Toasted Birch Chips>. Mining speed +10%, or +20% with food. Pairs with bread and pastries."
+        },
+        {
+          "type": "paragraph",
+          "text": "This drink also comes in §<link;cvera:bottle_wine_fruit_beer_young#overview;Standard Fruit Beer> and §<link;cvera:bottle_wine_fruit_beer_aged#overview;Premium Fruit Beer>."
+        }
+      ]
+    }
+  ]
+}

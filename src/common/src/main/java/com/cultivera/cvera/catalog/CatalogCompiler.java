@@ -23,6 +23,7 @@ final class CatalogCompiler {
     private final Map<String, JsonObject> defaults = new TreeMap<>();
     final Map<String, String> fieldSeeds;
     private final Set<String> buffs = new TreeSet<>();
+    private final Set<String> chamberSamples;
     private static final org.slf4j.Logger LOG = LoggerFactory.getLogger(CatalogCompiler.class);
     private static final String NONE = "cvera:none";
     final CatalogSnapshot plan;
@@ -37,6 +38,9 @@ final class CatalogCompiler {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+        var allowed = new HashSet<String>();
+        for (var id : data.getAsJsonArray("chamber_samples")) allowed.add(id.getAsString());
+        chamberSamples = Set.copyOf(allowed);
         schema = new Schema(data.getAsJsonObject("rules"));
         extensions = Extensions.load(modules, schema, providers);
         var versions = data.getAsJsonObject("versions");
@@ -388,7 +392,11 @@ final class CatalogCompiler {
 
         private boolean sample(JsonObject p) {
             String item = string(p, "input");
-            if (!item(item)) return false;
+            // A datapack can add other mods' samples, but cannot turn a seed bag or a
+            // Cultivera breeding product into a clonable ordinary crop.
+            if (item.equals("mhera:crop_seed_bag")
+                    || item.startsWith("cvera:") && !chamberSamples.contains(item)
+                    || !item(item)) return false;
             var out = p.getAsJsonArray("outputs");
             var value =
                     new Sample(
@@ -688,8 +696,7 @@ final class CatalogCompiler {
                 require(amount <= input && number(p, "fe_per_tick") > 0, id);
                 // A mash is also a barrel recipe. Each sealed batch produces exactly 1000 mB.
                 require(ingredients.isEmpty() || input == 1000, id);
-                requireTank("cvera:distiller", true, input, id);
-                requireTank("cvera:distiller", false, amount, id);
+                require(input == 1000 && amount == 500, id);
             }
             int duration = 0, grade = 0;
             var products = new ArrayList<String>();
@@ -699,25 +706,17 @@ final class CatalogCompiler {
                 String finished = string(g, still ? "output" : "fluid"),
                         base = still ? string(g, "input") : finished,
                         bottle = string(g, "bottle");
-                if (!fluid(finished) || !fluid(base) || !item(bottle)) return false;
+                if (!item(bottle)
+                        || base.startsWith("cvera:mash/")
+                                && !item("cvera:bottle/" + base.substring(6))) return false;
                 require(number(g, "duration") > duration && !products.contains(base), id);
                 duration = number(g, "duration");
                 products.add(base);
-                grades.add(
-                        new Wine(
-                                finished,
-                                id,
-                                ++grade,
-                                base,
-                                bottle,
-                                buff,
-                                duration,
-                                number(p, "ethanol_mb_per_250")));
+                grades.add(new Wine(finished, id, ++grade, base, bottle, buff, duration));
             }
             for (var w : grades) {
                 unique(wines, w.fluid(), w);
-                addContainer(
-                        new Container("minecraft:glass_bottle", w.bottle(), w.fluid(), 250, true));
+                require(packages.add(w.bottle()), w.bottle());
                 if (still)
                     unique(
                             stills,
@@ -741,6 +740,17 @@ final class CatalogCompiler {
                                 still ? 1000 : number(p, "water_mb"),
                                 still ? number(p, "input_mb") : amount,
                                 products));
+                // Different grain counts need separate matching keys, not a second still or
+                // another wine. A disabled or unavailable base mash removes both barrel routes.
+                var variants = data.getAsJsonObject("mash_variants");
+                if (still && variants.has(id)) {
+                    var variant = variants.getAsJsonObject(id);
+                    var grain = map(variant.getAsJsonArray("ingredients"), this::ingredient);
+                    if (grain.stream().allMatch(this::available)) {
+                        String key = string(variant, "id");
+                        unique(brews, key, new Brew(key, grain, 1000, 1000, products));
+                    }
+                }
             }
             return true;
         }

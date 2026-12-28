@@ -1,0 +1,103 @@
+{
+  "id": "industrial_grain_wine",
+  "category": "cellar_guides",
+  "order": 1010,
+  "title": "Industrial Grain Wine",
+  "summary": "An industrial brew. Each 1,000 mB yields 240 mB of ethanol directly or 300 mB after concentration.",
+  "icon": "cvera:brewing_sorghum",
+  "tags": [
+    "Brewing guides",
+    "Industrial brew",
+    "Industrial Grain Wine",
+    "industrial_grain_wine",
+    "Wheat",
+    "Corn",
+    "Rice (Farmer’s Delight)",
+    "Rice (Kaleidoscope Cookery)",
+    "Threshed Millet",
+    "Sorghum",
+    "Brewing Sorghum"
+  ],
+  "item_bindings": [
+    "cvera:industrial_grain_wine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Choose one row per batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Feed the ingredients and 1,000 mB of water into the §<link;cvera:industrial_brewer#overview;Industrial Brewer>. With Ecolera, 50 mB of culture medium at the start increases the yield by 20%."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Ingredients",
+            "Normal",
+            "With culture"
+          ],
+          "rows": [
+            [
+              "Wheat × 8",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "Corn × 4",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "Rice (Farmer’s Delight) × 4",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "Rice (Kaleidoscope Cookery) × 4",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "Threshed Millet × 4",
+              "1,000 mB",
+              "1,200 mB"
+            ],
+            [
+              "Sorghum × 4",
+              "1,000 mB",
+              "1,200 mB"
+            ],
+            [
+              "Brewing Sorghum × 3",
+              "1,000 mB",
+              "1,200 mB"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:corn#overview;Corn> · §<link;cvera:millet_grain#overview;Threshed Millet> · §<link;cvera:sorghum#overview;Sorghum> · §<link;cvera:brewing_sorghum#overview;Brewing Sorghum>"
+        }
+      ]
+    },
+    {
+      "id": "rectify",
+      "title": "Rectification",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Set the §<link;cvera:rectifier#overview;Rectifier> to Rectify. Every 80 ticks, 250 mB of brew yields 60 mB of §<link;mhera:ethanol#overview;Ethanol>. Any remainder stays in the tank."
+        },
+        {
+          "type": "paragraph",
+          "text": "To recover more ethanol, select Concentrate. In 480 ticks, 1,000 mB of brew yields 375 mB of §<link;cvera:industrial_spirit#overview;Industrial Spirit>. Feed this into a rectifier in Rectify mode."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;Industrial brewing and power>"
+        }
+      ]
+    }
+  ]
+}

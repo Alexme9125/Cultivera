@@ -1,0 +1,56 @@
+{
+  "id": "cultivera_fields",
+  "category": "crop_farming",
+  "order": 20,
+  "title": "Cultivera breeding and brewing",
+  "summary": "Take pollen from a mature crop stick to farmland and bring the new seed back for selection.",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "pollination",
+    "field breeding",
+    "flavor"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "From sticks to fields",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use a §<link;cvera:pollination_brush#overview;Pollination Brush> on mature §<link;mhera:crop_flax#overview;Machinera flax> or a §<link;mhera:crop_shining#overview;Shining Crop>. Pollinate a compatible field plant and collect its offspring with an empty hand when ripe. Plant the new §<link;mhera:crop_seed_bag#overview;Seed Bag> on a stick."
+        },
+        {
+          "type": "item_showcase",
+          "items": [
+            {
+              "item": "cvera:pollination_brush",
+              "label": "Breeding",
+              "target": "cvera:field_breeding#overview"
+            },
+            {
+              "item": "cvera:dewberry",
+              "label": "Crosses",
+              "target": "cvera:field_crosses#overview"
+            },
+            {
+              "item": "cvera:seed_tape",
+              "label": "Seed plots",
+              "target": "cvera:field_seed_farm#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "title": "After harvest",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_flavors#overview;Select brewing flavors> · §<link;cvera:brewing_guide#overview;Brewing guide> · §<link;cvera:brewing_industrial#overview;Industrial brewing and power>"
+        }
+      ]
+    }
+  ]
+}

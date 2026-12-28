@@ -1,10 +1,16 @@
 """Author 16 px Cultivera sprites, block models and bilingual names from the game catalog."""
 
-from catalog_data import GRADES, food_products, read, wine_grades
+from catalog_data import CHIPS, GRADES, FOUNDERS, HYBRIDS, MASHES, INDUSTRIAL_FLUIDS, food_products, read, wine_grades
+from fluid_palette import INDUSTRIAL
+import breeding_art
+import breeding_book
+import cellar_art
 from food_art import food, food_fluid, packaged
 import guide
 import kitchen_models
 import machine_animation
+import wine_lang
+from wiki_book import BUFFS
 import hashlib
 import json
 import math
@@ -200,6 +206,15 @@ facades = {
         "..oooo..",
         ".++++++.",
     ],
+    "industrial_brewer": [
+        "..oooo..",
+        ".o.oo.o.",
+        ".o.o..o.",
+        ".o=++=o.",
+        ".o====o.",
+        ".oooooo.",
+        "..o..o..",
+    ],
 }
 
 
@@ -320,7 +335,9 @@ for m in read("machines"):
 def drink_effect(source):
     im = start()
     d = ImageDraw.Draw(im)
-    c = swatch(source)
+    c = cellar_art.tint(source) if source in cellar_art.WINES else (
+        "#" + breeding_art.WINES[source].split()[2] if source in breeding_art.WINES else swatch(source)
+    )
     d.rectangle((6, 2, 9, 7), dark)
     d.rectangle((7, 3, 8, 7), light)
     d.rectangle((5, 1, 10, 3), dark)
@@ -417,6 +434,8 @@ def meal_flask():
 
 
 def produce(name):
+    if name.removesuffix("_seeds") in HYBRIDS:
+        return breeding_art.harvest(name)
     if name == "empty_can":
         return packaged("can", name)
     im = start()
@@ -662,6 +681,10 @@ for row in liquids:
     cn, us = provenance(p)
     base = label(p)
     e = (base if k == "porridge" else base + " " + ("Juice" if k == "juice" else "Purée")) + us
+    if p == "bottle/juice/cvera/dewberry_punch":
+        e = "Sweet Dewberry Punch"
+    if p == "bottle/juice/cvera/honey_sorghum":
+        e = "Sweet Sorghum Juice"
     liquid(row["id"], row["zh"] + cn, e, food_fluid(p))
     item(
         p,
@@ -676,19 +699,44 @@ for row in wine_grades(drinks.values()):
     key = row["bottle"][6:]
     typ = key.split("/")[-2]
     e = row["grade_en"] + " " + label(typ)
-    item(key, row["zh"], e)
+    grade = key.split("/")[-1]
+    art = None
+    if typ in breeding_art.WINES:
+        art = breeding_art.vintage(typ, grade)
+    elif typ in cellar_art.WINES:
+        art = cellar_art.bottle(typ, grade)
+        e = row["grade_en"] + " " + cellar_art.WINES[typ][0]
+    item(key, row["zh"], e, art)
     path = assets / "textures/item" / (key + ".png")
     # The original bottle sprites are tracked directly under assets/cvera.
     if not path.is_file():
         raise FileNotFoundError(path)
-    liquid(row["id"], row["zh"], e, drinks[typ]["liquid"])
-    if "/mash/" in row["barrel_product"] or ":mash/" in row["barrel_product"]:
-        liquid(row["barrel_product"], row["zh"] + "酒醪", e + " Mash", "#b88646")
-    loc("effect.cvera.buff." + typ, drinks[typ]["zh"], label(typ))
+    en_wine = cellar_art.WINES[typ][0] if typ in cellar_art.WINES else label(typ)
+    loc("effect.cvera.buff." + typ, drinks[typ]["zh"], en_wine)
     sprite("mob_effect/buff/" + typ, drink_effect(typ))
+
+for typ in MASHES:
+    for grade, zh_grade, en_grade, _ in GRADES:
+        zh_name, en_name = cellar_art.MASH_LABELS[typ]
+        item(f"bottle/mash/{typ}/{grade}", f"{zh_name}（{zh_grade}）",
+             f"{en_grade} {en_name}", cellar_art.bottle(typ, grade))
+for code in CHIPS:
+    cn = cellar_art.WOODS[code][0]
+    en_name = label(code)
+    item(f"{code}_chips", cn + "片", en_name + " Chips", cellar_art.chips(code, False))
+    item(f"toasted_{code}_chips", "烘烤" + cn + "片", "Toasted " + en_name + " Chips",
+         cellar_art.chips(code, True))
+for path in INDUSTRIAL_FLUIDS:
+    _, tint, cn, us = INDUSTRIAL[path]
+    liquid("cvera:" + path, cn, us, tint)
+sprite("gui/cellar_slots", cellar_art.slot_markers())
+for effect in ("tipsy", "cellar_work"):
+    sprite("mob_effect/" + effect, cellar_art.effect_icon(effect))
 
 
 def field(name, stage, top=False, wild=False):
+    if name in HYBRIDS:
+        return breeding_art.field(name, stage, top)
     im = start()
     d = ImageDraw.Draw(im)
     tall = name in ("corn", "sorghum") and not wild
@@ -702,6 +750,8 @@ def field(name, stage, top=False, wild=False):
             [(7, y), (7 + dx, y - 4), (7 + dx, y - 2), (7, y + 1)], ["#7dae44", "#558b32"][i % 2]
         )
         d.point((7 + dx, y - 4), "#a7cc5e")
+    if stage == 4 and not wild:
+        breeding_art.flower(d, tip)
     if stage > 4:
         c = swatch(name) if stage == 7 else "#a0b953"
         for x, y in ((6, tip + 1), (10, tip + 4), (3, tip + 5)):
@@ -718,6 +768,38 @@ def field(name, stage, top=False, wild=False):
     return im
 
 
+def cross(model, art):
+    sprite("block/" + model, art)
+    save(
+        "models/block/" + model,
+        dict(
+            parent="minecraft:block/cross",
+            render_type="minecraft:cutout",
+            textures={"cross": "cvera:block/" + model},
+        ),
+    )
+    return {"model": "cvera:block/" + model}
+
+
+breeding_book.strings(loc)
+for code, names in breeding_book.ITEMS.items():
+    item(code, *names, breeding_art.implement(code))
+save(
+    "blockstates/hanging_lantern_fruit",
+    {"variants": {
+        f"berries={n}": cross(f"hanging_lantern_fruit_{n}", breeding_art.hanging(n))
+        for n in range(5)
+    }},
+)
+markers = []
+for n in range(1, 5):
+    name = f"field_mark_{n}"
+    sprite("block/" + name, breeding_art.marker(n))
+    save("models/block/" + name, breeding_art.marker_model(name))
+    markers.append({
+        "when": {"mark": str(n), "top": "false"},
+        "apply": {"model": "cvera:block/" + name},
+    })
 for row in read("crops"):
     p = row["id"]
     block = p + "_crop"
@@ -725,31 +807,19 @@ for row in read("crops"):
     if row["seed"] != row["produce"]:
         item(row["seed"], row["seed_zh"], label(row["seed"]), produce(row["seed"]))
     loc("block.cvera." + block, row["zh"] + "植株", label(p) + " Crop")
-    loc("block.cvera.wild_" + p, "野生" + row["zh"], "Wild " + label(p))
-    variants = {}
-
-    def cross(model, art):
-        sprite("block/" + model, art)
-        save(
-            "models/block/" + model,
-            dict(
-                parent="minecraft:block/cross",
-                render_type="minecraft:cutout",
-                textures={"cross": "cvera:block/" + model},
-            ),
-        )
-        return {"model": "cvera:block/" + model}
-
-    save("blockstates/wild_" + p, {"variants": {"": cross("wild_" + p, field(p, 7, wild=True))}})
+    if p in FOUNDERS:
+        loc("block.cvera.wild_" + p, "野生" + row["zh"], "Wild " + label(p))
+        save("blockstates/wild_" + p, {"variants": {"": cross("wild_" + p, field(p, 7, wild=True))}})
+    layers = []
     for stage in range(8):
         lower = cross(block + "_" + str(stage), field(p, stage))
-        variants[f"age={stage},top=false"] = lower
-        variants[f"age={stage},top=true"] = (
-            cross(block + "_top_" + str(stage), field(p, stage, True))
-            if stage >= 4 and p in ("corn", "sorghum")
-            else lower
-        )
-    save("blockstates/" + block, {"variants": variants})
+        if stage >= 4 and p in breeding_art.TALL:
+            upper = cross(block + "_top_" + str(stage), field(p, stage, True))
+            for top, art in (("false", lower), ("true", upper)):
+                layers.append({"when": {"age": str(stage), "top": top}, "apply": art})
+        else:
+            layers.append({"when": {"age": str(stage)}, "apply": lower})
+    save("blockstates/" + block, {"multipart": layers + markers})
 loc("message.cvera.short", "还差 %s mB", "Needs %s mB more")
 loc("message.cvera.auto.true", "自动进食已开启", "Automatic feeding enabled")
 loc("message.cvera.auto.false", "自动进食已关闭", "Automatic feeding disabled")
@@ -757,6 +827,13 @@ loc("tooltip.cvera.has_effect", "含进食效果，请留意原料", "Retains th
 loc("tooltip.cvera.volume", "%s / %s mB", "%s / %s mB")
 loc("tooltip.cvera.unavailable", "原液暂不可用 %s", "Unavailable fluid %s")
 guide.generate(save, read, loc, zh, en)
+for key, translation in wine_lang.translations().items():
+    loc(key, *translation)
+for key in drinks:
+    loc("cvera.wine_base." + key, *(label.replace("%", "%%") for label in BUFFS[key]))
+loc("viewer.cvera.concentrate", "提浓", "Concentrate")
+loc("viewer.cvera.refine", "精馏", "Rectify")
+loc("viewer.cvera.bonus", "培养液增产 20%%", "Culture +20%%")
 save("lang/zh_cn", zh)
 save("lang/en_us", en)
 lines = ["| Path | Origin | Author | License |", "| --- | --- | --- | --- |"]

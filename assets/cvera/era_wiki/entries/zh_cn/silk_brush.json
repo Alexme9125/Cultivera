@@ -1,0 +1,41 @@
+{
+  "id": "silk_brush",
+  "category": "production",
+  "order": 12,
+  "title": "蜜绒刷",
+  "summary": "一次采粉可以给四株母株授粉。",
+  "icon": "cvera:silk_brush",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:silk_brush"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;cvera:honey_flax#overview;蜜绒麻>作刷毛，配上木棍和线制成。刷上保留同一亲本的花粉，工具提示会显示来源和剩余次数。副手拿带花粉的刷子，主手用作物分析器检查母株，可查看具体环境提示。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;查看田间操作> · §<link;cvera:field_breeding#overview;田间杂交>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:silk_brush",
+          "title": "蜜绒刷"
+        }
+      ]
+    }
+  ]
+}

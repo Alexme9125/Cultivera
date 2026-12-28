@@ -1,0 +1,46 @@
+{
+  "id": "bowl_pearl_millet_porridge",
+  "category": "porridge",
+  "order": 705,
+  "title": "碗装珍珠粟粥",
+  "summary": "每碗 250 mB，喝完恢复 5 点饱食度和 6 点饱和度。",
+  "icon": "cvera:bowl/pearl_millet_porridge",
+  "tags": [
+    "粥",
+    "脱粒粟米",
+    "电粥锅"
+  ],
+  "item_bindings": [
+    "cvera:bowl/pearl_millet_porridge"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:porridge_cooker#overview;电粥锅>里放入 2 份§<link;cvera:millet_grain#overview;脱粒粟米>并通入 500 mB 水，就能煮出 500 mB 粥。拿空碗右键出液面，每次可以盛出 250 mB。"
+        },
+        {
+          "type": "paragraph",
+          "text": "不装升级时，每批耗时 200 刻（10 秒），共消耗 6,400 FE。"
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "分装与食用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "喝完会退回空碗。不想占背包格子的话，也可以用管道把粥直接灌进§<link;cvera:meal_flask#overview;餐瓶>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "如果安装了农夫乐事，喝完还会获得 30 秒舒适效果。"
+        }
+      ]
+    }
+  ]
+}

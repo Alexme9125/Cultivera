@@ -1,11 +1,25 @@
 """Shared inputs for the packaged catalog, recipes, asset generator and tests."""
 
 import csv
+import re
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[1] / "src/datagen"
 VERSIONS = ("1.19.2", "1.20.1", "1.21.1", "26.1.2", "26.2")
+CHIPS = ("oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "crimson", "warped")
+INDUSTRIAL_FLUIDS = ("industrial_fruit_wine", "industrial_grain_wine", "industrial_molasses_wine", "industrial_spirit")
+MASHES = ("sorghum_spirit", "corn_whiskey")
 TAVERN = "kaleidoscope_tavern"
+# Only the five wild founders supply ordinary, reproducible samples.
+FOUNDERS = frozenset(("grape", "hops", "corn", "sorghum", "flax"))
+HYBRIDS = frozenset((
+    "pearl_millet", "honey_sorghum", "dewberry", "golden_hops",
+    "honey_flax", "long_flax", "lantern_fruit", "moon_grape",
+))
+SPECIAL_HARVESTS = frozenset((
+    "juicy_grape", "late_grape", "aromatic_hops", "waxy_corn",
+    "popping_corn", "flour_sorghum", "brewing_sorghum",
+))
 # Stable registry suffix, display names and effect duration in ascending barrel order.
 GRADES = (
     ("young", "标准", "Standard", 600),
@@ -78,6 +92,21 @@ def food_products(foods):
                 package="cvera:bottle/juice/" + TAVERN + "/" + berry,
             )
         )
+    # Mixed from juice and syrup at the reaction pool, never pressed out of a free placeholder.
+    liquids.append(
+        dict(
+            id="cvera:juice/cvera/dewberry_punch",
+            zh="蜜露果饮",
+            type="juice",
+            source="",
+            count=0,
+            water=0,
+            output_mb=250,
+            package="cvera:bottle/juice/cvera/dewberry_punch",
+            hunger=6,
+            saturation=5,
+        )
+    )
     for row in read("porridge"):
         liquids.append(
             dict(
@@ -85,7 +114,7 @@ def food_products(foods):
                 zh=row["zh"],
                 type="porridge",
                 source=row["grain"],
-                count=2,
+                count=int(row["count"]),
                 water=500,
                 output_mb=500,
                 package="cvera:bowl/" + row["id"] + "_porridge",
@@ -123,3 +152,15 @@ def wine_grades(drinks):
     unique(wines)
     unique(wines, "bottle")
     return wines
+
+
+def industrial_routes():
+    """Use one set of brewing and rectification quantities for both offline and in-game guides."""
+    source = (SOURCE.parent / "common/src/main/java/com/cultivera/cvera/cellar/IndustrialBrewing.java").read_text(encoding="utf8")
+    ids = dict(re.findall(r'String (\w+) = "cvera:(industrial_\w+)";', source))
+    ids = {k: v for k, v in ids.items() if v in INDUSTRIAL_FLUIDS}
+    raw = re.findall(r'new Batch\("([^"]+)", (\d+), (\w+), (\d+)\)', source)
+    passes = re.findall(r'new Pass\((\w+), (\d+), (\w+), (\d+), (\d+)\)', source)
+    if set(ids.values()) != set(INDUSTRIAL_FLUIDS) or len(raw) != 14 or len(passes) != 7:
+        raise ValueError("Check industrial recipe coverage against IndustrialBrewing")
+    return ids, raw, passes

@@ -119,6 +119,7 @@ public final class MealFlask extends MealFlaskUse {
                 player,
                 profile.effect(),
                 (need + 249) / 250);
+        Meals.finished(player, id);
         Meals.sync(player);
         return true;
     }

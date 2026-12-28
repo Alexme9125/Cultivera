@@ -30,7 +30,7 @@ final class MachineBatch {
     int duration;
     long draw;
     int yield;
-    int[] amounts = new int[2];
+    final int[] amounts = new int[3];
     ItemStack dish = ItemStack.EMPTY;
     private int grade;
     private boolean opened;
@@ -478,9 +478,10 @@ final class MachineBatch {
     }
 
     private boolean seal(MachinePlan p) {
-        if (node.amount(1) > 0
+        if (!node.item(5).isEmpty()
+                || p.inputs.getOrDefault(3, 0) != 4 * node.batches
                 || p.vintages.size() != 3
-                || p.vintages.stream().anyMatch(id -> WorkshopPlatform.fluid(id, 1).isEmpty()))
+                || p.vintages.stream().anyMatch(id -> Catalogs.active().vintageItem(id).isEmpty()))
             return false;
         var staged = stage(p, false);
         if (staged == null) return false;
@@ -490,6 +491,8 @@ final class MachineBatch {
             return false;
         }
         signature = fingerprint(p);
+        signature.putString("flavor", p.flavor);
+        signature.putString("wood", p.wood);
         duration = p.ticks;
         grade = 0;
         opened = false;
@@ -499,22 +502,21 @@ final class MachineBatch {
     }
 
     private boolean age() {
-        if (Arrays.stream(vintages).anyMatch(id -> WorkshopPlatform.fluid(id, 1).isEmpty())) {
+        var brew = Catalogs.active().brews().get(recipe());
+        if (brew == null || !brew.grades().equals(Arrays.asList(vintages))) {
             node.status = MachineStatus.INVALID;
             return false;
         }
         if (opened || grade >= node.mode + 1) {
-            node.status = MachineStatus.READY;
+            open();
             return false;
         }
         if (++progress >= duration) {
-            var output = node.tanks[1];
-            output.drain(output.amount(), false);
-            output.fill(vintages[grade++], 1000 * node.batches, false);
+            grade++;
             progress = 0;
-            if (grade >= node.mode + 1 && node.getLevel() != null) {
-                com.cultivera.cvera.KitchenSounds.play(
-                        node.getLevel(), node.getBlockPos(), "unseal");
+            if (grade >= node.mode + 1) {
+                open();
+                return false;
             }
         }
         node.status = MachineStatus.RUNNING;
@@ -522,25 +524,42 @@ final class MachineBatch {
         return true;
     }
 
-    boolean canPour() {
-        return grade > 0 && (opened || grade >= node.mode + 1);
-    }
-
     void open() {
-        if (!sealed() || grade == 0) return;
-        boolean manualOpen = !opened && grade < node.mode + 1;
+        if (!sealed()) return;
         opened = true;
-        progress = 0;
-        if (manualOpen && node.getLevel() != null) {
+        String id =
+                grade == 0
+                        ? "minecraft:glass_bottle"
+                        : Catalogs.active().vintageItem(vintages[grade - 1]);
+        if (id.isEmpty()) {
+            node.status = MachineStatus.INVALID;
+            return;
+        }
+        ItemStack result = WorkshopPlatform.itemStack(id, 4 * node.batches);
+        if (result.isEmpty()) {
+            node.status = MachineStatus.INVALID;
+            return;
+        }
+        if (grade > 0) {
+            String wood = SaveTags.getString(signature, "wood");
+            String flavor = SaveTags.getString(signature, "flavor");
+            com.cultivera.cvera.cellar.WineData.apply(
+                    result, flavor, grade >= 2 || wood.equals("cold") ? wood : "");
+        }
+        var staged = new Change();
+        if (!staged.add("output", result)) {
+            node.status = MachineStatus.BLOCKED;
+            node.setChanged();
+            return;
+        }
+        staged.apply();
+        vintages = new String[0];
+        grade = 0;
+        opened = false;
+        cancel();
+        node.status = MachineStatus.READY;
+        if (node.getLevel() != null)
             com.cultivera.cvera.KitchenSounds.play(node.getLevel(), node.getBlockPos(), "unseal");
-        }
-        if (node.amount(1) == 0) {
-            vintages = new String[0];
-            grade = 0;
-            opened = false;
-            cancel();
-        }
-        node.setChanged();
     }
 
     void save(CompoundTag data, Function<ItemStack, CompoundTag> encode) {
@@ -582,7 +601,7 @@ final class MachineBatch {
         tanks = SaveTags.getInt(data, "liquids");
         yield = SaveTags.getInt(data, "yield");
         int[] saved = SaveTags.getIntArray(data, "doses");
-        if (saved.length == 2) amounts = saved;
+        System.arraycopy(saved, 0, amounts, 0, Math.min(saved.length, amounts.length));
         if (node.layout.passive() && data.contains("grade")) {
             grade = Math.max(0, Math.min(3, SaveTags.getInt(data, "grade")));
             opened = SaveTags.getBoolean(data, "opened");

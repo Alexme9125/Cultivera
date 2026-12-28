@@ -8,7 +8,7 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.transaction.SnapshotJournal;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 
-/** Simulated drains must not open a barrel. Finalize the grade only after the root commits. */
+/** Publish tank changes only after the outermost transfer has committed. */
 record NativeTanks(MachineNode node, Direction side, boolean manual)
         implements ResourceHandler<FluidResource> {
     static final class Journal extends SnapshotJournal<MachineTank[]> {
@@ -32,8 +32,6 @@ record NativeTanks(MachineNode node, Direction side, boolean manual)
 
         @Override
         protected void onRootCommit(MachineTank[] before) {
-            if (node.batch.sealed() && before.length > 1 && node.amount(1) < before[1].amount())
-                node.batch.open();
             node.changed();
         }
     }

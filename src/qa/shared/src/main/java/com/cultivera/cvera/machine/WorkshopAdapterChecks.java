@@ -76,7 +76,7 @@ public final class WorkshopAdapterChecks {
         var catalog = Catalogs.active();
         test(
                 pages.stream().filter(p -> p.machine().equals("rectifier")).count()
-                        == catalog.wines().size(),
+                        == com.cultivera.cvera.cellar.IndustrialBrewing.PASSES.size(),
                 "Missing rectification recipes");
         test(
                 pages.stream()

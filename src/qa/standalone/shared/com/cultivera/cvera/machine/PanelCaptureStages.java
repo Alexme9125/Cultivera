@@ -1,5 +1,6 @@
 package com.cultivera.cvera.machine;
 
+import com.cultivera.cvera.agriculture.FieldShowcase;
 import com.cultivera.cvera.catalog.Catalogs;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.mojang.logging.LogUtils;
@@ -17,6 +18,7 @@ final class PanelCaptureStages {
     private static volatile Throwable failure;
     private static volatile boolean verified;
     private static volatile net.minecraft.core.BlockPos barrel;
+    private static volatile net.minecraft.core.BlockPos garden;
     private static final boolean CAPTURE_PROBE = "1".equals(System.getenv("CVERA_PROBE_CAPTURE"));
 
     private PanelCaptureStages() {}
@@ -58,7 +60,7 @@ final class PanelCaptureStages {
                 if (menu.value(MachineMenu.Field.AMOUNT1) != 250
                         || !menu.getSlot(menu.layout().size()).hasItem()) return;
                 FarmChecks.test(
-                        Catalogs.client().liquids().size() == 49, "Mismatched client catalog");
+                        Catalogs.client().liquids().size() == 57, "Mismatched client catalog");
                 timeout = 0;
                 stage = 3;
             } else if (stage == 3 && timeout > 20) {
@@ -84,8 +86,26 @@ final class PanelCaptureStages {
                     && Files.isRegularFile(Path.of("screenshots/base.png"))
                     && Files.size(Path.of("screenshots/base.png")) > 1024) {
                 LogUtils.getLogger()
-                        .info("CVERA BASE CLIENT OK synchronized juicer and 49 liquids");
-                if (CAPTURE_PROBE) {
+                        .info("CVERA BASE CLIENT OK synchronized juicer and 57 liquids");
+                if ("1".equals(System.getenv("CVERA_FIELD_CAPTURE"))) {
+                    mc.player.closeContainer();
+                    mc.options.fov().set(58);
+                    var server = mc.getSingleplayerServer();
+                    var id = mc.player.getUUID();
+                    server.execute(
+                            () -> {
+                                try {
+                                    var player = server.getPlayerList().getPlayer(id);
+                                    var at = player.blockPosition().north(7);
+                                    FieldShowcase.build(server.overworld(), at);
+                                    garden = at;
+                                } catch (Throwable error) {
+                                    failure = error;
+                                }
+                            });
+                    timeout = 0;
+                    stage = 10;
+                } else if (CAPTURE_PROBE) {
                     mc.player.closeContainer();
                     timeout = 0;
                     stage = 6;
@@ -99,7 +119,22 @@ final class PanelCaptureStages {
                     stage = -1;
                     mc.stop();
                 }
-            } else if ((stage == 6 || stage == 8)
+            } else if (stage == 10 && garden != null && BaseShot.screen(mc) == null) {
+                mc.player.lookAt(
+                        net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,
+                        net.minecraft.world.phys.Vec3.atCenterOf(garden));
+                // Allow the inventory's recipe and advancement toasts to leave the shot.
+                if (timeout < 300 || !FieldShowcase.ready(mc.level, garden)) return;
+                BaseShot.save(mc, "field.png");
+                stage = 11;
+            } else if (stage == 11
+                    && Files.isRegularFile(Path.of("screenshots/field.png"))
+                    && Files.size(Path.of("screenshots/field.png")) > 1024) {
+                LogUtils.getLogger()
+                        .info("CVERA FIELD CLIENT OK 13 crops, four markers, five hanging states");
+                stage = -1;
+                mc.stop();
+            } else if ((stage == 6 || stage == 8 || stage == 10)
                     && BaseShot.screen(mc)
                             instanceof net.minecraft.client.gui.screens.PauseScreen) {
                 BaseShot.show(mc, null);
@@ -166,7 +201,16 @@ final class PanelCaptureStages {
             "bottle/juice/cvera/grape",
             "bottle/wine/red_wine/young",
             "bottle/wine/red_wine/aged",
-            "bottle/wine/red_wine/reserve"
+            "bottle/wine/red_wine/reserve",
+            "pollination_brush",
+            "silk_brush",
+            "seed_tape",
+            "hanging_lantern_fruit",
+            "dewberry",
+            "sorghum_syrup",
+            "bottle/juice/cvera/dewberry_punch",
+            "bowl/pumpkin_millet_porridge",
+            "bottle/wine/fruit_beer/reserve"
         };
         for (int i = 0; i < ids.length; i++)
             player.getInventory().setItem(i + 9, WorkshopPlatform.itemStack("cvera:" + ids[i], 1));
@@ -174,6 +218,8 @@ final class PanelCaptureStages {
             barrel = player.blockPosition().south(3).above();
             var brew = FarmChecks.machine(level, barrel, "barrel");
             brew.put(0, WorkshopPlatform.itemStack("cvera:grape", 4));
+            brew.put(3, WorkshopPlatform.itemStack("minecraft:glass_bottle", 4));
+            brew.mode = 2;
             brew.fill(0, "minecraft:water", 1000, false);
             FarmChecks.run(level, brew, 1, 6000);
             FarmChecks.test(brew.grade() == 1, "missing probe grade");

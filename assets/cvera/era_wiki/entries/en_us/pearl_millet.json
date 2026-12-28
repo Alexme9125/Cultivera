@@ -1,0 +1,35 @@
+{
+  "id": "pearl_millet",
+  "category": "production",
+  "order": 15,
+  "title": "Pearl Millet",
+  "summary": "A pale grain that needs threshing before cooking.",
+  "icon": "cvera:pearl_millet",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:pearl_millet",
+    "cvera:pearl_millet_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Thresh the heads in the crafting grid for §<link;cvera:millet_grain#overview;Threshed Millet>. Save seed bags of the line to expand the field."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for rice or nutty notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#grain;Show parents and site> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
+        }
+      ]
+    }
+  ]
+}

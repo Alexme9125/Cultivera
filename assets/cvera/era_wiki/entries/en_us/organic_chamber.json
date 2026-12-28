@@ -23,6 +23,14 @@
         {
           "type": "paragraph",
           "text": "Using §<link;cvera:grape#overview;grapes> as an example, one cycle takes 300 ticks (15 seconds) and costs 19,200 FE normally or 57,600 FE when boosted. In Auto mode, the machine checks whether enough booster is present when a batch begins, so refilling mid-cycle only affects the next batch. No boost runs on water alone, and Boosted waits until a full 100 mB dose is ready."
+        },
+        {
+          "type": "paragraph",
+          "text": "The chamber accepts ordinary seeds and produce from the five wild crops. Use breeding and seed production to replenish hybrid crops, specialty ingredients and seed bags."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_seed_farm#overview;Field instructions> · §<link;cvera:field_breeding#overview;Field breeding>"
         }
       ]
     },

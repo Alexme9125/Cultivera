@@ -23,6 +23,10 @@
         {
           "type": "paragraph",
           "text": "切到“干磨”模式后同样不用加水，每份小麦能磨出 1 份§<link;cvera:wheat_flour#overview;小麦面粉>，每粒§<link;cvera:sorghum#overview;高粱>能磨出 1 份§<link;cvera:sorghum_flour#overview;高粱粉>。磨好的粉料从物品输出格取出，打好的酱料则从流体输出面抽取。"
+        },
+        {
+          "type": "paragraph",
+          "text": "干磨 1 份§<link;cvera:flour_sorghum#overview;粉用高粱>能得到 2 份§<link;cvera:sorghum_flour#overview;高粱粉>。切到制酱模式后，可以把§<link;cvera:dewberry#overview;青露果>打成§<link;cvera:bottle_sauce_cvera_dewberry#overview;青露果酱>。"
         }
       ]
     },

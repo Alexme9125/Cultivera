@@ -1,0 +1,64 @@
+{
+  "id": "field_pollination",
+  "category": "field_guides",
+  "order": 902,
+  "title": "Collecting and applying pollen",
+  "summary": "Check flowering stage and the mother plant. A loaded brush in the off hand lets the Cropnalyzer suggest sites.",
+  "icon": "cvera:silk_brush",
+  "tags": [
+    "Field breeding",
+    "pollen",
+    "brush",
+    "mother plant",
+    "flowering"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Pollen sources",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Field plants can donate and receive pollen from stage 4 through maturity at stage 7. Wild plants can only donate. Wait for crops on sticks to ripen before collecting pollen. Weeds cannot donate."
+        },
+        {
+          "type": "paragraph",
+          "text": "One loaded §<link;cvera:pollination_brush#overview;Pollination Brush> covers one plant. A §<link;cvera:silk_brush#overview;Honey Flax Brush> made with §<link;cvera:honey_flax#overview;Honey Flax> covers four. Sneak while collecting to replace any pollen left on the brush."
+        }
+      ]
+    },
+    {
+      "id": "site",
+      "title": "Inspect the mother plant",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Hold the loaded brush in your off hand and the §<link;mhera:cropnalyzer#overview;Cropnalyzer> in your main hand. Use it on the mother without sneaking to check canopy or soil options. Only the mother’s site counts."
+        },
+        {
+          "type": "paragraph",
+          "text": "Switch back to the brush to pollinate. Once the orange flower appears, the offspring is fixed. Later changes to the canopy or soil only affect future crosses."
+        }
+      ]
+    },
+    {
+      "id": "blocked",
+      "title": "If the brush has no effect",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Check the growth stage and marker. Sneak and use the analyzer on blue reserved parents or green seed plants to cycle back to production. Collect any pending offspring first."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#overview;Check the parents and the site>"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_breeding#overview;Back to field breeding>"
+        }
+      ]
+    }
+  ]
+}

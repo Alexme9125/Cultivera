@@ -65,14 +65,18 @@ public final class Quarantine {
                 if (!stack(SaveTags.getCompound(signature, key)))
                     return "batch "
                             + SaveTags.getString(SaveTags.getCompound(signature, key), "id");
-            } else if (key.startsWith("liquid")
-                    || key.startsWith("output")
-                    || key.startsWith("grade")) {
+            } else if (key.startsWith("liquid") || key.startsWith("output")) {
                 if (!fluid(SaveTags.getString(signature, key)))
                     return "batch fluid " + SaveTags.getString(signature, key);
             }
         }
         if (data.contains("grade")) {
+            String flavor = SaveTags.getString(signature, "flavor"),
+                    wood = SaveTags.getString(signature, "wood");
+            if (!flavor.isEmpty()
+                            && !com.cultivera.cvera.cellar.WineFlavor.flavors().contains(flavor)
+                    || !wood.isEmpty() && !com.cultivera.cvera.cellar.WineFlavor.wood(wood))
+                return "unknown flavor or wood";
             String id = SaveTags.getString(signature, "recipe");
             var brew = Catalogs.active().brews().get(id);
             int grade = SaveTags.getInt(data, "grade"), batches = SaveTags.getInt(data, "batches");
@@ -86,18 +90,9 @@ public final class Quarantine {
             for (int i = 0; i < 3; i++)
                 if (!brew.grades().get(i).equals(SaveTags.getString(signature, "grade" + i)))
                     return "grade " + id;
-            int volume = SaveTags.getInt(data, "amount1");
-            if (volume > batches * brew.outputMb()
-                    || (grade == 0
-                            ? volume != 0
-                            : volume <= 0
-                                    || !brew.grades()
-                                            .get(grade - 1)
-                                            .equals(SaveTags.getString(data, "fluid1"))))
-                return "sealed volume " + id;
-            if (grade > 0
-                    && !SaveTags.getBoolean(data, "opened")
-                    && volume != batches * brew.outputMb()) return "partial unopened batch " + id;
+            if (SaveTags.getInt(signature, "take3") != batches * 4
+                    || !SaveTags.getString(SaveTags.getCompound(signature, "slot3"), "id")
+                            .equals("minecraft:glass_bottle")) return "bottle count " + id;
         }
         return null;
     }
@@ -115,8 +110,7 @@ public final class Quarantine {
         var plan = Catalogs.plan();
         var active = Catalogs.active();
         if (plan.liquids().containsKey(id)) return active.liquids().containsKey(id);
-        if (plan.wines().containsKey(id)) return active.wines().containsKey(id);
-        return !plan.stills().containsKey(id) || active.stills().containsKey(id);
+        return true;
     }
 
     private static boolean stack(CompoundTag tag) {

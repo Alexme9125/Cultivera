@@ -114,7 +114,16 @@ public final class MachinePlan {
         return this;
     }
 
-    /** Seals a single wine recipe with a separate registered fluid key for each vintage. */
+    String flavor = "", wood = "";
+
+    /** Snapshot the two finite attributes when the batch seals. */
+    public MachinePlan season(String flavor, String wood) {
+        this.flavor = flavor;
+        this.wood = wood;
+        return this;
+    }
+
+    /** Seals one recipe with three logical bottle grade keys. */
     public MachinePlan age(String first, String second, String third) {
         vintages = List.of(first, second, third);
         if (vintages.stream().distinct().count() != 3

@@ -1,0 +1,35 @@
+{
+  "id": "lantern_fruit",
+  "category": "production",
+  "order": 21,
+  "title": "Lantern Fruit",
+  "summary": "A glowing fruit that can be eaten fresh.",
+  "icon": "cvera:lantern_fruit",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:lantern_fruit",
+    "cvera:lantern_fruit_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use shears on a ripe plant to collect a §<link;cvera:hanging_lantern_fruit#overview;Hanging Lantern Fruit> for lighting. Loose fruits cannot be reassembled into a new cluster."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for tropical or nectar notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#light;Show parents and site> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
+        }
+      ]
+    }
+  ]
+}

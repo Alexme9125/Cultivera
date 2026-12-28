@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "stages": 8,
+  "tier": 1,
+  "seeds": [
+    "cvera:hops_rhizome"
+  ],
+  "traits": [
+    "mhera:growth",
+    "mhera:gain",
+    "mhera:resistance",
+    "mhera:form",
+    "mhera:flavor",
+    "mhera:growth_steps",
+    "mhera:gain_steps",
+    "mhera:resistance_steps",
+    "mhera:form_steps",
+    "mhera:flavor_steps"
+  ],
+  "scan_levels": 4,
+  "weed": false,
+  "tier_pool": false,
+  "growth": {
+    "min_light": 9
+  },
+  "harvest": {
+    "outputs": [
+      {
+        "item": "cvera:hops",
+        "count": 1
+      }
+    ],
+    "regrow_stage": 4,
+    "scale_gain": true,
+    "products": [
+      "cvera:aromatic_hops",
+      "cvera:hops"
+    ],
+    "gain_step": 8,
+    "prolific_form": 2
+  },
+  "name_key": "block.cvera.hops_crop",
+  "appearance": {
+    "textures": [
+      "cvera:block/hops_crop_0",
+      "cvera:block/hops_crop_1",
+      "cvera:block/hops_crop_2",
+      "cvera:block/hops_crop_3",
+      "cvera:block/hops_crop_4",
+      "cvera:block/hops_crop_5",
+      "cvera:block/hops_crop_6",
+      "cvera:block/hops_crop_7"
+    ]
+  }
+}

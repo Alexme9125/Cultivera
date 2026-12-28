@@ -1,0 +1,42 @@
+{
+  "id": "toasted_warped_chips",
+  "category": "materials",
+  "order": 224,
+  "title": "Toasted Warped Chips",
+  "summary": "Adds a dusky wood finish at Premium or Reserve grade. Also pairs with mushrooms and glow berries and chorus fruit.",
+  "icon": "cvera:toasted_warped_chips",
+  "tags": [
+    "Materials and containers",
+    "Dusky wood",
+    "Midnight"
+  ],
+  "item_bindings": [
+    "cvera:toasted_warped_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:warped_chips#overview;Warped Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_warped;Dusky wood> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Delicate notes from §<link;cvera:moon_grape#overview;Moon Grape> produce Midnight. Sneak 25% faster during this drink’s Night Vision."
+        }
+      ]
+    }
+  ]
+}

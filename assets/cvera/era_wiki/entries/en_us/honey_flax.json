@@ -1,0 +1,31 @@
+{
+  "id": "honey_flax",
+  "category": "production",
+  "order": 19,
+  "title": "Honey Flax",
+  "summary": "Soft fibers that hold extra pollen.",
+  "icon": "cvera:honey_flax",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:honey_flax",
+    "cvera:honey_flax_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Bind one portion to a stick with string for a §<link;cvera:silk_brush#overview;Honey Flax Brush>. One sample can pollinate four plants."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#fiber;Show parents and site> · §<link;cvera:field_selection#forms;Plant forms>"
+        }
+      ]
+    }
+  ]
+}

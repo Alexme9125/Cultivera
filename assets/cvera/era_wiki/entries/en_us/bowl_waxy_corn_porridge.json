@@ -1,0 +1,46 @@
+{
+  "id": "bowl_waxy_corn_porridge",
+  "category": "porridge",
+  "order": 704,
+  "title": "Waxy Corn Porridge",
+  "summary": "Each 250 mB bowl restores 5 hunger and 6 saturation.",
+  "icon": "cvera:bowl/waxy_corn_porridge",
+  "tags": [
+    "Porridge",
+    "Waxy Corn",
+    "Porridge Cooker"
+  ],
+  "item_bindings": [
+    "cvera:bowl/waxy_corn_porridge"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cook 2 §<link;cvera:waxy_corn#overview;Waxy Corn> with 500 mB of water in a §<link;cvera:porridge_cooker#overview;Porridge Cooker> to make 500 mB of porridge. Right-click the fluid outlet with an empty bowl to scoop out 250 mB."
+        },
+        {
+          "type": "paragraph",
+          "text": "Without upgrades, each batch takes 200 ticks (10 seconds) and uses 6,400 FE."
+        }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Serving",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Eating a bowl returns the empty bowl. You can also pipe the porridge into a §<link;cvera:meal_flask#overview;Meal Flask> to carry it with you."
+        },
+        {
+          "type": "paragraph",
+          "text": "When Farmer's Delight is installed, eating a bowl also grants Comfort for 30 seconds."
+        }
+      ]
+    }
+  ]
+}

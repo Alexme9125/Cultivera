@@ -1,0 +1,35 @@
+{
+  "id": "honey_sorghum",
+  "category": "production",
+  "order": 16,
+  "title": "Honey Sorghum",
+  "summary": "Ripe stalks yield sweet juice for making syrup.",
+  "icon": "cvera:honey_sorghum",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:honey_sorghum",
+    "cvera:honey_sorghum_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Press two stalks in a §<link;cvera:juicer#overview;Juicer> without added water for 250 mB of §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;sweet sorghum juice>. Save 500 mB to cook into §<link;cvera:sorghum_syrup#overview;Sweet Sorghum Syrup>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for molasses or caramel notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#grain;Show parents and site> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
+        }
+      ]
+    }
+  ]
+}

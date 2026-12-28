@@ -1,0 +1,62 @@
+{
+  "id": "bottle_wine_millet_spirit_reserve",
+  "category": "wine",
+  "order": 869,
+  "title": "Reserve Pearl Millet Spirit",
+  "summary": "Drinking this grants +15% mining speed and +0.05 knockback resistance for 60 seconds.",
+  "icon": "cvera:bottle/wine/millet_spirit/reserve",
+  "tags": [
+    "Wines and spirits",
+    "Reserve",
+    "Pearl Millet"
+  ],
+  "item_bindings": [
+    "cvera:bottle/wine/millet_spirit/reserve"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Brewing one batch",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 4 §<link;cvera:pearl_millet#overview;Pearl Millet>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
+        },
+        {
+          "type": "paragraph",
+          "text": "Distill four bottles of §<link;cvera:bottle_wine_millet_wine_reserve#overview;Reserve Pearl Millet Wine> in the §<link;cvera:distiller#overview;Distiller> for two bottles of spirits and two empty glass bottles. Grade, flavor and finish must match and carry over."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "title": "Drinking and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each bottle adds 3 alcohol points and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
+        },
+        {
+          "type": "paragraph",
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair rice notes with §<link;cvera:toasted_birch_chips#overview;Toasted Birch Chips>. Exhaustion −10%, or −20% with food. Pairs with porridge and rice."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair nutty notes with §<link;cvera:toasted_dark_oak_chips#overview;Toasted Dark Oak Chips>. Knockback resistance +0.1, or +0.2 with food. Pairs with grain dishes."
+        },
+        {
+          "type": "paragraph",
+          "text": "This drink also comes in §<link;cvera:bottle_wine_millet_spirit_young#overview;Standard Pearl Millet Spirit> and §<link;cvera:bottle_wine_millet_spirit_aged#overview;Premium Pearl Millet Spirit>."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "cultivera_fields",
+  "category": "crop_farming",
+  "order": 20,
+  "title": "农厨纪元的育种与酿造",
+  "summary": "把作物架上的花粉带到田里，再把新收的种子袋带回架上选育。",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "田间杂交",
+    "授粉",
+    "风味"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "从作物架到田间",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用§<link;cvera:pollination_brush#overview;采粉刷>从成熟的§<link;mhera:crop_flax#overview;机电纪元的亚麻>或§<link;mhera:crop_shining#overview;闪光作物>采粉。带到普通田里给相配的母株授粉，等母株成熟后空手收种。把新得到的§<link;mhera:crop_seed_bag#overview;种子袋>种到架上。"
+        },
+        {
+          "type": "item_showcase",
+          "items": [
+            {
+              "item": "cvera:pollination_brush",
+              "label": "田间杂交",
+              "target": "cvera:field_breeding#overview"
+            },
+            {
+              "item": "cvera:dewberry",
+              "label": "亲本对照",
+              "target": "cvera:field_crosses#overview"
+            },
+            {
+              "item": "cvera:seed_tape",
+              "label": "制种播种",
+              "target": "cvera:field_seed_farm#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cellar",
+      "title": "收获后",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_flavors#overview;选育酿酒风味> · §<link;cvera:brewing_guide#overview;酿造指南> · §<link;cvera:brewing_industrial#overview;工业酿酒与发电>"
+        }
+      ]
+    }
+  ]
+}

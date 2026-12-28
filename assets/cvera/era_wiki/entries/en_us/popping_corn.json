@@ -1,0 +1,30 @@
+{
+  "id": "popping_corn",
+  "category": "kitchen",
+  "order": 316,
+  "title": "Popping Corn",
+  "summary": "Corn selected for popping over a fire.",
+  "icon": "cvera:popping_corn",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:popping_corn"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Roast an ear on a campfire for §<link;cvera:popcorn#overview;Popcorn>. Ordinary §<link;cvera:corn#overview;Corn> gives §<link;cvera:roasted_corn#overview;Roasted Corn>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;Selecting this form> · §<link;cvera:field_harvest#overview;Harvest timing>"
+        }
+      ]
+    }
+  ]
+}

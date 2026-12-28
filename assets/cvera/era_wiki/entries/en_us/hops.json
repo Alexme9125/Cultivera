@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:hops"
+    "cvera:hops",
+    "cvera:hops_crop"
   ],
   "sections": [
     {
@@ -22,7 +23,19 @@
         },
         {
           "type": "paragraph",
-          "text": "Seal 1 hops, 3 wheat, and 1,000 mB of water inside a §<link;cvera:barrel#overview;Barrel>. After the first round of fermentation, you can draw out §<link;cvera:bottle_wine_wheat_beer_young#overview;Standard Wheat Beer>."
+          "text": "Seal one portion of hops, three wheat, four empty bottles and 1,000 mB of water inside a §<link;cvera:barrel#overview;Barrel>. After the first round of fermentation, you can draw out §<link;cvera:bottle_wine_wheat_beer_young#overview;Standard Wheat Beer>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for more cones to increase the harvest, or grow an aromatic line for §<link;cvera:aromatic_hops#overview;Aromatic Hops>."
+        },
+        {
+          "type": "paragraph",
+          "text": "Select for herbal or spiced notes within the species. Form and flavor are inherited separately."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_selection#forms;Plant forms> · §<link;cvera:brewing_flavors#overview;Brewing flavors>"
         }
       ]
     }

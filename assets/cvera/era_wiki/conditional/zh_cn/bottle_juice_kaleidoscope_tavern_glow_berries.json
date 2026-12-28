@@ -1,7 +1,7 @@
 {
   "id": "bottle_juice_kaleidoscope_tavern_glow_berries",
   "category": "juice",
-  "order": 553,
+  "order": 556,
   "title": "瓶装发光浆果汁（森罗酒馆）",
   "summary": "每瓶 250 mB，饮用后恢复 4 点饱食度和 1 点饱和度。",
   "icon": "cvera:bottle/juice/kaleidoscope_tavern/glow_berries",

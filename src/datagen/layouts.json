@@ -204,52 +204,76 @@
     "size": [176, 192],
     "status": "目标品质与开阀",
     "slots": [
-      {"role":"ingredient","x":46,"y":30,"cols":1,"rows":2},
+      {"role":"ingredient","x":32,"y":21,"cols":1,"rows":3},
+      {"role":"bottle","x":55,"y":25,"cols":1,"rows":1},
+      {"role":"chip","x":55,"y":53,"cols":1,"rows":1},
+      {"role":"output","x":148,"y":39,"cols":1,"rows":1},
       {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
       {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
     ],
     "gauges": [
-      {"role":"water","x":18,"y":18,"w":19,"h":58},
-      {"role":"wine","x":139,"y":18,"w":19,"h":58},
-      {"role":"rounds","x":71,"y":18,"w":61,"h":58},
-      {"role":"status","x":14,"y":81,"w":148,"h":18}
+      {"role":"water","x":7,"y":18,"w":19,"h":58},
+      {"role":"rounds","x":77,"y":18,"w":61,"h":58},
+      {"role":"status","x":8,"y":81,"w":160,"h":18}
     ]
   },
   "iron_barrel": {
     "size": [176, 192],
     "status": "批量、目标品质与开阀",
     "slots": [
-      {"role":"ingredient","x":46,"y":30,"cols":1,"rows":2},
+      {"role":"ingredient","x":32,"y":21,"cols":1,"rows":3},
+      {"role":"bottle","x":55,"y":25,"cols":1,"rows":1},
+      {"role":"chip","x":55,"y":53,"cols":1,"rows":1},
+      {"role":"output","x":148,"y":39,"cols":1,"rows":1},
       {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
       {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
     ],
     "gauges": [
-      {"role":"water","x":18,"y":18,"w":19,"h":58},
-      {"role":"wine","x":139,"y":18,"w":19,"h":58},
-      {"role":"rounds","x":71,"y":18,"w":61,"h":58},
-      {"role":"status","x":14,"y":81,"w":148,"h":18}
+      {"role":"water","x":7,"y":18,"w":19,"h":58},
+      {"role":"rounds","x":77,"y":18,"w":61,"h":58},
+      {"role":"status","x":8,"y":81,"w":160,"h":18}
     ]
   },
   "distiller": {
     "size": [176, 192],
     "status": "蒸馏与品质",
     "slots": [
+      {"role":"ingredient","x":48,"y":39,"cols":1,"rows":1},
+      {"role":"output","x":113,"y":25,"cols":1,"rows":1},
+      {"role":"remainder","x":113,"y":53,"cols":1,"rows":1},
       {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
       {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
       {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
       {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
     ],
     "gauges": [
-      {"role":"base_wine","x":39,"y":18,"w":19,"h":58},
-      {"role":"spirit","x":118,"y":18,"w":19,"h":58},
       {"role":"progress","x":77,"y":40,"w":21,"h":15},
+      {"role":"energy","x":11,"y":22,"w":11,"h":53},
+      {"role":"status","x":28,"y":81,"w":118,"h":18}
+    ]
+  },
+  "industrial_brewer": {
+    "size": [176, 192],
+    "status": "工业酿造与增产",
+    "slots": [
+      {"role":"ingredient","x":78,"y":39,"cols":1,"rows":1},
+      {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
+      {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},
+      {"role":"inventory","x":8,"y":110,"cols":9,"rows":3},
+      {"role":"hotbar","x":8,"y":168,"cols":9,"rows":1}
+    ],
+    "gauges": [
+      {"role":"water","x":27,"y":18,"w":19,"h":58},
+      {"role":"booster","x":49,"y":18,"w":19,"h":58},
+      {"role":"industrial_wine","x":127,"y":18,"w":19,"h":58},
+      {"role":"progress","x":100,"y":40,"w":21,"h":15},
       {"role":"energy","x":11,"y":22,"w":11,"h":53},
       {"role":"status","x":28,"y":81,"w":118,"h":18}
     ]
   },
   "rectifier": {
     "size": [176, 192],
-    "status": "精馏与产量",
+    "status": "精馏或提浓",
     "slots": [
       {"role":"battery","x":8,"y":76,"cols":1,"rows":1},
       {"role":"upgrade","x":152,"y":18,"cols":1,"rows":4},

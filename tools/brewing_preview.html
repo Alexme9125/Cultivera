@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>农厨纪元 · 酿造手册</title>
+<style>
+:root{--ink:#212f2b;--muted:#657068;--wine:#823954;--pine:#173831;--rule:#dad7c8;--milk:#fffdf6;--gold:#efc882}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#f4f2e8;font:15px/1.65 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,select{color:inherit;font:inherit;border-radius:5px;cursor:pointer;background:transparent;border:1px solid var(--rule);min-height:40px}
+button{padding:5px 10px}
+button:hover,select:hover{background:#f2eddb}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #e49950;outline-offset:2px}
+button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:white}
+img{image-rendering:pixelated;vertical-align:middle}
+header{background:var(--pine);color:var(--milk);border-bottom:4px solid #a97647}
+.wrap{width:min(1220px,94%);margin:auto}
+header .wrap,.row,nav,.tab,.line{display:flex;align-items:center;gap:12px}
+header .wrap,.row,.line{justify-content:space-between}
+header .wrap{min-height:78px}
+header b{font:700 23px/1.3 "Songti SC",serif;letter-spacing:2px}
+header small{color:#cbd5bc;margin-left:16px;letter-spacing:2px;font-size:12px}
+nav{gap:4px;background:#0f2d26;padding:5px;border-radius:7px}
+nav button,nav button[aria-pressed=false]:hover{color:#d7e4d5;background:transparent;border-color:transparent;padding:3px 20px;min-height:34px}
+nav button[aria-pressed=true]{background:#f8e2b1;color:#26362c}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif}
+h1{font-size:clamp(28px,3vw,38px);line-height:1.35;letter-spacing:2px}
+h2{font-size:23px;line-height:1.4}
+h3{font-size:15px}
+.hero{padding:28px 0 22px}
+.hero p,small,.muted,footer{color:var(--muted)}
+.hero p{margin-top:5px}
+.shelf{display:flex;align-items:end;gap:7px;border-bottom:5px solid #b58e62;padding:0 10px 2px;box-shadow:0 3px 0 #e1d3ba}
+.shelf img{width:48px;height:48px}
+.grid{display:grid;grid-template-columns:224px minmax(370px,1.3fr) minmax(310px,1fr);gap:18px;align-items:start}
+.card,.verdict{border:1px solid var(--rule);background:var(--milk);border-radius:10px;padding:23px;min-width:0}
+.card{box-shadow:0 3px 0 #ded9c85c}
+.index{padding:0;overflow:hidden}
+.index .row{padding:16px 15px;background:#e7e5d7}
+#list{position:relative;overflow:auto;max-height:565px;scrollbar-width:thin;scrollbar-color:#c8c9b5 transparent}
+#list button{border:none;border-bottom:1px solid #e7e4d9;border-radius:0;width:100%;display:flex;align-items:center;gap:9px;padding:10px 12px;text-align:left;min-height:49px}
+#list button[aria-pressed=true]{box-shadow:inset 4px 0 #d09d52;background:#e7efe0;color:#254837;font-weight:650}
+#list img{width:32px}
+.group{margin:16px 0}
+.cut{border-top:1px solid var(--rule);margin-top:17px;padding-top:17px}
+.tab{margin-top:8px;gap:7px}
+.tab button{flex:1}
+.label{color:var(--wine);letter-spacing:2px;font-size:12px;font-weight:700}
+.entry{display:flex;gap:13px;align-items:center}
+.entry img{width:45px}
+select{padding:5px 10px;width:100%;background:#fffdf8;margin:5px 0 10px}
+#notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:9px}
+#wood{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0 0}
+#wood button{font-size:13px;min-width:0;padding:6px 2px;line-height:1.45}
+#wood img{width:32px;display:block;margin:0 auto 3px}
+#wood button:nth-last-child(-n+2){grid-column:span 2}
+#wood button:last-child{grid-column:span 3}
+#match{border:0;color:var(--wine);padding:0 6px;min-height:26px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.verdict{background:#233d35;color:#fbf8ed;border-color:#19372d}
+.verdict .label,.verdict strong{color:var(--gold)}
+.verdict p{color:#e5ebdc;font-size:15px}
+.verdict .cut{border-color:#4c665b}
+.verdict small{color:#bad1c0}
+.verdict h2{font-size:25px;margin:5px 0}
+.vintage{width:92px;flex:none;filter:drop-shadow(0 6px 0 #152a2670)}
+.details{margin-top:17px;background:#ebe8da;border-radius:8px;padding:17px 20px}
+.details p{margin-top:6px;font-size:14px}
+.amount{font-family:ui-monospace,monospace;font-weight:650;font-size:18px;color:var(--wine)}
+input[type=range]{width:100%;accent-color:var(--pine);margin:14px 0}
+input[type=checkbox]{accent-color:var(--pine);width:19px;height:19px;vertical-align:middle;margin:0 9px 0 0}
+#calc{display:grid;grid-template-columns:minmax(290px,.86fr) minmax(500px,1.8fr);gap:20px;align-items:start}
+#compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.line{font-size:14px;padding:6px 0;flex-wrap:wrap;gap:2px}
+.line b{font-weight:550}
+.total{font:600 clamp(21px,2.4vw,32px)/1.35 ui-monospace,monospace;margin:6px 0}
+footer{margin-top:32px;padding:15px 0 28px;border-top:1px solid var(--rule);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:980px){.grid{grid-template-columns:1.25fr 1fr}.index{grid-column:1/-1}.index .row{display:none}#list{display:flex;overflow-x:auto}#list button{width:auto;flex-shrink:0}.shelf{display:none}#calc{grid-template-columns:1fr}header small{display:none}}
+@media(max-width:700px){.grid,#compare{grid-template-columns:1fr}.card,.verdict{padding:16px}.index{padding:0}header .wrap{padding:14px 0;flex-direction:column;gap:10px}header b{font-size:21px}.hero{padding:20px 0 14px}#wood button{font-size:12px}#wood{gap:4px}.tab{gap:4px}.tab button{padding:5px}footer.row,footer.row span{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div><b>农厨纪元 · 酿造手册</b><small>CULTIVERA　4.1.0</small></div>
+<nav aria-label="生产路线"><button id="tasting" aria-pressed="true">酒桶试配</button><button id="power" aria-pressed="false">工业酿酒</button></nav>
+</div></header>
+<main class="wrap">
+<section id="food">
+<div class="row hero"><div><h1>选一款酒，试试桶香</h1><p>从作物风味开始，搭配烘烤木片或冰，查看成品和配餐效果。</p></div><div class="shelf" id="bottles" aria-hidden="true"></div></div>
+<div class="grid">
+<aside class="card index"><div class="row"><h3>酒款</h3><small>共 21 款，可滚动</small></div><div id="list" aria-label="全部酒款"></div></aside>
+<div class="card">
+<div class="entry"><img id="barrel" alt=""><div><h2 id="name"></h2><p id="materials"></p></div></div>
+<div class="cut"><div class="row"><h3>酿造设备</h3><small id="time"></small></div><div class="tab" id="barrels"></div></div>
+<div class="group"><div class="row"><h3>目标品质</h3><small id="rounds"></small></div><div class="tab" id="grades"></div></div>
+<div id="notes" class="cut"></div>
+<div class="row"><h3>烘烤木片或冰 · 可选</h3><button id="match">选用相配木片</button></div>
+<div id="wood"></div>
+</div>
+<div>
+<div class="verdict" aria-live="polite" id="result"></div>
+<div class="details"><h3>一批用量与产出</h3><p id="batch"></p><p id="tip" class="muted"></p></div>
+</div>
+</div>
+</section>
+<section id="factory" hidden>
+<div class="row hero"><div><h1>这批原酒能发多少电？</h1><p>按整批实际消耗比较两条精馏路线。剩下的原酒留在槽中，攒够下一次再加工。</p></div><div class="shelf" id="machines" aria-hidden="true"></div></div>
+<div id="calc">
+<div class="card">
+<div class="entry"><img id="brewer" alt=""><div><h2>工业酿酒机</h2><small>8 FE/t　·　320 刻 / 批　·　无酒糟</small></div></div>
+<div class="cut"><label>单批原料<select id="raw"></select></label></div>
+<div class="group"><label class="row" for="batches"><b>连续酿造</b><span class="amount" id="count"></span></label><input id="batches" type="range" min="1" max="20" value="5"></div>
+<label><input id="eco" type="checkbox" checked>环保纪元培养液增产 20%</label>
+<p class="muted">勾选后按每批 50 mB 计算。游戏中若开工时不足 50 mB，这批按普通产量酿造。</p>
+<div class="cut" id="supply"></div>
+</div>
+<div><div id="compare" aria-live="polite"></div>
+<div class="details"><h3>核算范围</h3><p id="balance"></p><p>按原料已经备齐计算，不计农场、抽水、原料预加工和物流。使用菌种培育机时，50 mB 培养液分摊 400 FE。按默认功率计算，各道工序的耗时相加，不含发电时间。</p></div>
+</div>
+</div>
+</section>
+<footer class="row"><span>农厨纪元 4.1.0　·　离线设计稿　·　20 刻 / 秒</span><span>游戏美术 © Alex9125 / Era Ecosystem　CC BY-SA 4.0</span></footer>
+</main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const el=id=>document.getElementById(id), img=src=>'<img alt="" src="'+src+'">', fmt=n=>n.toLocaleString('zh-CN');
+const {drinks,grade,machines,wood,notes,meals,blends,ale,crops,cropNames,factory}=data;
+let current=1, tier=2, machine='barrel', finish='cherry';
+const button=(text,key,on)=>'<button data-key="'+key+'" aria-pressed="'+on+'">'+text+'</button>';
+for(const page of ['tasting','power'])el(page).onclick=()=>{
+  el('food').hidden=page==='power';
+  el('factory').hidden=page==='tasting';
+  if(page==='tasting')showSelected();
+  for(const name of ['tasting','power'])el(name).setAttribute('aria-pressed',page===name);
+};
+function group(id,html,callback){
+  el(id).innerHTML=html;
+  el(id).onclick=event=>{
+    const b=event.target.closest('button');
+    if(!b)return;
+    callback(b.dataset.key);
+    for(const k of el(id).children) k.setAttribute('aria-pressed', k===b);
+  };
+}
+group('list',drinks.map((r,i)=>button(img(r.images[2])+r.title,i,i===current)).join(''),i=>{
+  current=Number(i);ingredients();render();
+});
+group('barrels',['barrel','iron_barrel'].map(k=>button(machines[k][0],k,k===machine)).join(''),k=>{machine=k;render()});
+group('grades',grade.map(([title],i)=>button(title,i,i===tier)).join(''),i=>{tier=Number(i);render()});
+group('wood',Object.entries(wood).map(([k,w])=>button(img(w[4])+w[0],k,k===finish)).join('')+
+  button('不用木片','none',false)+button('用冰冷浸','cold',false),key=>{finish=key;render()});
+function showSelected(){
+  const list=el('list'), item=list.querySelector('[aria-pressed=true]');
+  if(list.scrollWidth>list.clientWidth)list.scrollLeft=item.offsetLeft-(list.clientWidth-item.offsetWidth)/2;
+  else list.scrollTop=item.offsetTop-(list.clientHeight-item.offsetHeight)/2;
+}
+window.addEventListener('resize',showSelected);
+el('bottles').innerHTML=[1,14,15,16,17,18,20].map(i=>img(drinks[i].images[2])).join('');
+function ingredients(){
+  const r=drinks[current];
+  const order=r.key==='dewberry_ale'?['dewberry','golden_hops']:r.crops;
+  el('notes').innerHTML=order.map(c=>'<label>'+cropNames[c]+'的风味<select>'+crops[c].map(n=>'<option value="'+n+'">'+notes[n][0]+'</option>').join('')+'<option value="">无风味</option></select></label>').join('')||'<p class="muted">这款酒只有基础酒效。</p>';
+}
+el('notes').onchange=()=>render();
+function render(){
+  const r=drinks[current], m=machines[machine], dur=m[1]*(tier+1)/20;
+  el('name').textContent=r.title;el('barrel').src=m[3];el('materials').textContent=r.items;
+  el('time').textContent='桶内用时 '+Math.floor(dur/60)+' 分钟'+(dur%60?' '+dur%60+' 秒':'');
+  el('rounds').textContent=(tier+1)+' 轮 · 酒效 '+grade[tier][1]+' 秒';
+  const selected=Array.from(el('notes').querySelectorAll('select'),s=>s.value).filter(Boolean);
+  const flavor=selected.length===2?ale[selected.join('_')]:selected[0];
+  const note=notes[flavor], cold=finish==='cold', cask=tier>0?wood[finish]:null;
+  const match=Object.keys(wood).find(k=>wood[k][3].includes(flavor));
+  const compound=match===finish&&tier===2&&!!match;
+  el('match').hidden=!match;
+  el('match').onclick=()=>el('wood').querySelector('[data-key="'+match+'"]').click();
+  const pairing=note?[...new Set([note[2],...(cask?cask[2]:[])])].map(k=>meals[k]).join('、'):'';
+  function detail(label,text){return '<div class="cut"><div class="label">'+label+'</div><p>'+text+'</p></div>'}
+  el('result').innerHTML='<div class="row"><div><div class="label">'+grade[tier][0]+'　·　酒意 +'+r.points+
+    '</div><h2>'+(compound?blends[flavor][0]:r.title)+'</h2><p>'+[note?.[0],cold?'冷浸':cask?.[1]].filter(Boolean).join(' · ')+'</p></div><img class="vintage" alt="'+r.title+'" src="'+r.images[tier]+'"></div>'+
+    detail('基础酒效',r.buff+'，持续 '+grade[tier][1]+' 秒')+
+    (note?detail('风味效果',note[1])+(compound?detail('典藏加成',blends[flavor][1]):'')+
+    (cold?detail('冷浸','直接获得配餐效果，风味持续时间减半，不再叠加食物。'):detail('配餐',pairing+'。饮酒前 30 秒内或酒效期间吃一次即可。')):detail('普通原料','没有作物风味，木片和配餐不会额外增加属性。'));
+  el('batch').textContent='另备 1,000 mB 水和 4 个玻璃瓶。'+(cold?'加 1 块冰。':wood[finish]?'加 1 份烘烤'+wood[finish][0]+'片。':'')+
+    (r.spirit?'先装成 4 瓶'+(['corn_whiskey','sorghum_spirit'].includes(r.key)?'酒醪':'原酒')+'，再蒸馏 10 秒，耗电 6,400 FE，得到 2 瓶烈酒并返还 2 个空瓶。':'开阀后得到 4 瓶成品。')+
+    (machine==='iron_barrel'?'铁皮酒桶可以同时酿 1 至 4 批。':'');
+  const tips={dewberry_ale:'最后放空瓶，封桶后锁定酒方，避免提前酿成果香啤酒。',corn_whiskey:'也可单独选用糯玉米或爆裂玉米。',sorghum_spirit:'选用酿造高粱时只需 3 份。',rice_wine:'需农夫乐事或森罗厨房。',tea_rice_wine:'需森罗厨房。',ice_wine:'需森罗酒馆。',red_wine:'也可单独选用 4 串多汁葡萄。'};
+  el('tip').textContent=(tips[r.key]||'')+(wood[finish]&&tier===0?'标准品质不会留下桶香。':match&&!compound?'试试典藏品质和烘烤'+wood[match][0]+'片。':'');
+}
+ingredients();render();showSelected();
+el('raw').innerHTML=factory.recipes.map((r,i)=>'<option value="'+i+'">'+r.title+' × '+r.count+'</option>').join('');
+el('raw').value='12';
+el('brewer').src=machines.industrial_brewer[3];
+el('machines').innerHTML=['industrial_brewer','rectifier'].map(k=>img(machines[k][3])).join('');
+function line(label,value){return '<div class="line"><span>'+label+'</span><b>'+value+'</b></div>'}
+function calculate(){
+  const n=Number(el('batches').value), r=factory.recipes[el('raw').value], boost=el('eco').checked;
+  const brew=machines.industrial_brewer, rect=machines.rectifier;
+  const amount=n*r.volume*(boost?6:5)/5, medium=boost?400*n:0, start=brew[1]*brew[2]*n;
+  el('count').textContent=n+' 批';
+  el('supply').innerHTML=line(r.title,n*r.count+' 份')+line('水',fmt(n*1000)+' mB')+line('培养液',n*(boost?50:0)+' mB')+line(r.wine,fmt(amount)+' mB')+line('酿造用电',fmt(start)+' FE')+line('培养液用电',fmt(medium)+' FE');
+  function step(id,volume){
+    const [dose,yieldMb,cycles]=factory.steps[id], times=Math.floor(volume/dose);
+    return {out:times*yieldMb, left:volume%dose, ticks:times*cycles*rect[1]};
+  }
+  const direct=step(r.kind+'ETHANOL',amount), concentrate=step(r.kind+'SPIRIT',amount), last=step('SPIRITETHANOL',concentrate.out);
+  function report(concentrated){
+    const volume=concentrated?last.out:direct.out, ticks=concentrated?concentrate.ticks+last.ticks:direct.ticks;
+    const gross=volume*96, cost=ticks*rect[2], net=gross-cost-start-medium;
+    return '<div class="'+(concentrated?'card':'verdict')+'"><h2>'+(concentrated?'提浓再精馏':'直接精馏')+'</h2><div class="total">'+fmt(volume)+' mB</div><p>乙醇产量</p><div class="cut">'+
+      line('剩余原酒',fmt(concentrated?concentrate.left:direct.left)+' mB')+line('提浓产物',concentrated?fmt(concentrate.out)+' mB':'无')+
+      line('加工总用时',fmt((brew[1]*n+ticks)/20)+' 秒')+line('精馏机耗电',fmt(cost)+' FE')+line('乙醇发电',fmt(gross)+' FE')+
+      '</div><div class="cut"><strong>净电量</strong><div class="total">'+fmt(net)+' FE</div></div></div>';
+  }
+  el('compare').innerHTML=report(false)+report(true);
+  el('balance').textContent='每 1 mB 乙醇发出 96 FE。'+(amount%1000?'当前批量有余液，留到后续批次使用，未计入发电。':'原酒恰好用完，先提浓可以多得到 25% 乙醇。')+(r.syrup?'这里没有扣除糖浆的制备成本。':'');
+}
+for(const name of ['raw','batches','eco'])el(name).oninput=calculate;
+calculate();
+</script>
+</body>
+</html>

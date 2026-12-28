@@ -1,0 +1,27 @@
+{
+  "required_mods": [
+    "cvera"
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "cvera:juice/cvera/dewberry",
+      "amount": 250
+    }
+  ],
+  "item_inputs": [
+    {
+      "item": "cvera:sorghum_syrup",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "cvera:juice/cvera/dewberry_punch",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [],
+  "duration": 80,
+  "fe_per_tick": 16,
+  "heat_tier": "none"
+}

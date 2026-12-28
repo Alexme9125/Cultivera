@@ -1,7 +1,7 @@
 {
   "id": "bottle_wine_sorghum_spirit_reserve",
   "category": "wine",
-  "order": 818,
+  "order": 821,
   "title": "Reserve Sorghum Spirit",
   "summary": "Drinking this grants +2 attack damage for 60 seconds.",
   "icon": "cvera:bottle/wine/sorghum_spirit/reserve",
@@ -20,25 +20,37 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "First ferment 4 §<link;cvera:sorghum#overview;Sorghum> and 1,000 mB of water for 3 rounds at the Reserve grade to make 1,000 mB of mash. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes), and an §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
+          "text": "Use 4 §<link;cvera:sorghum#overview;Sorghum>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds)."
         },
         {
           "type": "paragraph",
-          "text": "Mash cannot be drunk directly. Feed all 1,000 mB into a §<link;cvera:distiller#overview;Distiller> to produce 500 mB of spirits at the same grade, enough for 2 bottles."
+          "text": "Distill four bottles of §<link;cvera:bottle_mash_sorghum_spirit_reserve#overview;Reserve Bottled Sorghum Mash> in the §<link;cvera:distiller#overview;Distiller> for two bottles of spirits and two empty glass bottles. Grade, flavor and finish must match and carry over. You can replace the ordinary grain with three portions of §<link;cvera:brewing_sorghum#overview;Brewing Sorghum>. Keep the two types separate. Both recipes use the same amount of water and produce the same mash."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_pairings#overview;Food pairings> · §<link;cvera:brewing_alcohol#overview;Alcohol and recovery>"
         }
       ]
     },
     {
       "id": "serving",
-      "title": "Drinking and refining",
+      "title": "Drinking and pairings",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Use a §<link;mhera:fluid_bottler#overview;Fluid Bottler> or the filling mode of a §<link;mhera:canner#overview;Canning Machine> to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff."
+          "text": "Each bottle adds 3 alcohol points and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points."
         },
         {
           "type": "paragraph",
-          "text": "In a §<link;cvera:rectifier#overview;Rectifier>, every 250 mB yields 100 mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output."
+          "text": "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair grain notes with §<link;cvera:toasted_acacia_chips#overview;Toasted Acacia Chips>. Mining speed +10%, or +20% with food. Pairs with porridge and rice."
+        },
+        {
+          "type": "paragraph",
+          "text": "For a Reserve blend, pair cellar notes with §<link;cvera:toasted_crimson_chips#overview;Toasted Crimson Chips>. Take 5% less melee damage, or 10% less with food. Pairs with stews and soups."
         },
         {
           "type": "paragraph",

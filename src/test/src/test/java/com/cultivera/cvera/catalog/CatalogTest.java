@@ -146,9 +146,9 @@ class CatalogTest {
             assertFalse(base.modules.enabled("farmersdelight"));
             assertTrue(registry.queried.stream().noneMatch(id -> id.contains("farmersdelight")));
             assertEquals(mc.equals("1.19.2") ? 33 : 35, live.samples().size());
-            assertEquals(49, live.liquids().size());
+            assertEquals(57, live.liquids().size());
             assertEquals(27, live.cans().size());
-            assertEquals(21, live.wines().size());
+            assertEquals(54, live.wines().size());
             assertFalse(live.brews().containsKey("cvera:wine/rice_wine"));
             for (var grain : List.of("corn", "sorghum"))
                 assertEquals("cvera:none", live.liquid("porridge", "cvera:" + grain).effect());
@@ -213,8 +213,11 @@ class CatalogTest {
                     live.boosters().get("cvera:organic_chamber").size(),
                     row);
             assertEquals(v[11].equals("1"), runtime.modules.enabled("curios"));
-            assertEquals(14, live.machines().size());
-            assertEquals(live.liquids().size() - 3 + live.wines().size(), live.containers().size());
+            assertEquals(15, live.machines().size());
+            assertEquals(
+                    v[4].equals("1") ? 50 : 0,
+                    live.boosterMb("cvera:industrial_brewer", "ecera:culture_medium"));
+            assertEquals(live.liquids().size() - 6, live.containers().size());
             assertFalse(live.samples().containsKey("minecraft:golden_carrot"));
             assertFalse(registry.queried.stream().anyMatch(id -> id.startsWith("orchard:")));
             for (var id : List.of(COOKERY, TAVERN, "ecera"))
@@ -306,7 +309,7 @@ class CatalogTest {
         reg.missing.add(COOKERY + ":sulfur");
         var filtered = supported.reload(Map.of(), reg, 2);
         assertEquals(70, filtered.cans().size());
-        assertEquals(128, filtered.liquids().size());
+        assertEquals(136, filtered.liquids().size());
         assertNull(filtered.liquid("sauce", COOKERY + ":tea_egg"));
         assertNotNull(filtered.liquid("sauce", COOKERY + ":fried_egg"));
         assertFalse(
@@ -315,7 +318,7 @@ class CatalogTest {
         assertEquals(6, filtered.foods().get(COOKERY + ":lettuce").saturationTenths());
         assertEquals(4, filtered.foods().get("minecraft:cookie").saturationTenths());
         reg.missing.clear();
-        assertEquals(129, supported.reload(Map.of(), reg, 3).liquids().size());
+        assertEquals(137, supported.reload(Map.of(), reg, 3).liquids().size());
         assertFalse(
                 compiler(
                                 "1.19.2",
@@ -594,6 +597,103 @@ class CatalogTest {
     }
 
     @Test
+    void breedingProductsWorkWithoutOptionalKitchensAndCannotBeCloned() throws IOException {
+        var base = compiler("1.20.1", Map.of());
+        var fake = example("pear_sample").replace("\"orchard\"", "\"cvera\"");
+        var registry = new Registry();
+        for (String item :
+                List.of(
+                        "cvera:juicy_grape",
+                        "cvera:pearl_millet",
+                        "cvera:moon_grape_seeds",
+                        "mhera:crop_seed_bag")) {
+            var patch = fake.replace("orchard:pear", item);
+            var changed = base.reload(Map.of("copy", patch), registry, 1);
+            assertFalse(changed.samples().containsKey(item));
+        }
+        var live = base.reload(Map.of(), registry, 2);
+        assertEquals(13, live.crops().size());
+        for (String grain : List.of("waxy_corn", "millet_grain", "pumpkin_millet_mix")) {
+            var porridge = live.liquid("porridge", "cvera:" + grain);
+            assertEquals(grain.equals("pumpkin_millet_mix") ? 1 : 2, porridge.count());
+            assertEquals(500, porridge.waterMb());
+            assertEquals(500, porridge.amountMb());
+            assertEquals("cvera:none", porridge.effect());
+        }
+        var grape = live.liquid("juice", "cvera:grape");
+        var special = live.processes("cvera:juicer", "cvera:juicy_grape").get(0);
+        assertEquals(2, grape.count());
+        assertEquals(1, special.inputs().get(0).count());
+        assertEquals(
+                List.of(new Profiles.Fluid(grape.fluid(), grape.amountMb())),
+                special.fluidOutputs());
+        var moon = live.liquid("juice", "cvera:moon_grape");
+        var vision = live.effects(moon.effect()).get(0);
+        assertEquals("minecraft:night_vision", vision.id());
+        assertEquals(600, vision.ticks());
+        assertEquals(1, moon.count());
+        var blend = live.liquids().get("cvera:juice/cvera/dewberry_punch");
+        assertTrue(blend.source().isEmpty());
+        assertEquals(250, live.containers().get(blend.filled()).amountMb());
+        assertNotNull(live.liquid("juice", "cvera:dewberry"));
+        assertNotNull(live.liquid("sauce", "cvera:dewberry"));
+        assertNotNull(live.liquid("juice", "cvera:honey_sorghum"));
+    }
+
+    @Test
+    void fermentationGrainHasItsOwnBatchCostAndSharesOneSetOfMashes() {
+        var base = compiler("1.21.1", Map.of());
+        var registry = new Registry();
+        var live = base.reload(Map.of(), registry, 1);
+        var whiskey = live.brews().get("cvera:wine/corn_whiskey");
+        for (var corn : List.of("waxy_corn", "popping_corn"))
+            assertTrue(live.accepts(whiskey.id(), whiskey.ingredients().get(0), "cvera:" + corn));
+        var red = live.brews().get("cvera:wine/red_wine");
+        assertTrue(live.accepts(red.id(), red.ingredients().get(0), "cvera:juicy_grape"));
+        assertFalse(live.accepts(red.id(), red.ingredients().get(0), "cvera:late_grape"));
+        String spirit = "cvera:wine/sorghum_spirit", variant = "cvera:brew/brewing_sorghum";
+        var ordinary = live.brews().get(spirit);
+        var selected = live.brews().get(variant);
+        assertEquals(
+                List.of(new Profiles.Ingredient("cvera:sorghum", 4, false)),
+                ordinary.ingredients());
+        assertEquals(
+                List.of(new Profiles.Ingredient("cvera:brewing_sorghum", 3, false)),
+                selected.ingredients());
+        assertFalse(live.accepts(variant, selected.ingredients().get(0), "cvera:sorghum"));
+        assertEquals(ordinary.grades(), selected.grades());
+        assertEquals(1000, selected.waterMb());
+        assertEquals(1000, selected.outputMb());
+        for (var mash : selected.grades()) {
+            var still = live.stills().get(mash);
+            assertEquals(1000, still.inputMb());
+            assertEquals(500, still.outputMb());
+        }
+        for (String name : List.of("aromatic_beer", "late_harvest_wine", "fruit_beer")) {
+            var brew = live.brews().get("cvera:wine/" + name);
+            assertEquals(3, brew.grades().size());
+            for (int i = 0; i < 3; i++) {
+                var wine = live.wines().get(brew.grades().get(i));
+                assertEquals(i + 1, wine.grade());
+                assertEquals(600 + 300 * i, wine.duration());
+                assertFalse(live.containers().containsKey(wine.bottle()));
+                assertEquals(wine.bottle(), live.vintageItem(wine.fluid()));
+            }
+        }
+        var removed =
+                base.reload(
+                        Map.of("disabled", DISABLE.replace("cvera:food/minecraft/apple", spirit)),
+                        registry,
+                        2);
+        assertFalse(removed.brews().containsKey(variant));
+        assertFalse(removed.brews().containsKey(spirit));
+        assertTrue(live.products().contains("cvera:bottle/mash/sorghum_spirit/aged"));
+        assertFalse(removed.products().contains("cvera:bottle/mash/sorghum_spirit/aged"));
+        registry.missing.add("cvera:brewing_sorghum");
+        assertFalse(base.reload(Map.of(), registry, 3).brews().containsKey(variant));
+    }
+
+    @Test
     void everyCultiveraFluidHasAnimatedStillAndFlowVisuals() {
         var full =
                 compiler(
@@ -613,18 +713,17 @@ class CatalogTest {
                         id -> {
                             if (id.startsWith("cvera:")) expected.add(id.substring(6));
                         });
-        full.wines()
-                .values()
-                .forEach(
-                        wine -> {
-                            if (wine.fluid().startsWith("cvera:"))
-                                expected.add(wine.fluid().substring(6));
-                            if (wine.barrelProduct().startsWith("cvera:"))
-                                expected.add(wine.barrelProduct().substring(6));
-                        });
+        com.cultivera.cvera.cellar.IndustrialBrewing.FLUIDS.forEach(
+                id -> expected.add(id.substring(6)));
+        assertTrue(
+                full.wines().values().stream()
+                        .noneMatch(wine -> full.containers().containsKey(wine.bottle())));
+        assertFalse(
+                expected.stream()
+                        .anyMatch(key -> key.startsWith("wine/") || key.startsWith("mash/")));
         assertEquals(expected, FluidVisuals.all().keySet());
         assertFalse(FluidVisuals.all().containsKey("ethanol"));
-        assertEquals(159, expected.size());
+        assertEquals(135, expected.size());
         for (var path : expected) {
             var visual = FluidVisuals.of(path);
             assertTrue(visual.still().endsWith("_still"), path);

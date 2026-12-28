@@ -1,0 +1,35 @@
+{
+  "id": "honey_sorghum",
+  "category": "production",
+  "order": 16,
+  "title": "蜜秆粱",
+  "summary": "成熟的甜秆可以榨汁、熬糖浆。",
+  "icon": "cvera:honey_sorghum",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:honey_sorghum",
+    "cvera:honey_sorghum_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把两份甜秆放进§<link;cvera:juicer#overview;榨汁机>，不加水就能榨出 250 mB §<link;cvera:bottle_juice_cvera_honey_sorghum#overview;蜜秆粱甜汁>。攒到 500 mB 就能熬§<link;cvera:sorghum_syrup#overview;蜜秆粱糖浆>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留蜜糖香或焦糖香。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#grain;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
+        }
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@ class MachineKernelTest {
 
     @Test
     void everyLayoutHasOneInventoryAndNoOverlappingSlots() {
-        assertEquals(14, MachineLayout.all().size());
+        assertEquals(15, MachineLayout.all().size());
         for (var layout : MachineLayout.all().values()) {
             var slots = layout.slots();
             assertEquals(layout.kitchen(), layout.hasPresets());
@@ -73,7 +73,14 @@ class MachineKernelTest {
         assertFalse(chamber.options(Channel.ITEM).contains("battery"));
         assertFalse(chamber.options(Channel.ITEM).contains("upgrade"));
         var barrel = new FaceRoutes(MachineLayout.get("barrel"));
-        assertTrue(barrel.allows(Channel.FLUID, 5, "wine", false));
+        assertFalse(barrel.allows(Channel.FLUID, 5, "wine", false));
+        assertTrue(barrel.allows(Channel.ITEM, 1, "output", false));
+        assertTrue(barrel.allows(Channel.ITEM, 2, "bottle", true));
+        assertTrue(barrel.allows(Channel.ITEM, 3, "chip", true));
+        var brewing = new FaceRoutes(MachineLayout.get("industrial_brewer"));
+        assertTrue(brewing.allows(Channel.FLUID, 0, "booster", true));
+        assertTrue(brewing.allows(Channel.FLUID, 2, "water", true));
+        assertTrue(brewing.allows(Channel.FLUID, 3, "industrial_wine", false));
         assertFalse(barrel.set(Channel.POWER, 5, 1));
     }
 

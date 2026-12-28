@@ -7,14 +7,14 @@ ARTICLES = {
         (
             "先在野外找到野生作物或向村民换取种子，再从种葡萄、榨汁和酿酒开始上手农厨纪元。",
             "你可以去森林里找野生葡萄，或者直接向学徒级农民村民购买{grape_seeds}。把种子种在耕地上后，记得在旁边紧挨着立一格木栅栏，藤蔓才能继续往上长。成熟后右键采摘就能收果，根部会留在原地，不用重种就能等下一茬。",
-            "摘到的第一批{grape}建议先留一串，放进{organic_chamber}当样本来复制。凑够两串就可以放进{juicer}榨出{bottle/juice/cvera/grape|葡萄汁}，攒到四串则能在{barrel}里酿出一桶{bottle/wine/red_wine/young|标准红葡萄酒}。",
-            "其余四种作物也能在野外采到。河边和沼泽附近长着野生啤酒花，挖采就能拿到{hops_rhizome}，草甸和向日葵平原则分布着带{flax_seeds}的野生亚麻。平原上可以找到野生玉米来获取{corn_kernels}，热带草原上的{sorghum}采下来后不用再拆种子，直接就能种。",
+            "摘到的第一批{grape}建议先留一串，放进{organic_chamber}当样本来复制。凑够两串就可以放进{juicer}榨出{bottle/juice/cvera/grape|葡萄汁}，攒到四串后，配上一桶水和 4 个玻璃瓶，在{barrel}里酿出 4 瓶{bottle/wine/red_wine/young|标准红葡萄酒}。",
+            "还有四种作物能在野外采到。河边和沼泽附近长着野生啤酒花，挖采就能拿到{hops_rhizome}，草甸和向日葵平原则分布着带{flax_seeds}的野生亚麻。平原上可以找到野生玉米来获取{corn_kernels}，热带草原上的{sorghum}采下来后不用再拆种子，直接就能种。",
         ),
         (
             "Gather wild crops or trade with a farmer villager, then follow grapes from planting to juicing and brewing.",
             "Look for wild grapes in forests, or buy {grape_seeds} from an apprentice farmer villager. Plant them on farmland and place a wooden fence right next to the block so the vine can keep growing. Once it ripens, right-click to pick the fruit while leaving the roots in place for the next harvest.",
-            "Set one {grape} aside to use as a sample in the {organic_chamber}. Press two grapes in a {juicer} for {bottle/juice/cvera/grape|grape juice}, or save four to ferment a batch of {bottle/wine/red_wine/young|Standard Red Wine} in a {barrel}.",
-            "You can find the other four crops in the wild as well. Wild hops grow near rivers and swamps for {hops_rhizome|hops rhizomes}, while meadows and sunflower plains have wild flax for {flax_seeds}. Search plains for wild corn to get {corn_kernels}, and look in savannas for {sorghum}, which can be planted directly without turning it into separate seeds.",
+            "Set one {grape} aside to use as a sample in the {organic_chamber}. Press two grapes in a {juicer} for {bottle/juice/cvera/grape|grape juice}, or use four with a bucket of water and four glass bottles for {bottle/wine/red_wine/young|Standard Red Wine} in a {barrel}.",
+            "Four more crops grow in the wild. Wild hops grow near rivers and swamps for {hops_rhizome|hops rhizomes}, while meadows and sunflower plains have wild flax for {flax_seeds}. Search plains for wild corn to get {corn_kernels}, and look in savannas for {sorghum}, which can be planted directly without turning it into separate seeds.",
         ),
     ),
     "grape_seeds": (
@@ -33,12 +33,12 @@ ARTICLES = {
         (
             "成熟葡萄藤可以反复采摘，每次能收 2 到 3 串，既能直接吃，也能榨汁、制酱或酿酒。",
             "用{grape_seeds}种出藤蔓后，等成熟了右键采摘，每次会收获 2 到 3 串葡萄。采完后植株会退回第 4 阶段，不用重新播种，过一段时间还会再次结果。直接吃一串可以恢复 2 点饱食度和 1.2 点饱和度。",
-            "2 串葡萄可以放进{juicer}榨出 250 mB {bottle/juice/cvera/grape|葡萄汁}，或者在{food_processor}里打成{bottle/sauce/cvera/grape|葡萄酱}，葡萄酱还能用来制作{grape_roll_dough}。攒够 4 串葡萄并配上 1,000 mB 水送进{barrel}，就能酿出一批{bottle/wine/red_wine/young|红葡萄酒}。",
+            "2 串葡萄可以放进{juicer}榨出 250 mB {bottle/juice/cvera/grape|葡萄汁}，或者在{food_processor}里打成{bottle/sauce/cvera/grape|葡萄酱}，葡萄酱还能用来制作{grape_roll_dough}。攒够 4 串葡萄，配上 4 个玻璃瓶和 1,000 mB 水送进{barrel}，就能酿出一批{bottle/wine/red_wine/young|红葡萄酒}。",
         ),
         (
             "A ripe grape vine can be picked repeatedly for 2 to 3 grapes at a time, and the fruit works for eating, juicing, pureeing, or brewing.",
             "Grow a vine from {grape_seeds} and right-click it once ripe to pick 2 to 3 grapes. Picking drops the vine back to stage 4 so it can fruit again later. Eating a fresh grape restores 2 hunger and 1.2 saturation.",
-            "Two grapes press into 250 mB of {bottle/juice/cvera/grape|grape juice} in a {juicer}, or blend into {bottle/sauce/cvera/grape|grape purée} in a {food_processor} for making {grape_roll_dough}. Four grapes and 1,000 mB of water ferment into a batch of {bottle/wine/red_wine/young|red wine} in a {barrel}.",
+            "Two grapes press into 250 mB of {bottle/juice/cvera/grape|grape juice} in a {juicer}, or blend into {bottle/sauce/cvera/grape|grape purée} in a {food_processor} for making {grape_roll_dough}. Four grapes, 1,000 mB of water and four glass bottles make {bottle/wine/red_wine/young|red wine} in a {barrel}.",
         ),
     ),
     "hops_rhizome": (
@@ -57,12 +57,12 @@ ARTICLES = {
         (
             "酿造麦香啤酒的必备原料，每一批只需要 1 份。",
             "用{hops_rhizome}种出藤蔓后，成熟时右键能摘到 1 到 3 份啤酒花。采完后植株会退回第 4 阶段，等它再次成熟又能继续采收。",
-            "在{barrel}里放入 1 份啤酒花、3 份小麦和 1,000 mB 水，就能开始酿造。完成第一轮发酵后，就可以取出{bottle/wine/wheat_beer/young|标准品质的麦香啤酒}。",
+            "在{barrel}里放入 1 份啤酒花、3 份小麦、4 个玻璃瓶和 1,000 mB 水，就能开始酿造。完成第一轮发酵后，就可以取出{bottle/wine/wheat_beer/young|标准品质的麦香啤酒}。",
         ),
         (
             "The flavoring ingredient for wheat beer, with one portion covering a full batch.",
             "Grow a vine from a {hops_rhizome} and right-click it when ripe to harvest 1 to 3 hops. The vine drops back to stage 4 afterward and grows back on its own.",
-            "Seal 1 hops, 3 wheat, and 1,000 mB of water inside a {barrel}. After the first round of fermentation, you can draw out {bottle/wine/wheat_beer/young|Standard Wheat Beer}.",
+            "Seal one portion of hops, three wheat, four empty bottles and 1,000 mB of water inside a {barrel}. After the first round of fermentation, you can draw out {bottle/wine/wheat_beer/young|Standard Wheat Beer}.",
         ),
     ),
     "flax_seeds": (
@@ -121,24 +121,24 @@ ARTICLES = {
         (
             "既能直接啃、烤着吃或煮玉米粥，也能拿去拌肉饼馅和酿造玉米威士忌。",
             "种下{corn_kernels}并在成熟后收割就能拿到玉米。生吃 1 根恢复 2 点饱食度和 1.2 点饱和度，架在营火上烤成{roasted_corn}后管饱得多。",
-            "2 根玉米加 500 mB 水能在{porridge_cooker}里煮出两碗{bowl/corn_porridge|玉米粥}，1 根玉米还能和面团、牛肉酱一起拌出两份{corn_beef_patty_mix}。如果攒够 4 根，放进{barrel}发酵成酒醪，再经过{distiller}蒸馏，就能酿出{bottle/wine/corn_whiskey/young|玉米威士忌}。",
+            "2 根玉米加 500 mB 水能在{porridge_cooker}里煮出两碗{bowl/corn_porridge|玉米粥}，1 根玉米还能和面团、牛肉酱一起拌出两份{corn_beef_patty_mix}。如果攒够 4 根，配一桶水和 4 个空玻璃瓶放进{barrel}发酵成酒醪，再经过{distiller}蒸馏，就能酿出{bottle/wine/corn_whiskey/young|玉米威士忌}。",
         ),
         (
             "Eat corn raw, roast it over a campfire, cook porridge, mix patty filling, or ferment mash for whiskey.",
             "Grow corn from {corn_kernels}. Eating a fresh ear restores 2 hunger and 1.2 saturation, while roasting it over a campfire turns it into much more filling {roasted_corn}.",
-            "Two ears and 500 mB of water cook into two bowls of {bowl/corn_porridge|corn porridge} in a {porridge_cooker}, and one ear goes into a batch of two {corn_beef_patty_mix|corn beef patty mixes}. Four ears ferment into mash in a {barrel} so a {distiller} can turn it into {bottle/wine/corn_whiskey/young|Corn Whiskey}.",
+            "Two ears and 500 mB of water cook into two bowls of {bowl/corn_porridge|corn porridge} in a {porridge_cooker}, and one ear goes into a batch of two {corn_beef_patty_mix|corn beef patty mixes}. Four ears, four glass bottles and a bucket of water make mash in a {barrel} so a {distiller} can turn it into {bottle/wine/corn_whiskey/young|Corn Whiskey}.",
         ),
     ),
     "sorghum": (
         (
             "高粱不需要单独拆种子，采下来就能直接种，每株成熟后能收 3 到 5 粒。",
             "在热带草原可以找到野生高粱，也能向学徒级农民村民购买。高粱和玉米一样会长到两格高，种在耕地上时记得给正上方留出一格空位，收割后留 1 粒接着种就行。",
-            "在干磨模式的{food_processor}里可以把高粱磨成{sorghum_flour}，用 2 粒还能在{porridge_cooker}里煮出两碗{bowl/sorghum_porridge|高粱粥}。攒够 4 粒放进{barrel}发酵成酒醪，再经{distiller}蒸馏，就能得到{bottle/wine/sorghum_spirit/young|高粱烧}。",
+            "在干磨模式的{food_processor}里可以把高粱磨成{sorghum_flour}，用 2 粒还能在{porridge_cooker}里煮出两碗{bowl/sorghum_porridge|高粱粥}。攒够 4 粒，配一桶水和 4 个空玻璃瓶放进{barrel}发酵成酒醪，再经{distiller}蒸馏，就能得到{bottle/wine/sorghum_spirit/young|高粱烧}。",
         ),
         (
             "Plant sorghum directly without separate seeds; each mature stalk yields 3 to 5 grains.",
             "Gather wild sorghum in savannas or buy it from an apprentice farmer villager. Like corn, sorghum grows two blocks tall, so leave one empty block above the farmland and keep one grain after harvest to replant.",
-            "Mill sorghum in a {food_processor} to make {sorghum_flour}, or cook 2 grains in a {porridge_cooker} for two bowls of {bowl/sorghum_porridge|sorghum porridge}. Four grains ferment into mash in a {barrel}, which a {distiller} turns into {bottle/wine/sorghum_spirit/young|Sorghum Spirit}.",
+            "Mill sorghum in a {food_processor} to make {sorghum_flour}, or cook 2 grains in a {porridge_cooker} for two bowls of {bowl/sorghum_porridge|sorghum porridge}. Four grains, four glass bottles and a bucket of water make mash in a {barrel}, which a {distiller} turns into {bottle/wine/sorghum_spirit/young|Sorghum Spirit}.",
         ),
     ),
     "empty_can": (
@@ -401,62 +401,84 @@ MACHINES = {
     ),
     "porridge_cooker": (
         (
-            "把 2 份同种谷物和 500 mB 水煮成一锅 500 mB 的粥，正好够盛两碗。",
+            "每锅用 500 mB 水搭配谷物或粥料，煮出 500 mB 粥，正好够盛两碗。",
             "放入 2 份{corn}、{sorghum}或农夫乐事的大米，再通入 500 mB 水，就能煮出 500 mB 粥。拿空碗右键出液面可以每次盛出 250 mB，也可以直接用管道把粥送去灌装{meal_flask}。",
             "如果装了森罗厨房，它的大米也能用来煮粥，但同一锅里的两份大米必须来自同一个模组，不能混放。切到“蒸制”模式后，每批用 250 mB 水，成品从下方取出。",
         ),
         (
-            "Cooks two matching grains and 500 mB of water into 500 mB of porridge, enough for two bowls.",
+            "Cook grain or a prepared mix with 500 mB of water for 500 mB of porridge, enough for two bowls.",
             "Add 2 {corn}, {sorghum}, or Farmer's Delight rice along with 500 mB of water to cook 500 mB of porridge. Right-click the fluid outlet with an empty bowl to scoop out 250 mB, or pipe the porridge out to fill a {meal_flask}.",
             "Rice from Kaleidoscope Cookery also works, as long as both portions in the batch come from the same mod. Steam mode uses 250 mB of water per batch. Collect the result below the cooker.",
         ),
     ),
     "barrel": (
         (
-            "不耗电的木质发酵桶，每批用 1,000 mB 水酿酒，酿到设定的目标品质后自动开阀出液。",
-            "往酒桶里按配方精确放入原料和 1,000 mB 水就会自动密封发酵，比如 4 串{grape}配水能酿出 1,000 mB 红葡萄酒。每轮发酵耗时 6,000 刻（5 分钟），最多可以连续发酵三轮，品质依次升为标准、佳品和典藏，到达你设定的目标品质后酒桶会自动开阀。",
-            "同一批酒只要取走了一部分，桶里剩下的酒就会锁定在当前品质，不会再继续升级。想一次多酿几批可以改用{iron_barrel}，而高粱和玉米酿出的酒醪不能直接饮用，需要送进{distiller}继续蒸馏。",
+            "每批用 1,000 mB 水、4 个玻璃瓶和一份酒方的原料。达到目标品质后自动装瓶。",
+            "先选品质，再把 4 串{grape}、4 个玻璃瓶和一桶水放进酒桶。每轮耗时 6,000 刻（5 分钟），完成一、二、三轮分别得到标准、佳品、典藏品质的 4 瓶红葡萄酒。",
+            "想保留原料风味，直接封桶即可。可选放一片{toasted_oak_chips}等烘烤木片，第二轮起可多搭配一类食物，第三轮能与指定风味形成复合香型。也可以用一块冰代替木片，冷浸酒直接获得配餐效果，风味持续时间减半。",
+            "未满一轮时中止只退回空玻璃瓶，原料和水全部损失。满一轮后提前开阀，按已完成的最高品质装瓶。要一次酿几批，可以改用{iron_barrel}。",
+            "啤酒每瓶增加 1 点酒意，果酒和谷物酿造酒增加 2 点，烈酒增加 3 点。4 至 6 点为微醺。达到 7 点后暂时不能喝酒，移速降低 10%。最后一口酒后每 20 秒退 1 点，{bottle/juice/cvera/dewberry|青露果汁}和{bottle/juice/cvera/dewberry_punch|蜜露果饮}可加快消退。",
         ),
         (
-            "A power-free wooden barrel that ferments one batch with 1,000 mB of water and opens automatically at the target grade.",
-            "Load the exact ingredient amounts for a recipe along with 1,000 mB of water, such as 4 {grape|grapes} for 1,000 mB of red wine. Each fermentation round takes 6,000 ticks (5 minutes), progressing through Standard, Premium, and Reserve across three rounds. Once the batch reaches your chosen grade, the valve opens on its own.",
-            "Drawing any liquid locks the grade of whatever stays in the barrel so it will not age further. Use an {iron_barrel} when you want to ferment multiple batches together, and send grain mash from sorghum or corn to a {distiller} to turn it into spirits.",
+            "Each batch uses 1,000 mB of water and four empty glass bottles. The barrel bottles the result at the chosen grade.",
+            "Choose a grade, then add four {grape|grapes}, four glass bottles and one bucket of water. Each round takes 6,000 ticks (5 minutes). One, two or three rounds yield four bottles of Standard, Premium or Reserve red wine.",
+            "Leave the finish slot empty for the original flavor. A portion of toasted chips such as {toasted_oak_chips} adds food pairings from round two. Matching chips produce a special blend in round three. A block of ice instead grants the paired bonus right away but halves its duration.",
+            "Aborting before the first round ends returns only the empty bottles. After that, opening the valve early bottles the last completed grade. The {iron_barrel} can run several batches at once.",
+            "Beer adds 1 alcohol point, fruit and grain wines add 2, and spirits add 3. At 4–6 points you are tipsy. At 7 or more you move 10% slower and cannot drink alcohol. After the last drink, you lose 1 point every 20 seconds. {bottle/juice/cvera/dewberry} and {bottle/juice/cvera/dewberry_punch} speed up recovery.",
         ),
     ),
     "iron_barrel": (
         (
-            "比普通酒桶更快、容量更大的铁皮酒桶，每轮只需 4,500 刻（3 分 45 秒），一次最多同时酿 4 批同种酒。",
-            "使用前先在界面选好 1 到 4 批，再按对应倍数投入原料和水。比如一次酿 4 批红葡萄酒，就需要 16 串{grape}和 4,000 mB 水。多批酒会同步发酵，总耗时只取决于目标品质，不会因为批数增加而变慢。",
-            "和{barrel}一样，只要开始取出酒液，桶里剩余酒液的品质就会立刻锁定；想换别的配方酿造前，也必须先把上一批完全排空。",
+            "一次酿 1 至 4 批同种酒，每轮只需 4,500 刻（3 分 45 秒）。",
+            "先选批数与目标品质，再按批数备料。四批红葡萄酒需要 16 串{grape}、16 个玻璃瓶和 4,000 mB 水，可一并加入 4 份同种烘烤木片或 4 块冰。各批同时发酵。",
+            "开阀规则与{barrel}相同。未满一轮中止会损失原料和水，退回空瓶。提前取酒只能得到已完成的品质。",
         ),
         (
-            "Ferments one to four identical batches at once in 4,500 ticks (3 minutes 45 seconds) per round.",
-            "Choose a batch count from 1 to 4 before loading, then supply that multiple of the ingredients and water. Four batches of red wine take 16 {grape|grapes} and 4,000 mB of water. Because all batches ferment together, only your target grade changes the total wait time.",
-            "Just like a {barrel}, drawing any liquid locks the grade of the rest, and you need to drain the barrel completely before switching to another recipe.",
+            "Ferments one to four matching batches in parallel. Each round takes 4,500 ticks (3 minutes 45 seconds).",
+            "Set the batch count and grade first. Four batches of red wine require 16 {grape|grapes}, 16 empty glass bottles and 4,000 mB of water. Optionally add four portions of the same toasted chips or four blocks of ice.",
+            "As with the {barrel}, aborting during the first round forfeits the ingredients and water and returns the empty bottles. Opening early after that bottles the last completed grade.",
         ),
     ),
     "distiller": (
         (
-            "把 1,000 mB 酒醪或红葡萄酒蒸馏成 500 mB 同品质的烈酒。",
-            "高粱酒醪能蒸馏出高粱烧，玉米酒醪能蒸馏出玉米威士忌，红葡萄酒则能进一步蒸馏成葡萄白兰地。烈酒会直接继承原液的品质，所以想做{bottle/wine/brandy/reserve}，得先在{barrel}里把红葡萄酒陈化到典藏品质再送进来。",
-            "每蒸馏一批产出 500 mB 烈酒，正好够灌装 2 瓶。如果想把酒提炼成燃料乙醇，可以把酿好或蒸馏好的酒送进{rectifier}。",
+            "蒸馏 4 瓶同品质、同风味、同工艺的酒醪或原酒，得到 2 瓶烈酒和 2 个空玻璃瓶。",
+            "高粱酒醪可蒸成高粱烧，玉米酒醪可蒸成玉米威士忌。红葡萄酒、蜜秆甜酒和珍珠粟酒则分别蒸成葡萄白兰地、蜜秆朗姆酒和珍珠粟烧。",
+            "蒸馏保留原酒的品质、风味和桶香。要做{bottle/wine/brandy/reserve}，先在{barrel}中把红葡萄酒陈酿到典藏。蒸馏机只收瓶装原料，工业酒液要送进{rectifier}。",
         ),
         (
-            "Distills 1,000 mB of grain mash or red wine into 500 mB of spirits at the same grade.",
-            "Sorghum mash distills into sorghum spirit, corn mash into corn whiskey, and red wine into brandy. Spirits inherit the grade of the input, so to make {bottle/wine/brandy/reserve}, age red wine to Reserve in a {barrel} before distilling it.",
-            "Each batch yields 500 mB, enough for two bottles. To turn finished wine or spirits into fuel ethanol, feed them into a {rectifier}.",
+            "Distills four bottles of the same grade, flavor and finish into two bottles of spirits and two empty glass bottles.",
+            "Sorghum and corn mash yield sorghum spirit and corn whiskey. Red wine makes brandy, sweet sorghum wine makes rum, and pearl millet wine makes pearl millet spirit.",
+            "Distillation preserves grade, flavor and finish. For {bottle/wine/brandy/reserve}, age red wine to Reserve in a {barrel} first. The distiller takes bottles only. Send industrial brews to a {rectifier}.",
+        ),
+    ),
+    "industrial_brewer": (
+        (
+            "把农作物和水酿成工业果酒、工业谷物酒或工业糖蜜酒。可用管道把原酒送至精馏机。",
+            "每批耗水 1,000 mB，基础耗时 320 刻（16 秒），共消耗 2,560 FE。4 个苹果或 6 颗甜浆果可酿 750 mB 工业果酒。4 串{grape}或 3 串{juicy_grape}可酿 1,000 mB。",
+            "8 份小麦、4 根{corn}或 4 份大米各可酿 750 mB 工业谷物酒。4 份{millet_grain}、4 粒{sorghum}或 3 粒{brewing_sorghum}各可酿 1,000 mB。",
+            "8 份糖可酿 500 mB 工业糖蜜酒。8 份{honey_sorghum}或 1 份{sorghum_syrup}可酿 1,000 mB。",
+            "安装环保纪元后，开工时有 50 mB 培养液可使本批增产 20%，不足时照常生产。开工后补充的培养液从下一批生效。",
+        ),
+        (
+            "Brews industrial fruit, grain or molasses wine from crops and water. Pipe the product to a rectifier.",
+            "Each batch uses 1,000 mB of water and 2,560 FE over 320 ticks (16 seconds). Four apples or six sweet berries yield 750 mB of fruit wine. Four {grape|grapes} or three {juicy_grape|juicy grapes} yield 1,000 mB.",
+            "Eight wheat, four ears of {corn}, or four rice yield 750 mB of grain wine. Four portions of {millet_grain}, four {sorghum}, or three {brewing_sorghum} yield 1,000 mB.",
+            "Eight sugar yield 500 mB of molasses wine. Eight {honey_sorghum} or one {sorghum_syrup} yield 1,000 mB.",
+            "With Ecolera, 50 mB of culture medium at the start raises yield by 20%. Otherwise the batch runs at normal yield. Medium supplied mid-cycle applies to the next batch.",
         ),
     ),
     "rectifier": (
         (
-            "从酿好的酒里提炼乙醇，每批处理 250 mB，产出量只看酒种不看品质。",
-            "不同的酒能提炼出的乙醇量各不相同，比如每 250 mB 红葡萄酒能提炼 40 mB 乙醇，高粱烧则能提炼 100 mB。不论标准还是典藏，同种酒的乙醇产量都一样，提高品质只会延长喝下去的增益时间，所以打算做燃料的酒酿完第一轮就行。高粱和玉米酿出的酒醪不能直接精馏，要先经过{distiller}。",
-            "储罐里每积攒 1,000 mB {mhera:ethanol}，就能装满 1 个通用流体单元或 1 只铁桶。把这 1,000 mB 乙醇送进{mhera:semifluid_generator}烧完，可发出 96,000 FE。",
+            "把工业酒精馏成乙醇，或先提浓为工业烈酒以提高每批乙醇产量。",
+            "接入{industrial_brewer}的出液管。精馏模式每 80 刻处理 250 mB 工业果酒、工业谷物酒或工业糖蜜酒，依次产出 40、60 或 80 mB {mhera:ethanol}。",
+            "提浓模式每 480 刻处理 1,000 mB 原酒，三类原酒依次得到 250、375 或 500 mB 工业烈酒。切回精馏模式，每 125 mB 工业烈酒可得 100 mB 乙醇。提浓能多回收四分之一乙醇，但需要更多加工时间和电力。",
+            "用乙醇发电时可直接精馏。将 1,000 mB 乙醇送进{mhera:semifluid_generator}烧完，共能发出 96,000 FE。",
         ),
         (
-            "Refines finished wine or spirits into ethanol in 250 mB batches, with yield set by the drink type.",
-            "Ethanol yield depends on the drink. For example, red wine yields 40 mB per 250 mB, while sorghum spirit yields 100 mB. Standard and Reserve bottles of the same drink give the exact same amount of ethanol because aging only extends the drinking buff, so there is no need to age fuel batches past the first round. Grain mash cannot go straight in and has to pass through a {distiller} first.",
-            "Every 1,000 mB of {mhera:ethanol} collected in the tank fills a Universal Fluid Cell or a bucket. Burning that ethanol in a {mhera:semifluid_generator} produces 96,000 FE.",
+            "Extracts ethanol from industrial brews. Concentrating first recovers more ethanol from the same crops.",
+            "Connect the output of an {industrial_brewer}. Every 80 ticks, 250 mB of industrial fruit, grain or molasses wine yield 40, 60 or 80 mB of {mhera:ethanol}, respectively.",
+            "Concentrate mode takes 480 ticks per 1,000 mB of the same three brews, yielding 250, 375 or 500 mB of industrial spirit. Switch to Rectify to recover 100 mB of ethanol per 125 mB of spirit. Concentration yields 25% more ethanol at a higher processing cost.",
+            "Use direct rectification for power. A {mhera:semifluid_generator} produces 96,000 FE from 1,000 mB of ethanol.",
         ),
     ),
 }

@@ -1,0 +1,30 @@
+{
+  "id": "brewing_sorghum",
+  "category": "kitchen",
+  "order": 318,
+  "title": "Brewing Sorghum",
+  "summary": "A brewing line that needs only three grains per batch of mash.",
+  "icon": "cvera:brewing_sorghum",
+  "tags": [
+    "Ingredients and meals"
+  ],
+  "item_bindings": [
+    "cvera:brewing_sorghum"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Preparation",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use three grains with four glass bottles and 1,000 mB of water in a §<link;cvera:barrel#overview;Barrel> for as much mash as four ordinary §<link;cvera:sorghum#overview;Sorghum>. Keep the grain types separate. Age the mash and run it through a §<link;cvera:distiller#overview;Distiller> for §<link;cvera:bottle_wine_sorghum_spirit_young#overview;sorghum spirit>."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;Selecting this form> · §<link;cvera:field_harvest#overview;Harvest timing>"
+        }
+      ]
+    }
+  ]
+}

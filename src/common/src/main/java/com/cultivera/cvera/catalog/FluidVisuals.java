@@ -31,11 +31,7 @@ public final class FluidVisuals {
         String style =
                 path.startsWith("sauce/")
                         ? "sauce"
-                        : path.startsWith("porridge/")
-                                ? "porridge"
-                                : path.startsWith("wine/")
-                                        ? "wine"
-                                        : path.startsWith("mash/") ? "mash" : "juice";
+                        : path.startsWith("porridge/") ? "porridge" : "juice";
         return appearance(style, 0xFFFFFFFF);
     }
 

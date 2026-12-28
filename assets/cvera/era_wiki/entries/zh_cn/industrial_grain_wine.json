@@ -1,0 +1,103 @@
+{
+  "id": "industrial_grain_wine",
+  "category": "cellar_guides",
+  "order": 1010,
+  "title": "工业谷物酒",
+  "summary": "供精馏使用的原酒。每 1,000 mB 直接精馏可得 240 mB 乙醇，先提浓再精馏可得 300 mB。",
+  "icon": "cvera:brewing_sorghum",
+  "tags": [
+    "酿造指南",
+    "工业原酒",
+    "工业谷物酒",
+    "industrial_grain_wine",
+    "小麦",
+    "玉米",
+    "大米（农夫乐事）",
+    "大米（森罗厨房）",
+    "脱粒粟米",
+    "高粱",
+    "酿造高粱"
+  ],
+  "item_bindings": [
+    "cvera:industrial_grain_wine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "每批任选一行原料",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把原料和 1,000 mB 水送入§<link;cvera:industrial_brewer#overview;工业酿酒机>。安装环保纪元后，开工时有 50 mB 培养液就能增产 20%。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "原料",
+            "普通产量",
+            "加培养液"
+          ],
+          "rows": [
+            [
+              "小麦 × 8",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "玉米 × 4",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "大米（农夫乐事） × 4",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "大米（森罗厨房） × 4",
+              "750 mB",
+              "900 mB"
+            ],
+            [
+              "脱粒粟米 × 4",
+              "1,000 mB",
+              "1,200 mB"
+            ],
+            [
+              "高粱 × 4",
+              "1,000 mB",
+              "1,200 mB"
+            ],
+            [
+              "酿造高粱 × 3",
+              "1,000 mB",
+              "1,200 mB"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:corn#overview;玉米> · §<link;cvera:millet_grain#overview;脱粒粟米> · §<link;cvera:sorghum#overview;高粱> · §<link;cvera:brewing_sorghum#overview;酿造高粱>"
+        }
+      ]
+    },
+    {
+      "id": "rectify",
+      "title": "怎样精馏",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将§<link;cvera:rectifier#overview;精馏机>设为精馏。每 80 刻消耗 250 mB 原酒，产出 60 mB §<link;mhera:ethanol#overview;乙醇>。不足一次的余液会留在槽里。"
+        },
+        {
+          "type": "paragraph",
+          "text": "若想多收乙醇，先切到提浓。每 480 刻消耗 1,000 mB 原酒，得到 375 mB §<link;cvera:industrial_spirit#overview;工业烈酒>。再把工业烈酒送入精馏模式的机器。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;工业酿酒与发电>"
+        }
+      ]
+    }
+  ]
+}

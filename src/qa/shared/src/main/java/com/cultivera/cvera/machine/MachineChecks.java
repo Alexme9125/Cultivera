@@ -350,35 +350,45 @@ public final class MachineChecks {
     private void cellar() {
         place("barrel");
         put(0, GRAPE, 4);
+        put(3, "minecraft:glass_bottle", 4);
+        put(4, "cvera:toasted_oak_chips", 1);
         node.fill(0, WATER, 1000, false);
         node.mode = 2;
         tick(6000);
         check(
-                node.item(0).isEmpty() && node.batch.grade() == 1 && !node.canDrain(1, false),
+                node.item(0).isEmpty()
+                        && node.batch.grade() == 1
+                        && node.item(5).isEmpty()
+                        && node.amount(0) == 0
+                        && node.tanks.length == 1,
                 "sealed wine");
-        String first = node.fluid(1);
         tick(5999);
         reload();
         tick(1);
-        check(
-                node.batch.grade() == 2 && !node.fluid(1).equals(first) && node.amount(1) == 1000,
-                "second vintage");
+        check(node.batch.grade() == 2 && node.item(5).isEmpty(), "second vintage");
         var carried = new ItemStack(Machines.block("barrel"));
         node.writeCarry(carried);
         place("barrel");
         node.restoreCarry(carried);
-        tick(6000);
+        tick(5999);
+        node.inventory.setItem(5, new ItemStack(Items.STONE, 64));
+        tick(4);
         check(
-                node.batch.grade() == 3 && node.amount(1) == 1000 && node.canDrain(1, false),
+                node.batch.busy() && node.batch.grade() == 3 && node.item(5).is(Items.STONE),
+                "discarded blocked bottles");
+        reload();
+        node.inventory.setItem(5, ItemStack.EMPTY);
+        tick(2);
+        var result = node.extract(5, 64, false);
+        check(
+                !node.batch.busy()
+                        && result.getCount() == 4
+                        && result.is(
+                                WorkshopPlatform.itemStack("cvera:bottle/wine/red_wine/reserve", 1)
+                                        .getItem())
+                        && com.cultivera.cvera.cellar.WineData.wood(result).equals("oak"),
                 "third vintage after placement");
-        node.drain(1, 250, false);
         tick(1);
-        check(
-                node.batch.opened()
-                        && node.amount(1) == 750
-                        && node.fill(0, WATER, 1000, false) == 0,
-                "fixed grade");
-        node.drain(1, 750, false);
-        check(!node.batch.busy(), "barrel cleared");
+        check(node.item(5).isEmpty() && !node.batch.busy(), "barrel cleared");
     }
 }

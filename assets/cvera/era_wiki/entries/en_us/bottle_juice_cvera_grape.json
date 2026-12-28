@@ -44,6 +44,10 @@
       "blocks": [
         {
           "type": "paragraph",
+          "text": "One bunch of §<link;cvera:juicy_grape#overview;Juicy Grapes> gives the same amount of juice."
+        },
+        {
+          "type": "paragraph",
           "text": "The same ingredient can also be turned into §<link;cvera:can_cvera_grape#overview;Canned Grape> and §<link;cvera:bottle_sauce_cvera_grape#overview;Grape Purée>."
         }
       ]

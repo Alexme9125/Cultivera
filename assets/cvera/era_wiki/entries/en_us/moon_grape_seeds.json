@@ -1,0 +1,30 @@
+{
+  "id": "moon_grape_seeds",
+  "category": "production",
+  "order": 29,
+  "title": "Moon Grape Seeds",
+  "summary": "Seeds of a bred variety. Wild crops never drop these.",
+  "icon": "cvera:moon_grape_seeds",
+  "tags": [
+    "Growing and harvesting"
+  ],
+  "item_bindings": [
+    "cvera:moon_grape_seeds"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Growing and harvesting",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "To breed §<link;cvera:moon_grape#overview;Moon Grape>, first use a §<link;cvera:pollination_brush#overview;Pollination Brush> on a mother plant in the field. Select a stable line on crop sticks and keep its seed bags to replant on farmland."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#light;Show parents and site> · §<link;cvera:field_seed_farm#overview;Seed production>"
+        }
+      ]
+    }
+  ]
+}

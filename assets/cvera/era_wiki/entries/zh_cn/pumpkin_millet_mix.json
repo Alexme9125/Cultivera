@@ -1,0 +1,37 @@
+{
+  "id": "pumpkin_millet_mix",
+  "category": "kitchen",
+  "order": 320,
+  "title": "南瓜粟米粥料",
+  "summary": "南瓜和粟米配成的粥料，一锅用一份。",
+  "icon": "cvera:pumpkin_millet_mix",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:pumpkin_millet_mix"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在§<link;cvera:porridge_cooker#overview;电粥锅>中放入一份粥料，通入 500 mB 水，可煮出两碗§<link;cvera:bowl_pumpkin_millet_porridge#overview;碗装南瓜粟米粥>。"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:pumpkin_millet_mix",
+          "title": "南瓜粟米粥料"
+        }
+      ]
+    }
+  ]
+}

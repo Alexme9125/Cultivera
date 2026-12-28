@@ -6,9 +6,9 @@
 
 `MachineProcess.Spec` 的 `supply` 取值为 `DIRECT`（设备自己用电）、`BASE`（厨房供电底座）、`APPLIANCE`（从下方底座取电）和 `PASSIVE`（无电）。只有前两类暴露外部 FE 输入，且底座顶面不接线。
 
-同端 3.9.9 副本迁移时，方块实体的 `cvera` 和携带机器的 `cvera_machine` 使用相同映射。版本 1 的 `energy` 为双精度 EU，版本 2 改为长整型 `fe`。`draw` 和 `reserve` 从整型改为长整型，`signature.power` 仍用整型。这四项分别乘 4，保留未满 1 FE 的账目。保留 `paid`、`ticks`、`signature.ticks`、物料和酒品品质。未转换的旧记录保持隔离。
+新版酿酒系统与旧存档不兼容。以前的能量迁移不覆盖酒类、酒桶和蒸馏设备的变更。
 
-依赖农夫乐事的档案在 `requires` 中声明 `farmersdelight`。同时使用不同模组的原料时应逐一列出。化学反应池配方在 `required_mods` 中声明依赖。仅为玉米粥和高粱粥附加的舒适效果在农夫乐事缺席时跳过，两种粥仍可制作。
+依赖农夫乐事的档案在 `requires` 中声明 `farmersdelight`。同时使用不同模组的原料时应逐一列出。化学反应池配方在 `required_mods` 中声明依赖。未安装农夫乐事时，玉米粥、高粱粥、糯玉米粥、珍珠粟粥和南瓜粟米粥仍可制作，食用时跳过舒适效果。
 
 ## 调整一条配方
 
@@ -25,6 +25,18 @@
 撤回这个文件并重载，内置条目会重新生效。需要只关一道工序时，从构建生成的 `cvera/catalog.json` 中取对应的完整档案，去掉目标工序后覆盖。物品和流体注册在游戏启动时冻结，新增 ID 需要由附属自身完成注册并重启两端。
 
 [字段规范](../src/datagen/profile.schema.json)和[九种示例](../src/test/fixtures/addon/)分别覆盖作物、培育样本、食品、酒品、增效液、粥、蒸馏、包装和通用加工。示例中的 `orchard` 为假想附属，默认安装不会注册梨子等示例内容。提供状态效果或酒品增益时还要在代码里登记可信处理器。
+
+## 育种、样本和加工
+
+田间档案见 [fields.json](../src/datagen/parts/04/fields.json)，作物架定义在 [mhera_crops/species](../src/common/src/main/resources/data/cvera/mhera_crops/species/)。两个目录中的 13 种作物按完整物品与方块 ID 匹配。农厨纪元的亚麻 `cvera:flax` 收获亚麻茎，机电纪元的亚麻 `mhera:flax` 收获线。可以在作物架上采集后者的花粉，给田里的前者授粉。
+
+- [samples.csv](../src/datagen/catalog/samples.csv) 决定有机培育仓可复制的内置普通样本。农厨纪元只提供五种野生作物的普通种源和收获物。高粱种源与收获物共用同一 ID，共有九个样本 ID。为杂交种子、专用品系食材或 `mhera:crop_seed_bag` 添加样本档案不会使它们可复制。
+- 多汁葡萄使用[独立榨汁档案](../src/datagen/parts/05/juicy_grape.json)。每串产出 250 mB 普通葡萄汁，沿用现有灌装配方。粉用高粱按精确 ID 匹配，料理机干磨一份得到两份高粱粉。
+- [粥料表](../src/datagen/catalog/porridge.csv)中的 `count` 表示每锅用量。普通谷物、糯玉米和脱粒粟米用两份，南瓜粟米粥料只用一份。每锅另需 500 mB 水，产出 500 mB 粥。
+- 每桶高粱酒醪可用四份普通高粱或三份酿造高粱，均需 1,000 mB 水和 4 个玻璃瓶。两种输入各有酿造键，输出共用三个陈酿等级及同一组蒸馏配方。关闭 `cvera:wine/sorghum_spirit` 会同时关闭两个入口。晚收葡萄酒、芳香啤酒和果香啤酒使用[酒品表](../src/datagen/catalog/drinks.csv)中的独立配方。 酒品等级字段 `fluid`、`input` 和 `output` 在酒方中只用作等级索引。实际产物由 `bottle` 指定，不能用等级索引注册酒液或装罐配方。
+- [蜜秆粱糖浆](../src/datagen/chemical_reaction/sorghum_syrup.json)和[蜜露果饮](../src/datagen/chemical_reaction/dewberry_punch.json)在化学反应池加工。500 mB 甜汁熬出一份糖浆，一份糖浆与 250 mB 青露果汁调成 250 mB 果饮。果饮只登记灌装和营养，榨汁机没有空输入配方。
+
+每批工业果酒消耗 4 串普通葡萄与 1,000 mB 水。酿造耗电 2,560 FE，精馏耗电 5,120 FE。160 mB 乙醇发电 15,360 FE，净余 7,680 FE。用有机培育仓生产 4 串葡萄另需 76,800 FE。这里未计输送费用。
 
 ## 标签与数量
 
@@ -91,6 +103,6 @@ public final class OrchardExtension implements CultiveraExtensionProvider {
 
 ## 修改内置内容
 
-游戏的基础配方与物品参数在 [catalog](../src/datagen/catalog/)，装配符号、效果、液槽和菜单布局在 [src/datagen](../src/datagen/)。食品的罐头准入由 `canning` 控制，`has_effect` 与效果表逐一核对。新增酒方需要检查精馏产能与培育成本。运行 `./gradlew checkCatalog` 可核对这些约束。
+游戏的基础配方与物品参数在 [catalog](../src/datagen/catalog/)，装配符号、效果、液槽和菜单布局在 [src/datagen](../src/datagen/)。食品的罐头准入由 `canning` 控制，`has_effect` 与效果表逐一核对。新增工业酒配方需要检查精馏产能与培育成本。运行 `./gradlew checkCatalog` 可核对这些约束。
 
 内置扩展档案放在 `src/datagen/parts/<模块>/*.json`。同目录的 `services.json` 按接口全名映射到实现类列表。由 [生成器](../tools/generate_catalog.py) 和 Gradle 统一合并，开发态的测试提供者只在 `-Pcvera.qa=true` 时并入。重复资源根下的同名服务文件可能被加载器遮蔽。

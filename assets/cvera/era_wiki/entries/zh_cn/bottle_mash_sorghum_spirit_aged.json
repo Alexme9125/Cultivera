@@ -1,0 +1,34 @@
+{
+  "id": "bottle_mash_sorghum_spirit_aged",
+  "category": "wine",
+  "order": 818,
+  "title": "瓶装高粱酒醪（佳品）",
+  "summary": "不可直接饮用，四瓶酒醪可蒸馏成两瓶烈酒。",
+  "icon": "cvera:bottle/mash/sorghum_spirit/aged",
+  "tags": [
+    "酿造酒与烈酒"
+  ],
+  "item_bindings": [
+    "cvera:bottle/mash/sorghum_spirit/aged"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "酿造与蒸馏",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "每批需要4 粒§<link;cvera:sorghum#overview;高粱>、4 个空玻璃瓶和 1,000 mB 水。目标品质选“佳品”，共酿 2 轮。用§<link;cvera:barrel#overview;酒桶>需要 12,000 刻（10 分钟），用§<link;cvera:iron_barrel#overview;铁皮酒桶>需要 9,000 刻（7 分 30 秒）。"
+        },
+        {
+          "type": "paragraph",
+          "text": "取出 4 瓶同品质、同风味和工艺的酒醪，用§<link;cvera:distiller#overview;蒸馏机>制成 2 瓶§<link;cvera:bottle_wine_sorghum_spirit_aged#overview;高粱烧（佳品）>并收回 2 个空瓶。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_barrels#overview;封桶与蒸馏> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    }
+  ]
+}

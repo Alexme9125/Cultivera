@@ -137,14 +137,16 @@ public final class CultiveraEmi implements EmiPlugin {
                         .appendTooltip(Component.translatable("viewer.cvera.manual_fluid"));
                 n++;
             }
-            widgets.addFillingArrow(83, 5, Math.max(500, Math.min(6000, page.ticks() * 50)));
+            widgets.addFillingArrow(
+                    PageGeometry.arrowX(page), 5, Math.max(500, Math.min(6000, page.ticks() * 50)));
+            int x = PageGeometry.outputX(page);
             n = 0;
             for (var part : page.outputs()) {
-                widgets.addSlot(outputs.get(n), 114 + n * 19, 4).recipeContext(this);
+                widgets.addSlot(outputs.get(n), x + n * 19, 4).recipeContext(this);
                 n++;
             }
             for (var f : page.fills()) {
-                widgets.addTank(outputs.get(n), 114 + n * 19, 4, 18, 18, f.amountMb())
+                widgets.addTank(outputs.get(n), x + n * 19, 4, 18, 18, f.amountMb())
                         .recipeContext(this);
                 n++;
             }

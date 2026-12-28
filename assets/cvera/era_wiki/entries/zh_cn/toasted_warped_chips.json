@@ -1,0 +1,42 @@
+{
+  "id": "toasted_warped_chips",
+  "category": "materials",
+  "order": 224,
+  "title": "烘烤诡异菌柄片",
+  "summary": "佳品及以上的酒带有幽木香，还可搭配菌菇和发光浆果和紫颂果。",
+  "icon": "cvera:toasted_warped_chips",
+  "tags": [
+    "材料与容器",
+    "幽木香",
+    "幽夜沉香"
+  ],
+  "item_bindings": [
+    "cvera:toasted_warped_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "桶香与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在熔炉或烟熏炉里烘烤§<link;cvera:warped_chips#overview;诡异菌柄片>。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_warped;幽木香> · §<link;cvera:brewing_casks#overview;桶香与复合香型> · §<link;cvera:brewing_flavors#overview;选育风味>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "典藏组合",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:moon_grape#overview;月露葡萄>的幽香可形成幽夜沉香。酒中夜视生效时潜行速度提高 25%。"
+        }
+      ]
+    }
+  ]
+}

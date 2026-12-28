@@ -1,0 +1,56 @@
+{
+  "id": "industrial_spirit",
+  "category": "cellar_guides",
+  "order": 1012,
+  "title": "Industrial Spirit",
+  "summary": "Concentrated industrial brew. Rectify it into ethanol. It cannot be concentrated again or bottled for drinking.",
+  "icon": "cvera:rectifier",
+  "tags": [
+    "Brewing guides",
+    "Concentrate",
+    "Rectify",
+    "Ethanol",
+    "industrial_spirit"
+  ],
+  "item_bindings": [
+    "cvera:industrial_spirit"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Concentrate mode",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Set a §<link;cvera:rectifier#overview;Rectifier> to Concentrate for any of the three brews. For two machines in series, concentrate in the first and rectify in the second."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:industrial_fruit_wine#overview;Industrial Fruit Wine> · 1,000 mB → 250 mB"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:industrial_grain_wine#overview;Industrial Grain Wine> · 1,000 mB → 375 mB"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:industrial_molasses_wine#overview;Industrial Molasses Wine> · 1,000 mB → 500 mB"
+        }
+      ]
+    },
+    {
+      "id": "ethanol",
+      "title": "Rectify mode",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each 125 mB of concentrate yields 100 mB of §<link;mhera:ethanol#overview;Ethanol> in 80 ticks at a cost of 1,280 FE. Concentration adds 25% more ethanol and costs additional power."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_industrial#overview;Industrial brewing and power>"
+        }
+      ]
+    }
+  ]
+}

@@ -68,6 +68,11 @@ public final class Meals {
         }
     }
 
+    /** Record the ingredient of a completed portion, including servings from the meal flask. */
+    public static void finished(Player player, String id) {
+        WineSession.meal(player, id);
+    }
+
     /** Sends saturation even when no integral hunger point changed. */
     public static void sync(Player player) {
         if (player instanceof ServerPlayer sp && sp.connection != null)

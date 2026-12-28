@@ -9,7 +9,8 @@
     "Growing and harvesting"
   ],
   "item_bindings": [
-    "cvera:hops_rhizome"
+    "cvera:hops_rhizome",
+    "cvera:wild_hops"
   ],
   "sections": [
     {
@@ -23,6 +24,10 @@
         {
           "type": "paragraph",
           "text": "Right-click the mature vine to pick §<link;cvera:hops#overview;Hops> repeatedly. Break the root block if you want to recover the rhizome and replant it elsewhere."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;Pollination> · §<link;cvera:field_seed_farm#overview;Seed production>"
         }
       ]
     }

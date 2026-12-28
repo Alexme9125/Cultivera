@@ -9,7 +9,8 @@
     "种植与收获"
   ],
   "item_bindings": [
-    "cvera:grape"
+    "cvera:grape",
+    "cvera:grape_crop"
   ],
   "sections": [
     {
@@ -22,7 +23,19 @@
         },
         {
           "type": "paragraph",
-          "text": "2 串葡萄可以放进§<link;cvera:juicer#overview;榨汁机>榨出 250 mB §<link;cvera:bottle_juice_cvera_grape#overview;葡萄汁>，或者在§<link;cvera:food_processor#overview;料理机>里打成§<link;cvera:bottle_sauce_cvera_grape#overview;葡萄酱>，葡萄酱还能用来制作§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。攒够 4 串葡萄并配上 1,000 mB 水送进§<link;cvera:barrel#overview;酒桶>，就能酿出一批§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒>。"
+          "text": "2 串葡萄可以放进§<link;cvera:juicer#overview;榨汁机>榨出 250 mB §<link;cvera:bottle_juice_cvera_grape#overview;葡萄汁>，或者在§<link;cvera:food_processor#overview;料理机>里打成§<link;cvera:bottle_sauce_cvera_grape#overview;葡萄酱>，葡萄酱还能用来制作§<link;cvera:grape_roll_dough#overview;葡萄面包卷生坯>。攒够 4 串葡萄，配上 4 个玻璃瓶和 1,000 mB 水送进§<link;cvera:barrel#overview;酒桶>，就能酿出一批§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "选育多汁品系可收获§<link;cvera:juicy_grape#overview;多汁葡萄>。耐挂品系可以留在藤上，等晚收标记出现再摘取§<link;cvera:late_grape#overview;晚收葡萄>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留花香或蜜甜。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;采粉与授粉> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
         }
       ]
     }

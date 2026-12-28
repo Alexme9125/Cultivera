@@ -1,11 +1,15 @@
-"""Generate item-bound Wikiera articles from the live catalog and localized item names."""
+"""Generate bilingual Wikiera guides, block bindings and item pages from the live catalog."""
 
 import json
 import re
 from collections import defaultdict
 
-from catalog_data import SOURCE, GRADES, read, food_products, wine_grades, unique
+from catalog_data import CHIPS, SOURCE, GRADES, INDUSTRIAL_FLUIDS, read, food_products, wine_grades, unique
 from wiki_articles import ARTICLES, MACHINES
+import breeding_book
+import field_wiki
+import industrial_wiki
+import wine_lang
 
 ASSETS = SOURCE.parents[1] / "assets/cvera"
 LANGS = ("zh_cn", "en_us")
@@ -19,7 +23,10 @@ CATEGORIES = {
     "sauce": ("酱料", "Purées", "bottle/sauce/minecraft/apple"),
     "porridge": ("粥", "Porridge", "bowl/corn_porridge"),
     "wine": ("酿造酒与烈酒", "Wines and spirits", "bottle/wine/red_wine/young"),
+    "field_guides": ("田间杂交与选育", "Field breeding", "pollination_brush"),
+    "cellar_guides": ("酿造指南", "Brewing guides", "barrel"),
 }
+GUIDES = {"field_guides", "cellar_guides"}
 MATERIALS = {
     "empty_can",
     "flax_fiber",
@@ -27,7 +34,17 @@ MATERIALS = {
     "meal_flask",
 }
 CRAFT = {"grape_seeds", "corn_kernels", "flax_fiber", "linen_strap", "meal_flask"}
+CRAFT.update({"pollination_brush", "silk_brush", "seed_tape", "millet_grain", "pumpkin_millet_mix", "waxy_batter"})
 MACHINERA = {
+    "crop_breeding": ("作物架育种", "Crop stick breeding"),
+    "crop_stick": ("作物架", "Crop Stick"),
+    "crop_seed_bag": ("种子袋", "Seed Bag"),
+    "cropnalyzer": ("作物分析器", "Cropnalyzer"),
+    "crop_flax": ("机电纪元的亚麻", "Machinera flax"),
+    "crop_shining": ("闪光作物", "Shining Crop"),
+    "seed_sorter": ("种子分选机", "Seed Sorter"),
+    "seed_producer": ("专用制种机", "Seed Producer"),
+    "crop_harvester": ("作物收割机", "Crop Harvester"),
     "ethanol": ("乙醇", "Ethanol"),
     "solid_canner": ("固体装罐机", "Solid Canner"),
     "canner": ("流体/固体装罐机", "Canning Machine"),
@@ -66,6 +83,17 @@ EFFECTS = {
 }
 NEGATIVE_EFFECTS = {"minecraft:poison", "minecraft:hunger"}
 BUFFS = {
+    "dewberry_wine": ("游泳速度 +20%", "+20% swim speed"),
+    "moon_wine": ("黑暗环境下挖掘速度 +15%", "+15% mining speed in darkness"),
+    "lantern_wine": ("摔落伤害减少 20%", "20% less fall damage"),
+    "sweet_wine": ("移动速度 +8%", "+8% movement speed"),
+    "millet_wine": ("挖掘速度 +10%", "+10% mining speed"),
+    "dewberry_ale": ("移动速度 +8%、游泳速度 +10%", "+8% movement speed and +10% swim speed"),
+    "sorghum_rum": ("攻击伤害 +1、移动速度 +8%", "+1 attack damage and +8% movement speed"),
+    "millet_spirit": ("挖掘速度 +15%、击退抗性 +0.05", "+15% mining speed and +0.05 knockback resistance"),
+    "late_harvest_wine": ("攻击伤害 +1、击退抗性 +0.08", "+1 attack damage and +0.08 knockback resistance"),
+    "aromatic_beer": ("攻击速度 +10%、移动速度 +5%", "+10% attack speed and +5% movement speed"),
+    "fruit_beer": ("攻击速度 +5%、移动速度 +10%", "+5% attack speed and +10% movement speed"),
     "wheat_beer": ("攻击速度 +10%", "+10% attack speed"),
     "red_wine": ("攻击伤害 +1", "+1 attack damage"),
     "dry_cider": ("攻击速度和移动速度各 +6%", "+6% attack speed and +6% movement speed"),
@@ -89,6 +117,47 @@ BUFFS = {
         "+1 attack damage and +8% movement speed",
     ),
 }
+# Ingredient, bottle note and serving group. The same notes serve the in-game tasting hints.
+FLAVORS = {
+    "grape": ("floral", "honey_sweet"),
+    "hops": ("herbal", "spicy"),
+    "dewberry": ("tart", "fresh"),
+    "moon_grape": ("night", "crisp"),
+    "lantern_fruit": ("tropical", "nectar"),
+    "golden_hops": ("citrus", "peach"),
+    "sorghum": ("grain", "cellar"),
+    "corn": ("milky", "caramel"),
+    "honey_sorghum": ("molasses", "caramel"),
+    "pearl_millet": ("rice", "nutty"),
+}
+PAIRINGS = {
+    "floral": "fruit", "honey_sweet": "sweet", "tart": "fish", "fresh": "vegetable",
+    "night": "mushroom", "crisp": "porridge", "tropical": "fruit", "nectar": "sweet",
+    "herbal": "vegetable", "spicy": "meat", "citrus": "meat", "peach": "bread",
+    "grain": "porridge", "cellar": "stew", "milky": "bread", "caramel": "baked",
+    "molasses": "sweet", "rice": "porridge", "nutty": "grain",
+    "green_citrus": "fish", "green_peach": "bread", "orange": "meat", "honey_peach": "sweet",
+}
+FINISHES = {
+    "oak": (("bread",), ("honey_sweet", "milky")),
+    "spruce": (("fish", "mushroom"), ("herbal", "crisp")),
+    "birch": (("vegetable", "porridge"), ("fresh", "peach", "rice")),
+    "jungle": (("fruit",), ("tropical", "nectar")),
+    "acacia": (("meat",), ("grain", "molasses")),
+    "dark_oak": (("stew",), ("caramel", "nutty")),
+    "mangrove": (("fish",), ("tart", "citrus")),
+    "cherry": (("sweet",), ("floral",)),
+    "crimson": (("hot",), ("spicy", "cellar")),
+    "warped": (("mushroom", "special"), ("night",)),
+}
+BLEND_WOOD = {note: wood for wood, (_, notes) in FINISHES.items() for note in notes}
+ALE = {
+    "green_citrus": ("tart", "citrus"),
+    "green_peach": ("tart", "peach"),
+    "orange": ("fresh", "citrus"),
+    "honey_peach": ("fresh", "peach"),
+}
+
 # English ingredient names for vanilla descriptions whose IDs do not match their item names.
 NAMES = {
     "minecraft:cooked_beef": "Steak",
@@ -215,6 +284,7 @@ class Book:
         self.machines = unique(read("machines"))
         self.layouts = json.loads((SOURCE / "layouts.json").read_text(encoding="utf8"))
         self.drinks = unique(read("drinks"))
+        self.plants = field_wiki.block_bindings()
 
     def t(self, cn, us):
         return (cn, us)[self.i]
@@ -229,6 +299,13 @@ class Book:
     def link(self, key, label=None):
         anchor = key if key.startswith("mhera:") else "cvera:" + entry_id(key)
         return f"§<link;{anchor}#overview;{label or self.name(key)}>"
+
+    def topic(self, key, label):
+        # Guide links point at stable sections, never at a language-dependent page number.
+        anchor = key if ":" in key else "cvera:" + key
+        if "#" not in anchor:
+            anchor += "#overview"
+        return f"§<link;{anchor};{label}>"
 
     def links(self, text):
         return re.sub(
@@ -301,10 +378,9 @@ class Book:
             if intro
             else self.name(key)
         )
-        identifier = entry_id(key)
-        if identifier in self.pages:
-            raise ValueError("Duplicate wiki article " + identifier)
-        self.groups[category] += 1
+        bindings = [] if intro else [icon, *self.plants.get(key, ())]
+        field_wiki.related(self, key, sections)
+        self.cellar_links(key, sections)
         if craft:
             sections.append(
                 dict(
@@ -313,6 +389,18 @@ class Book:
                     blocks=[dict(type="recipe", item=icon, title=title)],
                 )
             )
+        self.write(entry_id(key), category, title, summary, icon, sections, tags, bindings, optional)
+
+    def guide(self, key, category, title, summary, icon, sections, tags=()):
+        if category not in GUIDES:
+            raise ValueError("Unrecognized Wikiera guide category " + category)
+        bindings = ["cvera:" + key] if key in INDUSTRIAL_FLUIDS else []
+        self.write(key, category, title, summary, "cvera:" + local(icon), sections, tags, bindings, False)
+
+    def write(self, identifier, category, title, summary, icon, sections, tags, bindings, optional):
+        if identifier in self.pages:
+            raise ValueError("Duplicate wiki article " + identifier)
+        self.groups[category] += 1
         data = dict(
             id=identifier,
             category=category,
@@ -321,7 +409,7 @@ class Book:
             summary=summary,
             icon=icon,
             tags=list(dict.fromkeys([CATEGORIES[category][self.i], *tags])),
-            item_bindings=[] if intro else [icon],
+            item_bindings=bindings,
             sections=sections,
         )
         self.pages[identifier] = data
@@ -331,10 +419,52 @@ class Book:
             folder = "conditional"
         self.save(f"{folder}/{self.lang}/{identifier}", data)
 
+    def cellar_links(self, key, sections):
+        t = self.t
+        topics = {
+            "brewing_guide": t("酿造指南", "Brewing guide"),
+            "brewing_barrels": t("封桶与蒸馏", "Barrels and distilling"),
+            "brewing_casks": t("桶香与复合香型", "Cask finishes and blends"),
+            "brewing_ale": t("青露白啤合酿", "Dewberry ale co-fermentation"),
+            "brewing_pairings": t("饮用与配餐", "Food pairings"),
+            "brewing_alcohol": t("酒意与醒酒", "Alcohol and recovery"),
+            "brewing_flavors": t("选育风味", "Breeding for flavor"),
+            "brewing_industrial": t("工业酿酒与发电", "Industrial brewing and power"),
+        }
+        pages = {
+            "field": ["brewing_guide"],
+            "barrel": ["brewing_guide", "brewing_barrels", "brewing_casks"],
+            "iron_barrel": ["brewing_guide", "brewing_barrels", "brewing_ale"],
+            "distiller": ["brewing_barrels", "brewing_pairings"],
+            "industrial_brewer": ["brewing_industrial", "industrial_fruit_wine",
+                                  "industrial_grain_wine", "industrial_molasses_wine"],
+            "rectifier": ["brewing_industrial", "industrial_spirit"],
+            "bottle/juice/cvera/dewberry": ["brewing_alcohol"],
+            "bottle/juice/cvera/dewberry_punch": ["brewing_alcohol"],
+        }.get(key, [])
+        if key.startswith("bottle/wine/"):
+            pages = ["brewing_pairings", "brewing_alcohol"]
+            if "/dewberry_ale/" in key:
+                pages.insert(0, "brewing_ale")
+        elif key.startswith("bottle/mash/"):
+            pages = ["brewing_barrels", "brewing_flavors"]
+        elif key.endswith("_chips"):
+            wood = key.removeprefix("toasted_").removesuffix("_chips")
+            target = "brewing_casks#wood_" + wood
+            topics[target] = wine_lang.WOODS[wood][self.i]
+            pages = [target, "brewing_casks", "brewing_flavors"]
+        if pages:
+            links = [self.topic(k, topics[k] if k in topics else self.strings["fluid.cvera." + k])
+                     for k in pages]
+            sections[0]["blocks"].append(paragraph(" · ".join(links)))
+
     def basics(self):
         crops = {c[k] for c in read("crops") for k in ("seed", "produce")}
-        for key, versions in ARTICLES.items():
+        crops.update({"pollination_brush", "silk_brush", "seed_tape", "hanging_lantern_fruit"})
+        for key, versions in (ARTICLES | breeding_book.ARTICLES).items():
             summary, *lines = versions[self.i]
+            if key in breeding_book.NOTES:
+                lines.append(breeding_book.NOTES[key][self.i])
             category = (
                 "production"
                 if key in crops or key == "field"
@@ -353,6 +483,8 @@ class Book:
     def equipment(self):
         for key, row in self.machines.items():
             summary, *lines = MACHINES[key][self.i]
+            if key in breeding_book.NOTES:
+                lines.append(breeding_book.NOTES[key][self.i])
             blocks = [
                 section(
                     "overview", self.t("使用方法", "Operation"), *map(self.links, lines)
@@ -360,6 +492,12 @@ class Book:
             ]
             supply = row["supply"]
             if supply == "PASSIVE":
+                blocks.append(
+                    section("journal", self.t("酿酒手册", "Cellar journal"), self.t(
+                        "主手拿普通书右击酒桶，查阅酿酒手册。再次右击翻到下一页，潜行右击返回上一页。取酒或饮用时可记录风味。",
+                        "Use a regular book in your main hand on the barrel to read your cellar journal. Use it again to turn the page, or sneak and use it to go back. Collecting or drinking a bottle records its flavor.",
+                    ))
+                )
                 note = self.t(
                     "酿酒发酵不需要用电，酒桶也没有电池槽和升级槽。",
                     "Fermentation uses no electricity, and barrels have no battery or upgrade slots.",
@@ -396,10 +534,10 @@ class Book:
                         )
                     gauges = {g["role"] for g in self.layouts[key]["gauges"]}
                     has_fluid_in = bool(
-                        gauges & {"water", "booster", "base_wine", "finished_wine"}
+                        gauges & {"water", "booster", "finished_wine"}
                     )
                     has_fluid_out = bool(
-                        gauges & {"juice", "sauce", "porridge", "spirit", "ethanol"}
+                        gauges & {"juice", "sauce", "porridge", "industrial_wine", "ethanol"}
                     )
                     core_cn = (
                         "四个升级槽支持{mhera:overclocker_upgrade}和 {mhera:transformer_upgrade}，"
@@ -819,6 +957,12 @@ class Book:
                         f"The original {shell} goes to the remainder slot when processing finishes, so leave space for it.",
                     )
                 tags += [self.ingredient_name(source), self.name(machine)]
+            elif row["id"] == "cvera:juice/cvera/dewberry_punch":
+                prep = self.t(
+                    "把 250 mB {bottle/juice/cvera/dewberry|青露果汁}和一份{sorghum_syrup}送入{mhera:chemical_reaction_pool}，4 秒后得到 250 mB 蜜露果饮，共消耗 1,280 FE。",
+                    "Mix 250 mB of {bottle/juice/cvera/dewberry|dewberry juice} and one portion of {sorghum_syrup} in a {mhera:chemical_reaction_pool}. A batch yields 250 mB in 4 seconds and costs 1,280 FE.",
+                )
+                tags.append(self.name("sorghum_syrup"))
             else:
                 berry = "glow_berries" if "glow_berries" in key else "sweet_berries"
                 fruit = (
@@ -837,6 +981,22 @@ class Book:
             )
             effect = self.effects_for(source, verb="drink" if is_juice else "eat")
         extras = {
+            "cvera:juice/cvera/dewberry_punch": (
+                "饮用后每 10 秒消退 1 点酒意。再喝酒或完全清醒后，消退速度恢复正常。",
+                "After drinking this punch, you lose one alcohol point every 10 seconds until you sober up or have another alcoholic drink.",
+            ),
+            "cvera:juice/cvera/grape": (
+                "改用一串{juicy_grape}也能榨出一瓶葡萄汁。",
+                "One bunch of {juicy_grape} gives the same amount of juice.",
+            ),
+            "cvera:juice/cvera/honey_sorghum": (
+                "将 500 mB 甜汁送到{mhera:chemical_reaction_pool}，可熬成一份{sorghum_syrup}。",
+                "Cook 500 mB of juice in a {mhera:chemical_reaction_pool} to make {sorghum_syrup}.",
+            ),
+            "cvera:juice/cvera/dewberry": (
+                "饮用后每 15 秒消退 1 点酒意。加入一份{sorghum_syrup}，在{mhera:chemical_reaction_pool}调成{bottle/juice/cvera/dewberry_punch}。",
+                "This drink reduces alcohol by one point every 15 seconds. Add one portion of {sorghum_syrup} in a {mhera:chemical_reaction_pool} for {bottle/juice/cvera/dewberry_punch}.",
+            ),
             "cvera:sauce/cvera/grape": (
                 "装有农夫乐事时，把 250 mB 葡萄酱和 2 份面团送进{mhera:chemical_reaction_pool}，就能做出 2 个{grape_roll_dough}。",
                 "With Farmer's Delight installed, combine 250 mB of this purée with 2 wheat dough in a {mhera:chemical_reaction_pool} to make 2 portions of {grape_roll_dough}.",
@@ -889,6 +1049,62 @@ class Book:
             key, kind, summary, blocks, tags=filter(None, tags), optional=bool(module)
         )
 
+    def chips(self):
+        for wood in CHIPS:
+            raw, toasted = wood + "_chips", "toasted_" + wood + "_chips"
+            finish = wine_lang.WOODS[wood][self.i]
+            meals, notes = FINISHES[wood]
+            pairing = self.join(wine_lang.MEALS[k][self.i] for k in meals)
+            source = self.t("菌柄", "stem") if wood in {"warped", "crimson"} else self.t("原木", "log")
+            obtain = self.t(
+                f"把一根对应的{source}放入合成栏，可以得到 8 份木片。放进熔炉或烟熏炉烘烤，得到{self.link(toasted)}。",
+                f"Craft a matching {source} into eight portions of chips. Toast the chips in a furnace or smoker to make {self.link(toasted)}.",
+            )
+            if wood == "cherry":
+                obtain += self.t("在 1.19.2 版中，改用一份{birch_chips}和一朵粉红色郁金香合成一份樱花木片。", " On 1.19.2, combine one portion of {birch_chips} with a pink tulip to make one portion of cherry chips.")
+            self.page(raw, "materials", self.t("烘烤后用来给酒添香。", "Toast these chips to finish a batch of wine or beer."),
+                      [section("overview", self.t("制取木片", "Preparing chips"), self.links(obtain))], craft=True)
+            summary = self.t(f"佳品及以上的酒带有{finish}，还可搭配{pairing}。", f"Adds a {finish.lower()} finish at Premium or Reserve grade. Also pairs with {pairing.lower()}.")
+            method = self.t(
+                f"在熔炉或烟熏炉里烘烤{self.link(raw)}。封桶前每批放一份，酿到佳品时可尝到桶香。酿到典藏时，下列原料风味还能形成复合香型。",
+                f"Toast {self.link(raw)} in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends.",
+            )
+            combinations = []
+            for note in notes:
+                flavor = wine_lang.NOTES[note][self.i]
+                name, effect = (wine_lang.BLENDS[note][k + self.i] for k in (0, 2))
+                origins = self.join(self.link(k) for k, pair in FLAVORS.items() if note in pair)
+                combinations.append(self.t(
+                    f"{origins}的{flavor}可形成{name}。{effect}。",
+                    f"{flavor} notes from {origins} produce {name}. {effect}.",
+                ).replace("%%", "%"))
+            self.page(toasted, "materials", summary, [
+                section("overview", self.t("桶香与配餐", "Barrel finish and pairings"), method),
+                section("blends", self.t("典藏组合", "Reserve blends"), *combinations)
+            ], tags=[finish, *(wine_lang.BLENDS[note][self.i] for note in notes)])
+
+    def tasting(self, drink_id, ingredients):
+        notes = ()
+        if drink_id == "dewberry_ale":
+            notes = tuple(ALE)
+        else:
+            for name, _ in ingredients:
+                crop = local(name)
+                crop = {"late_grape": "grape", "aromatic_hops": "hops"}.get(crop, crop)
+                if crop in FLAVORS:
+                    notes = FLAVORS[crop]
+                    break
+        for note in notes:
+            name, effect = (wine_lang.NOTES[note][k + self.i] for k in (0, 2))
+            meal = wine_lang.MEALS[PAIRINGS[note]][self.i]
+            if note in ALE:
+                a, b = [wine_lang.NOTES[k][self.i] for k in ALE[note]]
+                heading = self.t(f"{a}青露果配{b}金香穗，酿出{name}风味。", f"{a} dewberries and {b.lower()} golden hops yield {name.lower()} notes. ")
+            else:
+                heading = self.t(f"{name}风味可配{self.link('toasted_' + BLEND_WOOD[note] + '_chips')}酿成典藏复合香型。",
+                                 f"For a Reserve blend, pair {name.lower()} notes with {self.link('toasted_' + BLEND_WOOD[note] + '_chips')}. ")
+            yield (heading + effect + self.t(f"，推荐搭配{meal}。", f". Pairs with {meal.lower()}.")).replace("%%", "%")
+
     def wine(self, row):
         key = row["bottle"]
         drink_id, grade = key.split("/")[-2:]
@@ -899,52 +1115,39 @@ class Book:
         grade_name = GRADES[n - 1][1 + self.i]
         seconds = row["buff_ticks"] // 20
         benefit = BUFFS[drink_id][self.i]
-        ethanol = drink["ethanol_per_250"]
-        summary = self.t(
-            f"饮用后获得{benefit}，持续 {seconds} 秒。",
-            f"Drinking this grants {benefit} for {seconds} seconds.",
-        )
+        summary = self.t(f"饮用后获得{benefit}，持续 {seconds} 秒。", f"Drinking this grants {benefit} for {seconds} seconds.")
         input_row = self.drinks[route] if route not in ("ferment", "mash") else drink
         ingredients = [part.split("@") for part in input_row["ingredients"].split()]
         batch_inputs = [self.quantity(raw, count) for raw, count in ingredients] + [
-            self.t("1,000 mB 水", "1,000 mB of water")
+            self.t("4 个空玻璃瓶", "4 empty glass bottles"), self.t("1,000 mB 水", "1,000 mB of water")
         ]
         batch_text = self.join(batch_inputs)
         wood_dur = self.duration(int(self.machines["barrel"]["ticks"]) * n)
         iron_dur = self.duration(int(self.machines["iron_barrel"]["ticks"]) * n)
         rounds = self.t(f"{n} 轮", f"{n} round" if n == 1 else f"{n} rounds")
+        process = self.t(
+            f"每批需要{batch_text}。目标品质选“{grade_name}”，共酿 {rounds}。用{{barrel}}需要 {wood_dur}，用{{iron_barrel}}需要 {iron_dur}。",
+            f"Use {batch_text} per batch. Set the grade to {grade_name} and ferment for {rounds}. A {{barrel}} takes {wood_dur}. An {{iron_barrel}} takes {iron_dur}.",
+        )
         if route == "ferment":
-            process = self.t(
-                f"每批需要 {batch_text}。把目标品质设为“{grade_name}”并发酵 {rounds}，用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
-                f"Each batch takes {batch_text}. Set the target grade to {grade_name} and ferment for {rounds}; a {{barrel}} takes {wood_dur}, while an {{iron_barrel}} takes {iron_dur}.",
-            )
-            output = self.t(
-                "酿完一批可以得到 1,000 mB 酒液，正好够灌装 4 瓶。",
-                "One batch yields 1,000 mB, enough for 4 bottles.",
-            )
-            if drink_id == "red_wine":
+            output = self.t("达到目标品质后自动装成 4 瓶。", "The barrel fills four bottles at the selected grade.")
+            target = next((r["id"] for r in self.drinks.values() if r["route"] == drink_id), "")
+            if target:
+                link = self.link(f"bottle/wine/{target}/{grade}")
                 output += self.t(
-                    f"也可以把整批送进{{distiller}}，蒸馏成 500 mB 同品质的{{bottle/wine/brandy/{grade}}}。",
-                    f" You can also send the whole batch through a {{distiller}} to make 500 mB of {{bottle/wine/brandy/{grade}}}.",
+                    f"也可把 4 瓶一起送进{{distiller}}，得到 2 瓶{link}和 2 个空玻璃瓶。",
+                    f" Send all four to a {{distiller}} for two bottles of {link} and two empty glass bottles.",
                 )
-        elif route == "mash":
-            process = self.t(
-                f"先在酒桶里放入 {batch_text}，把目标品质设为“{grade_name}”并发酵 {rounds}，酿出 1,000 mB 酒醪。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
-                f"First ferment {batch_text} for {rounds} at the {grade_name} grade to make 1,000 mB of mash. A {{barrel}} takes {wood_dur}, and an {{iron_barrel}} takes {iron_dur}.",
-            )
-            output = self.t(
-                "酒醪不能直接喝，把这 1,000 mB 酒醪送进{distiller}后，会蒸馏出 500 mB 同品质烈酒，够灌装 2 瓶。",
-                "Mash cannot be drunk directly. Feed all 1,000 mB into a {distiller} to produce 500 mB of spirits at the same grade, enough for 2 bottles.",
-            )
         else:
-            base_link = self.link("bottle/wine/" + route + "/" + grade)
-            process = self.t(
-                f"先按红葡萄酒的配方，用 {batch_text}把酒酿到“{grade_name}”品质（发酵 {rounds}）。用{{barrel}}一共需要 {wood_dur}，改用{{iron_barrel}}则只需 {iron_dur}。",
-                f"Start by brewing {base_link} from {batch_text} over {rounds}. That takes {wood_dur} in a {{barrel}}, or {iron_dur} in an {{iron_barrel}}.",
-            )
+            base = f"bottle/mash/{drink_id}/{grade}" if route == "mash" else f"bottle/wine/{route}/{grade}"
             output = self.t(
-                f"再把酿好的 1,000 mB {base_link}送进{{distiller}}，就能蒸馏出 500 mB 同品质的葡萄白兰地，够灌装 2 瓶。",
-                "Feed all 1,000 mB of that wine into a {distiller} to produce 500 mB of brandy at the same grade, enough for 2 bottles.",
+                f"把 4 瓶{self.link(base)}送进{{distiller}}，得到 2 瓶烈酒和 2 个空玻璃瓶。四瓶原料的品质、风味和工艺必须完全相同，蒸馏时都会保留。",
+                f"Distill four bottles of {self.link(base)} in the {{distiller}} for two bottles of spirits and two empty glass bottles. Grade, flavor and finish must match and carry over.",
+            )
+        if drink_id == "sorghum_spirit":
+            output += self.t(
+                "每批也可以改用 3 份{brewing_sorghum}。两种高粱不能混用，用水量和产出的酒醪都相同。",
+                " You can replace the ordinary grain with three portions of {brewing_sorghum}. Keep the two types separate. Both recipes use the same amount of water and produce the same mash.",
             )
         if drink_id in ("tea_rice_wine", "rice_wine"):
             module = module or MODULES["farmersdelight"][self.i]
@@ -952,19 +1155,31 @@ class Book:
                 "农夫乐事和森罗厨房的大米都能用，但同一批里只能用同一个模组的大米。",
                 " Rice from either Farmer's Delight or Kaleidoscope Cookery works, as long as each batch uses only one mod's rice.",
             )
-        if drink_id == "red_wine":
-            output += self.t(
-                "森罗酒馆的普通葡萄也能用来酿造，不过同一批里不要把两种葡萄混在一起。",
-                " Regular grapes from Kaleidoscope Tavern work as well, though each batch must stick to one variety.",
+        if drink_id == "corn_whiskey":
+            process += self.t(
+                "也可改用 4 份{waxy_corn}或 4 份{popping_corn}。同一批只用一种玉米，风味随酒醪保留到蒸馏后。",
+                " You can also use four portions of {waxy_corn} or {popping_corn}. Use one variety per batch. Its flavor survives distillation.",
             )
+        if input_row["id"] == "red_wine":
+            process += self.t(
+                "也可改用 4 份{juicy_grape}或森罗酒馆的普通葡萄。同一批只用一种葡萄。",
+                " Four portions of {juicy_grape} or regular grapes from Kaleidoscope Tavern also work. Use one variety per batch.",
+            )
+        if route == "mash":
+            self.page(base, "wine", self.t("不可直接饮用，四瓶酒醪可蒸馏成两瓶烈酒。", "Undrinkable mash. Four bottles yield two bottles of spirits."),
+                      [section("overview", self.t("酿造与蒸馏", "Brewing and distilling"),
+                               self.links(process),
+                               self.links(self.t(f"取出 4 瓶同品质、同风味和工艺的酒醪，用{{distiller}}制成 2 瓶{self.link(key)}并收回 2 个空瓶。",
+                               f"Use a {{distiller}} to turn four bottles of matching mash into two bottles of {self.link(key)} and recover two empty bottles.")))])
+        amount = 3 if route != "ferment" else 1 if drink_id.endswith(("_beer", "_ale")) else 2
         serving = self.t(
-            "用{mhera:fluid_bottler}（或{mhera:canner}的灌装模式）每瓶灌装 250 mB，喝完会退回空玻璃瓶。所有酒类共享 5 秒饮用冷却，而且身上同时只能保留一种酒类增益，喝下另一种酒会替换掉之前的增益。",
-            "Use a {mhera:fluid_bottler} or the filling mode of a {mhera:canner} to bottle 250 mB per glass bottle; drinking returns the empty bottle. All alcoholic drinks share a 5-second cooldown, and drinking a different wine or spirit replaces your active wine buff.",
+            f"每瓶增加 {amount} 点酒意，喝完退回空瓶。酒类共享 5 秒冷却，换酒会替换原来的持续效果。酒意达到 7 点后，暂时不能继续饮酒。",
+            f"Each bottle adds {amount} alcohol point{'s' if amount != 1 else ''} and returns an empty bottle. All drinks share a 5-second cooldown. Switching drinks replaces the previous lasting effect. You cannot drink alcohol at 7 or more points.",
         )
-        recovery = self.t(
-            f"送进{{rectifier}}后，每 250 mB 能提炼出 {ethanol} mB 乙醇。提高品质只会让饮用增益持续更久，不会多产乙醇。",
-            f"In a {{rectifier}}, every 250 mB yields {ethanol} mB of ethanol. Aging only makes the drinking buff last longer and does not increase ethanol output.",
-        )
+        tasting = list(self.tasting(drink_id, ingredients))
+        if tasting:
+            tasting.insert(0, self.t("在饮酒前 30 秒内或酒效期间吃一份相配的食物，即可增强一次风味效果。对应罐头也适用。",
+                                     "Eat a matching dish or its canned equivalent within 30 seconds before drinking or during the effect. Each bottle grants the bonus once."))
         variants = self.join(
             self.link("bottle/wine/" + drink_id + "/" + g[0])
             for g in GRADES
@@ -987,9 +1202,9 @@ class Book:
                 ),
                 section(
                     "serving",
-                    self.t("饮用与精馏", "Drinking and refining"),
+                    self.t("饮用与配餐", "Drinking and pairings"),
                     self.links(serving),
-                    self.links(recovery),
+                    *tasting,
                     related,
                 ),
             ],
@@ -1005,8 +1220,10 @@ class Book:
         )
 
     def build(self):
+        import cellar_wiki
         self.basics()
         self.equipment()
+        self.chips()
         cans, liquids = food_products(self.foods.values())
         self.alternatives = defaultdict(list)
         for row in cans:
@@ -1020,6 +1237,9 @@ class Book:
             self.liquid(row)
         for row in wine_grades(self.drinks.values()):
             self.wine(row)
+        field_wiki.pages(self)
+        cellar_wiki.pages(self)
+        industrial_wiki.pages(self)
 
 
 def generate(save, zh, en):
@@ -1033,7 +1253,7 @@ def generate(save, zh, en):
             accent_color="#7CB060",
             title=dict(zh_cn="农厨纪元", en_us="Cultivera"),
             subtitle=dict(
-                zh_cn="作物、厨房与酒窖", en_us="Field crops, kitchens, and cellars"
+                zh_cn="田间杂交、烹饪、酒桶酿造与工业酿酒", en_us="Field breeding, cooking, barrel aging and industrial brewing"
             ),
             landing_entry="cvera:field",
         ),
@@ -1044,7 +1264,7 @@ def generate(save, zh, en):
             dict(
                 id=key,
                 parent="",
-                order=n * 10,
+                order={"field_guides": 12, "cellar_guides": 14}.get(key, n * 10),
                 icon="cvera:" + icon,
                 title=dict(zh_cn=cn, en_us=us),
             ),
@@ -1059,6 +1279,12 @@ def generate(save, zh, en):
         or books[0].pages.keys() != books[1].pages.keys()
     ):
         raise ValueError("Missing wiki translation")
+    for key, first in books[0].pages.items():
+        other = books[1].pages[key]
+        if (first["item_bindings"] != other["item_bindings"]
+                or first["category"] != other["category"]
+                or [sec["id"] for sec in first["sections"]] != [sec["id"] for sec in other["sections"]]):
+            raise ValueError(f"Wikiera translation changes anchors or bindings for {key}")
     save(
         "conditional/index",
         {key: entry_id(key) for key in sorted(books[0].conditional)},
@@ -1099,46 +1325,70 @@ def validate_assets():
         if (wiki / path).read_text(encoding="utf8") != value:
             raise ValueError(f"Stale article {path}. Run python3 tools/wiki_book.py")
     index = json.loads(generated["conditional/index.json"])
+    aliases = field_wiki.block_bindings()
+    block_ids = {k for group in aliases.values() for k in group}
+    available = {"cvera:" + p.stem for p in (ASSETS / "blockstates").glob("*.json")}
+    if len(block_ids) != 18 or not block_ids.issubset(available):
+        raise ValueError("Expected 13 planted crops and five wild plants")
     for lang in LANGS:
         bindings = {}
+        fluids = {"cvera:" + key for key in INDUSTRIAL_FLUIDS}
         anchors = set()
         pages = {}
         for folder in ("entries", "conditional"):
             for path in (wiki / folder / lang).glob("*.json"):
                 page = json.loads(generated[path.relative_to(wiki).as_posix()])
                 key = page["id"]
-                if (
-                    key in pages
-                    or key != path.stem
-                    or page["category"] not in CATEGORIES
-                ):
+                if key in pages or key != path.stem or page["category"] not in CATEGORIES:
                     raise ValueError(f"Invalid or duplicate Wikiera page: {path}")
                 pages[key] = page
                 for part in page["sections"]:
-                    anchors.add(key + "#" + part["id"])
-                if key == "field" and not page["item_bindings"]:
-                    continue
+                    anchor = key + "#" + part["id"]
+                    if not part["blocks"] or anchor in anchors:
+                        raise ValueError(f"Empty or duplicate Wikiera section {anchor}")
+                    anchors.add(anchor)
                 item = page["icon"]
-                if page["item_bindings"] != [item] or item in bindings:
-                    raise ValueError(f"Non-unique Wikiera binding: {path}")
+                if item not in items or key + "#overview" not in anchors:
+                    raise ValueError(f"Invalid icon or missing overview: {path}")
+                if key == "field" or page["category"] in GUIDES:
+                    expected = ["cvera:" + key] if key in INDUSTRIAL_FLUIDS else []
+                    if page["item_bindings"] != expected or item in index or folder != "entries":
+                        raise ValueError(f"Guide claimed an item or optional icon: {path}")
+                elif page["item_bindings"] != [item, *aliases.get(local(item), ())]:
+                    raise ValueError(f"Wrong Wikiera binding: {path}")
                 if (folder == "conditional") != (index.get(item) == key):
                     raise ValueError(f"Wrong Wikiera provider for {item}")
-                bindings[item] = key
-        if bindings.keys() != items:
-            raise ValueError(
-                f"Missing or unknown {lang} bindings: {bindings.keys() ^ items}"
-            )
-        for key, page in pages.items():
-            for anchor in re.findall(
-                r"§<link;cvera:([^;]+);", json.dumps(page, ensure_ascii=False)
-            ):
-                if anchor not in anchors:
+                for binding in page["item_bindings"]:
+                    if binding in bindings:
+                        raise ValueError(f"Duplicated Wikiera binding: {binding}")
+                    bindings[binding] = key
+        delta = bindings.keys() ^ (items | block_ids | fluids)
+        if delta:
+            raise ValueError(f"Missing or unknown {lang} bindings: {delta}")
+        bridge = json.loads(generated[f"bridges/{lang}/cultivera_fields.json"])
+        for key, page in [*pages.items(), ("mhera:cultivera_fields", bridge)]:
+            targets = set(re.findall(r"§<link;([^;]+);", json.dumps(page, ensure_ascii=False)))
+            for part in page["sections"]:
+                for block in part["blocks"]:
+                    if block["type"] == "item_showcase":
+                        for card in block["items"]:
+                            item = card["item"]
+                            if item not in items or (item in index and key not in index.values()):
+                                raise ValueError(f"Unavailable showcase item on {key}: {item}")
+                            if card.get("target"):
+                                targets.add(card["target"])
+                    if block["type"] == "table" and any(len(row) != len(block["headers"]) for row in block["rows"]):
+                        raise ValueError(f"Wrong table width on {key}")
+            for target in targets:
+                if target.startswith("mhera:"):
+                    continue  # Validated against the loaded Machinera book by test_wiki.py.
+                anchor = local(target)
+                if not target.startswith("cvera:") or anchor not in anchors:
                     raise ValueError(f"Broken Wikiera link {key} -> {anchor}")
-                if page["icon"] not in index and anchor.split("#")[0] in index.values():
+                if key not in index.values() and anchor.split("#")[0] in index.values():
                     raise ValueError(f"Base page {key} requires optional {anchor}")
-    print(
-        f"Checked {len(items)} item pages and the introduction in {len(LANGS)} languages."
-    )
+    print(f"Checked {len(items)} item pages, {len(block_ids)} plant bindings, "
+          f"{len(pages)-len(items)} guides including four industrial fluids and the Machinera bridge in {len(LANGS)} languages.")
 
 
 if __name__ == "__main__":

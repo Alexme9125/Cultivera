@@ -1,0 +1,35 @@
+{
+  "id": "pearl_millet",
+  "category": "production",
+  "order": 15,
+  "title": "珍珠粟",
+  "summary": "穗上结着浅黄色的小粒，脱粒后可以煮粥。",
+  "icon": "cvera:pearl_millet",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:pearl_millet",
+    "cvera:pearl_millet_crop"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在合成栏中把谷穗脱粒，得到§<link;cvera:millet_grain#overview;脱粒粟米>。要扩大种植面积，请保留品系的种子袋。"
+        },
+        {
+          "type": "paragraph",
+          "text": "同种选育时可以保留米香或坚果香。作物的分型和风味可以分别选育。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_crosses#grain;查看亲本与环境> · §<link;cvera:field_selection#forms;品系选择> · §<link;cvera:brewing_flavors#overview;酿酒风味>"
+        }
+      ]
+    }
+  ]
+}

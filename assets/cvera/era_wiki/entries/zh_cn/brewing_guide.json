@@ -1,0 +1,116 @@
+{
+  "id": "brewing_guide",
+  "category": "cellar_guides",
+  "order": 1001,
+  "title": "酿造指南",
+  "summary": "同样四串葡萄，酒桶能酿四瓶红葡萄酒，工业酿酒机能酿一桶原酒供精馏。投料前先选好用途。",
+  "icon": "cvera:barrel",
+  "tags": [
+    "酿造指南",
+    "酿酒手册",
+    "酿酒",
+    "酒庄",
+    "工业酒",
+    "酒醪",
+    "酒瓶",
+    "乙醇"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "第一批葡萄怎么用",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "想喝酒，先给§<link;cvera:barrel#overview;酒桶>注入 1,000 mB 水，把目标设为标准。放入 4 串§<link;cvera:grape#overview;葡萄>，最后放 4 个玻璃瓶。封桶后等 5 分钟，取出 4 瓶§<link;cvera:bottle_wine_red_wine_young#overview;红葡萄酒（标准）>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "想发电，把同样的葡萄和水送入§<link;cvera:industrial_brewer#overview;工业酿酒机>。用管道把工业果酒送到§<link;cvera:rectifier#overview;精馏机>，直接精馏可得 160 mB §<link;mhera:ethanol#overview;乙醇>。这条路线不需要瓶子。"
+        },
+        {
+          "type": "paragraph",
+          "text": "食用酒和酒醪按物品运输。工业酒按流体运输，不能饮用。酒桶和蒸馏机都不会向管道输出食用酒。"
+        }
+      ]
+    },
+    {
+      "id": "choices",
+      "title": "挑酒、选种与配餐",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "酒款决定基础增益，品质决定它持续多久。要让同一种酒适合不同用途，先看§<link;cvera:field_breeding#overview;田间杂交>和§<link;mhera:crop_breeding#overview;作物架育种>，再挑带风味的收获物。酿酒时可加木片扩展配餐，或用冰冷浸。"
+        },
+        {
+          "type": "paragraph",
+          "text": "只安装机电纪元和农厨纪元可以制作 18 款酒。农夫乐事或森罗厨房的大米可酿清米酒，森罗厨房的干茶叶还能用来酿茶香米酒。森罗酒馆另有冰葡萄可酿冰葡萄酿。"
+        },
+        {
+          "type": "item_showcase",
+          "title": "酒庄与工厂",
+          "items": [
+            {
+              "item": "cvera:barrel",
+              "label": "酒桶",
+              "target": "cvera:barrel#overview"
+            },
+            {
+              "item": "cvera:iron_barrel",
+              "label": "铁皮酒桶",
+              "target": "cvera:iron_barrel#overview"
+            },
+            {
+              "item": "cvera:distiller",
+              "label": "蒸馏机",
+              "target": "cvera:distiller#overview"
+            },
+            {
+              "item": "cvera:industrial_brewer",
+              "label": "工业酿酒机",
+              "target": "cvera:industrial_brewer#overview"
+            },
+            {
+              "item": "cvera:rectifier",
+              "label": "精馏机",
+              "target": "cvera:rectifier#overview"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "journal",
+      "title": "随身查阅酿酒手册",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "主手拿普通书右击酒桶或铁皮酒桶，在聊天栏查阅手册。再次右击翻页，潜行右击返回上一页。全书 13 页，翻页不消耗书。"
+        },
+        {
+          "type": "paragraph",
+          "text": "从设备取出成酒或亲自饮用，就能记录风味。尝过带桶香的佳品后，手册会提示匹配的木片。酿出并取走典藏组合后，手册会写出香型和效果。第一次酿造就能直接试用正确的搭配。"
+        }
+      ]
+    },
+    {
+      "id": "related",
+      "title": "相关条目",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§<link;cvera:brewing_barrels#overview;封桶、陈酿与蒸馏>",
+            "§<link;cvera:brewing_flavors#overview;风味选育与采收>",
+            "§<link;cvera:brewing_casks#overview;烘烤木片与复合香型>",
+            "§<link;cvera:brewing_ale#overview;青露白啤的四种合酿风味>",
+            "§<link;cvera:brewing_pairings#overview;餐酒搭配与风味效果>",
+            "§<link;cvera:brewing_alcohol#overview;酒意与醒酒>",
+            "§<link;cvera:brewing_industrial#overview;工业酿酒、精馏与发电>"
+          ]
+        }
+      ]
+    }
+  ]
+}

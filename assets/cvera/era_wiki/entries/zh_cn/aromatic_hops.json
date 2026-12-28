@@ -1,0 +1,30 @@
+{
+  "id": "aromatic_hops",
+  "category": "kitchen",
+  "order": 314,
+  "title": "芳香啤酒花",
+  "summary": "芳香品系的花穗，适合酿啤酒。",
+  "icon": "cvera:aromatic_hops",
+  "tags": [
+    "面点与备料"
+  ],
+  "item_bindings": [
+    "cvera:aromatic_hops"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "制作方法",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "把一份花穗、3 份小麦、4 个玻璃瓶和 1,000 mB 水放进§<link;cvera:barrel#overview;酒桶>，可以酿出§<link;cvera:bottle_wine_aromatic_beer_young#overview;芳香啤酒>。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_selection#forms;选育这种品系> · §<link;cvera:field_harvest#overview;采收时机>"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "pollination_brush",
+  "category": "production",
+  "order": 11,
+  "title": "采粉刷",
+  "summary": "采集一份花粉，给另一株作物授粉。",
+  "icon": "cvera:pollination_brush",
+  "tags": [
+    "种植与收获"
+  ],
+  "item_bindings": [
+    "cvera:pollination_brush"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "种植与收获",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "用刷子从开花或成熟的作物上采粉，野生植株也能供粉。把带花粉的刷子放在副手，主手用作物分析器检查母株，就能查看具体环境提示。对母株使用刷子授粉，成熟后空手采种。用作物分析器鉴定种子袋，在作物架上选育，稳定后再种回田里。"
+        },
+        {
+          "type": "paragraph",
+          "text": "橙色花标表示母株已授粉。空手采种能得到这次杂交的后代，改用剪刀则保留母株的品系，放弃这次杂交。潜行采粉可以换掉刷上的花粉。"
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:field_pollination#overview;查看田间操作> · §<link;cvera:field_breeding#overview;田间杂交>"
+        }
+      ]
+    },
+    {
+      "id": "crafting",
+      "title": "合成",
+      "blocks": [
+        {
+          "type": "recipe",
+          "item": "cvera:pollination_brush",
+          "title": "采粉刷"
+        }
+      ]
+    }
+  ]
+}

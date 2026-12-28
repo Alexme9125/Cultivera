@@ -1,4 +1,7 @@
-id,zh,grain,hunger,saturation
-corn,玉米粥,cvera:corn,4,4
-rice,大米粥,farmersdelight:rice,5,6
-sorghum,高粱粥,cvera:sorghum,4,6
+id,zh,grain,hunger,saturation,count
+corn,玉米粥,cvera:corn,4,4,2
+rice,大米粥,farmersdelight:rice,5,6,2
+sorghum,高粱粥,cvera:sorghum,4,6,2
+waxy_corn,糯玉米粥,cvera:waxy_corn,5,6,2
+pearl_millet,珍珠粟粥,cvera:millet_grain,5,6,2
+pumpkin_millet,南瓜粟米粥,cvera:pumpkin_millet_mix,6,7,1

@@ -1,0 +1,47 @@
+{
+  "id": "toasted_spruce_chips",
+  "category": "materials",
+  "order": 208,
+  "title": "Toasted Spruce Chips",
+  "summary": "Adds a pine resin finish at Premium or Reserve grade. Also pairs with fish and kelp and mushrooms.",
+  "icon": "cvera:toasted_spruce_chips",
+  "tags": [
+    "Materials and containers",
+    "Pine resin",
+    "Woodland",
+    "Snowy pine"
+  ],
+  "item_bindings": [
+    "cvera:toasted_spruce_chips"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Barrel finish and pairings",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Toast §<link;cvera:spruce_chips#overview;Spruce Chips> in a furnace or smoker. Add one portion per batch before sealing. The finish develops at Premium grade. At Reserve, the following flavors form blends."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_casks#wood_spruce;Pine resin> · §<link;cvera:brewing_casks#overview;Cask finishes and blends> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    },
+    {
+      "id": "blends",
+      "title": "Reserve blends",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Herbal notes from §<link;cvera:hops#overview;Hops> produce Woodland. Also shortens new Weakness and Slowness effects."
+        },
+        {
+          "type": "paragraph",
+          "text": "Crisp notes from §<link;cvera:moon_grape#overview;Moon Grape> produce Snowy pine. Sprint exhaustion −25%."
+        }
+      ]
+    }
+  ]
+}

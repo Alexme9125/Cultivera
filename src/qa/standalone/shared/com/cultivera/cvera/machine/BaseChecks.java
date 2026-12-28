@@ -12,8 +12,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,7 +22,11 @@ import net.minecraft.world.item.Items;
 final class BaseChecks {
     private BaseChecks() {}
 
-    static void ethanol(ServerLevel world, BlockPos pos, Player player) {
+    static void ethanol(ServerLevel world, BlockPos pos, ServerPlayer player) {
+        // GameTest defaults to Creative on 26.x, which retains the empty hand vessel.
+        if (player.isCreative()) player.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+        test(!player.isCreative(), "Survival required for container and seed consumption");
+        player.setPos(pos.getX() + .5, pos.getY(), pos.getZ() + 1.5);
         var hand = InteractionHand.MAIN_HAND;
         var bucket = WorkshopPlatform.itemStack("mhera:ethanol_bucket", 1).getItem();
         var fuel = WorkshopPlatform.fluid("mhera:ethanol", 1000).getFluid();
@@ -35,7 +39,7 @@ final class BaseChecks {
         var rectifier = machine(world, pos, "rectifier");
         player.setItemInHand(hand, new ItemStack(Items.BUCKET));
         test(
-                rectifier.fill(0, "cvera:wine/red_wine/young", 1000, false) == 1000,
+                rectifier.fill(0, "cvera:industrial_fruit_wine", 1000, false) == 1000,
                 "Wine input rejected");
         var legacy = rectifier.saveMachine(rectifier::encode);
         legacy.putString("fluid1", "cvera:ethanol");
@@ -59,7 +63,14 @@ final class BaseChecks {
                         && player.getItemInHand(hand).is(bucket)
                         && rectifier.amount(0) == 1000
                         && rectifier.amount(1) == 0,
-                "Bucket failed to collect ethanol with wine in the input");
+                "Bucket failed to collect ethanol with wine in the input "
+                        + rectifier.amount(0)
+                        + "/"
+                        + rectifier.amount(1)
+                        + " holding "
+                        + player.getItemInHand(hand)
+                        + " creative="
+                        + player.isCreative());
         var generator =
                 (BlockItem) WorkshopPlatform.itemStack("mhera:semifluid_generator", 1).getItem();
         world.setBlockAndUpdate(pos.east(), generator.getBlock().defaultBlockState());
@@ -95,8 +106,72 @@ final class BaseChecks {
                 "Legacy rectifier failed to finish exactly once");
         player.setItemInHand(hand, ItemStack.EMPTY);
         FarmChecks.chestLoot(world, pos, player);
+        FrameProgressChecks.run(world, pos, player);
+        com.cultivera.cvera.agriculture.FieldChecks.run(world, pos.above(16), player);
+        for (String id :
+                java.util.List.of("pollen", "offspring", "return", "herbarium", "lights_out"))
+            test(ProgressProbe.done(player, "cvera:field/" + id), "Missing field progress " + id);
+        test(
+                ProgressProbe.count(player, "cvera:field/herbarium") == 8
+                        && ProgressProbe.count(player, "cvera:brew/flights") == 2,
+                "Field collection counts");
+        test(!ProgressProbe.done(player, "cvera:field/full_row"), "Gaps counted as a full row");
+        int xp = player.totalExperience;
+        com.cultivera.cvera.agriculture.FieldChecks.fullRow(world, pos.above(16), player);
+        test(
+                ProgressProbe.done(player, "cvera:field/full_row")
+                        && player.totalExperience == xp + 60,
+                "Full row reward");
+        com.cultivera.cvera.agriculture.FieldChecks.fullRow(world, pos.above(16), player);
+        test(player.totalExperience == xp + 60, "Repeat full row paid twice");
         ServingChecks.run(world, pos, player);
         FermenterChecks.run(world, pos.south(), player);
+        com.cultivera.cvera.food.WineChecks.run(world, player);
+        test(ProgressProbe.done(player, "cvera:brew/flights"), "Field and drinks did not combine");
+        BrewingProgressChecks.verify(world, pos.above(12), player);
+        LogUtils.getLogger().info("CVERA PROGRESS OK field, frame, and cellar");
+        test(
+                com.cultivera.cvera.GuideTriggers.earned(player, "brew/cellar_book").size() == 19
+                        && com.cultivera.cvera.GuideTriggers.earned(player, "brew/flights").size()
+                                == 6,
+                "Journal collection marks");
+        var barrelPos = pos.above(4);
+        var previous = player.getItemInHand(hand);
+        boolean wasSneaking = player.isShiftKeyDown();
+        try {
+            machine(world, barrelPos, "barrel");
+            player.setItemInHand(hand, new ItemStack(Items.BOOK));
+            player.setShiftKeyDown(false);
+            for (int page = 0; page < 13; page++) {
+                test(
+                        MachineBlock.interact(world, barrelPos, player, hand, Direction.UP),
+                        "Manual use");
+                var journal =
+                        com.cultivera.cvera.SaveTags.getCompound(
+                                player.getPersistentData(), "cvera_cellar_book");
+                test(
+                        journal.contains("page")
+                                && com.cultivera.cvera.SaveTags.getInt(journal, "page") == page,
+                        "Manual page " + page);
+            }
+            player.setShiftKeyDown(true);
+            test(
+                    com.cultivera.cvera.cellar.WineGuide.sneaking(world, barrelPos, player, hand)
+                            && MachineBlock.interact(world, barrelPos, player, hand, Direction.UP)
+                            && com.cultivera.cvera.SaveTags.getInt(
+                                            com.cultivera.cvera.SaveTags.getCompound(
+                                                    player.getPersistentData(),
+                                                    "cvera_cellar_book"),
+                                            "page")
+                                    == 11
+                            && player.getItemInHand(hand).is(Items.BOOK),
+                    "Manual reverse");
+            LogUtils.getLogger().info("CVERA JOURNAL OK 13 pages, sneak backwards and retain book");
+        } finally {
+            player.setItemInHand(hand, previous);
+            player.setShiftKeyDown(wasSneaking);
+            world.removeBlock(barrelPos, false);
+        }
         LogUtils.getLogger()
                 .info(
                         "CVERA ETHANOL OK 999/1000 mB, retained wine, generator and empty bucket, legacy tank and batch");
@@ -176,8 +251,8 @@ final class BaseChecks {
         boolean cookery = Catalogs.modules().enabled("kaleidoscope_cookery");
         test(
                 data.cans().size() == (cookery ? 48 : 27)
-                        && data.liquids().size() == (cookery ? 88 : 49)
-                        && data.wines().size() == 21,
+                        && data.liquids().size() == (cookery ? 96 : 57)
+                        && data.wines().size() == 54,
                 "Unexpected standalone catalog");
         test(
                 RecipePages.active().stream().noneMatch(p -> p.machine().equals("soil_enricher")),
@@ -212,7 +287,16 @@ final class BaseChecks {
         }
         int count = 0;
         var site = pos.east(3);
+        FarmChecks.breedingKitchen(world, site);
         for (var liquid : data.liquids().values()) {
+            if (liquid.source().isEmpty()) {
+                test(
+                        liquid.fluid().equals("cvera:juice/cvera/dewberry_punch")
+                                && data.containers().get(liquid.filled()).amountMb() == 250,
+                        "Unaccounted blend " + liquid.fluid());
+                count++;
+                continue;
+            }
             String path =
                     switch (liquid.type()) {
                         case "juice" -> "juicer";
@@ -236,19 +320,28 @@ final class BaseChecks {
         }
         var barrel = machine(world, pos.south(3), "barrel");
         barrel.put(0, new ItemStack(Content.item("grape"), 4));
+        barrel.put(3, new ItemStack(Items.GLASS_BOTTLE, 4));
+        barrel.mode = 2;
         barrel.fill(0, "minecraft:water", 1000, false);
         FarmChecks.run(world, barrel, 1, 6000);
         test(
                 barrel.grade() == 1
-                        && barrel.amount(1) == 1000
-                        && barrel.fluid(1).equals("cvera:wine/red_wine/young"),
+                        && barrel.tanks.length == 1
+                        && barrel.amount(0) == 0
+                        && barrel.item(5).isEmpty(),
                 "Brewing");
         var retained = barrel.saveMachine(barrel::encode);
         var copy = machine(world, pos.south(4), "barrel");
         copy.loadMachine(retained, copy::decode);
         test(
-                !copy.isolated() && copy.grade() == 1 && copy.amount(1) == 1000,
+                !copy.isolated() && copy.grade() == 1 && copy.item(5).isEmpty(),
                 "Saved grade or volume");
+        copy.batch.open();
+        test(
+                copy.item(5).getCount() == 4
+                        && copy.item(5).is(Content.item("bottle/wine/red_wine/young"))
+                        && !copy.batch.busy(),
+                "Restored batch failed to bottle once");
         var sample = (MachineNode) world.getBlockEntity(pos);
         var restored = machine(world, pos.south(5), "organic_chamber");
         restored.loadMachine(sample.saveMachine(sample::encode), restored::decode);

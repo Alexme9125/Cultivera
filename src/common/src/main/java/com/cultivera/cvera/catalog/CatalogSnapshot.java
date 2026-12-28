@@ -53,6 +53,10 @@ public final class CatalogSnapshot {
         servings = freeze(byPackage);
         packaged.addAll(servings.keySet());
         b.wines.values().forEach(w -> packaged.add(w.bottle()));
+        b.stills.keySet().stream()
+                .filter(key -> key.startsWith("cvera:mash/"))
+                .map(key -> "cvera:bottle/" + key.substring(6))
+                .forEach(packaged::add);
         products = Set.copyOf(packaged);
         samples = freeze(b.samples);
         foods = freeze(b.foods);
@@ -131,7 +135,16 @@ public final class CatalogSnapshot {
         return machines;
     }
 
-    /** Finished wines by fluid ID. */
+    /** Resolves the registered item for a vintage, including bottled mash. */
+    public String vintageItem(String key) {
+        var finished = wines.get(key);
+        if (finished != null) return finished.bottle();
+        return key.startsWith("cvera:mash/") && stills.containsKey(key)
+                ? "cvera:bottle/" + key.substring(6)
+                : "";
+    }
+
+    /** Finished bottles by logical vintage key. */
     public Map<String, Wine> wines() {
         return wines;
     }
@@ -141,7 +154,7 @@ public final class CatalogSnapshot {
         return brews;
     }
 
-    /** Distillation recipes keyed by source fluid. */
+    /** Distillation recipes keyed by source vintage. */
     public Map<String, Still> stills() {
         return stills;
     }

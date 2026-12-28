@@ -1,0 +1,34 @@
+{
+  "id": "bottle_mash_corn_whiskey_reserve",
+  "category": "wine",
+  "order": 826,
+  "title": "Reserve Bottled Corn Mash",
+  "summary": "Undrinkable mash. Four bottles yield two bottles of spirits.",
+  "icon": "cvera:bottle/mash/corn_whiskey/reserve",
+  "tags": [
+    "Wines and spirits"
+  ],
+  "item_bindings": [
+    "cvera:bottle/mash/corn_whiskey/reserve"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Brewing and distilling",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Use 4 §<link;cvera:corn#overview;Corn>, 4 empty glass bottles, and 1,000 mB of water per batch. Set the grade to Reserve and ferment for 3 rounds. A §<link;cvera:barrel#overview;Barrel> takes 18,000 ticks (15 minutes). An §<link;cvera:iron_barrel#overview;Iron Barrel> takes 13,500 ticks (11 minutes 15 seconds). You can also use four portions of §<link;cvera:waxy_corn#overview;Waxy Corn> or §<link;cvera:popping_corn#overview;Popping Corn>. Use one variety per batch. Its flavor survives distillation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Use a §<link;cvera:distiller#overview;Distiller> to turn four bottles of matching mash into two bottles of §<link;cvera:bottle_wine_corn_whiskey_reserve#overview;Reserve Corn Whiskey> and recover two empty bottles."
+        },
+        {
+          "type": "paragraph",
+          "text": "§<link;cvera:brewing_barrels#overview;Barrels and distilling> · §<link;cvera:brewing_flavors#overview;Breeding for flavor>"
+        }
+      ]
+    }
+  ]
+}
