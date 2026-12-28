@@ -6,7 +6,7 @@
 
 > **The brewing overhaul is incompatible with old saves.** Use a new world and keep existing worlds on their original version. See the [release notes](docs/BREWING_CHANGES.md).
 
-Cultivera (`cvera`) connects farming, cooking and brewing to Machinera's FE power grid and pipes. Version `4.1.0` includes five wild crops, eight hybrids, ten base machines and food containers. Installing Farmer's Delight makes all fifteen machines available.
+Cultivera (`cvera`) connects farming, cooking and brewing to Machinera's FE power grid and pipes. Version `4.2.0` includes five wild crops, eight hybrids, ten base machines and food containers. Installing Farmer's Delight makes all fifteen machines available.
 
 ## Gallery
 
