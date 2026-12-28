@@ -79,29 +79,49 @@ public record MachinePreset(
         return matches > 0;
     }
 
-    MachinePlan resolve(MachineNode node, MachineRecipe resolver) {
-        var slots = node.ingredients;
-        var arranged = new ItemStack[node.layout.materials()];
-        int[] available = new int[slots.size()];
-        boolean[][] matches = new boolean[parts.size()][slots.size()];
-        for (int i = 0; i < slots.size(); i++) {
-            int slot = slots.get(i);
-            var stack = node.item(slot);
-            arranged[slot] = ItemStack.EMPTY;
+    // Match the buffer first. Then allow an unmatched part to displace a flexible
+    // choice into the player's inventory without moving any items during planning.
+    int[] matchParts(List<ItemStack> candidates, int buffered) {
+        int[] available = new int[candidates.size()];
+        boolean[][] matches = new boolean[parts.size()][candidates.size()];
+        for (int i = 0; i < candidates.size(); i++) {
+            var stack = candidates.get(i);
             if (stack.isEmpty()) continue;
-            // Refills during a paid batch must not redirect it to a different physical stack.
-            available[i] = node.batch.busy() ? node.batch.reserved(slot) : stack.getCount();
-            stack.setCount(1);
+            if (i < buffered) available[i] = stack.getCount();
+            var unit = stack.copy();
+            unit.setCount(1);
             for (int j = 0; j < parts.size(); j++)
-                matches[j][i] = parts.get(j).accepts.test(stack.copy());
+                matches[j][i] = parts.get(j).accepts.test(unit.copy());
         }
         int[] source = new int[parts.size()];
         java.util.Arrays.fill(source, -1);
-        for (int i = 0; i < source.length; i++) {
-            if (!assign(i, matches, available, source, new boolean[available.length])) return null;
+        for (int i = 0; i < source.length; i++)
+            assign(i, matches, available, source, new boolean[available.length]);
+        if (buffered < candidates.size()) {
+            for (int i = buffered; i < candidates.size(); i++)
+                available[i] = candidates.get(i).getCount();
+            for (int i = 0; i < source.length; i++)
+                if (source[i] < 0)
+                    assign(i, matches, available, source, new boolean[available.length]);
         }
+        return source;
+    }
+
+    MachinePlan resolve(MachineNode node, MachineRecipe resolver) {
+        var slots = node.ingredients;
+        var arranged = new ItemStack[node.layout.materials()];
+        var candidates = new java.util.ArrayList<ItemStack>(slots.size());
+        for (int slot : slots) {
+            var stack = node.item(slot);
+            // Refills during a paid batch must not redirect it to a different physical stack.
+            if (node.batch.busy() && !stack.isEmpty()) stack.setCount(node.batch.reserved(slot));
+            candidates.add(stack);
+            arranged[slot] = ItemStack.EMPTY;
+        }
+        int[] source = matchParts(candidates, slots.size());
         for (int i = 0; i < source.length; i++) {
-            var stack = node.item(slots.get(source[i]));
+            if (source[i] < 0) return null;
+            var stack = candidates.get(source[i]).copy();
             stack.setCount(1);
             arranged[slots.get(i)] = stack;
         }

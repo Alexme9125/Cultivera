@@ -294,21 +294,21 @@ public final class MachineMenu extends AbstractContainerMenu {
     private void fillFromInventory(Player player) {
         var preset = node.selectedPreset();
         if (preset == null) return;
-        var reserved = new int[layout.materials()];
-        for (var part : preset.parts()) {
-            boolean present = false;
-            for (int slot : node.ingredients) {
-                var stack = node.item(slot);
-                if (stack.getCount() > reserved[slot] && part.accepts().test(stack)) {
-                    reserved[slot]++;
-                    present = true;
-                    break;
-                }
-            }
-            if (!present) {
-                int slot = moveOne(player, part, node.ingredients);
-                if (slot >= 0) reserved[slot]++;
-            }
+        var candidates = new java.util.ArrayList<ItemStack>();
+        for (int slot : node.ingredients) candidates.add(node.item(slot));
+        int buffered = candidates.size();
+        for (int i = layout.size(); i < slots.size(); i++) {
+            var source = slots.get(i);
+            candidates.add(
+                    source.hasItem() && source.mayPickup(player)
+                            ? source.getItem()
+                            : ItemStack.EMPTY);
+        }
+        int[] sources = preset.matchParts(candidates, buffered);
+        for (int i = 0; i < sources.length; i++) {
+            if (sources[i] < buffered) continue;
+            Slot source = slots.get(layout.size() + sources[i] - buffered);
+            moveOne(player, preset.parts().get(i), node.ingredients, source);
         }
         if (preset.accessory() != null) {
             for (String role : java.util.List.of("tool", "base_bucket", "oil")) {
@@ -343,23 +343,29 @@ public final class MachineMenu extends AbstractContainerMenu {
     // Missing ingredients can arrive later by pipe. Never replace a stack or move from outputs.
     private int moveOne(Player player, MachinePreset.Part part, java.util.List<Integer> targets) {
         for (int i = layout.size(); i < slots.size(); i++) {
-            Slot source = slots.get(i);
-            if (!source.hasItem() || !source.mayPickup(player)) continue;
-            var unit = source.getItem().copy();
-            unit.setCount(1);
-            if (!part.accepts().test(unit.copy())) continue;
-            for (int slot : targets) {
-                if (!node.insert(slot, unit, true).isEmpty()) continue;
-                var moved = source.remove(1);
-                if (moved.isEmpty()) return -1;
-                var left = node.insert(slot, moved, false);
-                if (!left.isEmpty()) {
-                    if (!player.getInventory().add(left)) player.drop(left, false);
-                    return -1;
-                }
-                source.onTake(player, moved);
-                return slot;
+            int slot = moveOne(player, part, targets, slots.get(i));
+            if (slot >= 0) return slot;
+        }
+        return -1;
+    }
+
+    private int moveOne(
+            Player player, MachinePreset.Part part, java.util.List<Integer> targets, Slot source) {
+        if (!source.hasItem() || !source.mayPickup(player)) return -1;
+        var unit = source.getItem().copy();
+        unit.setCount(1);
+        if (!part.accepts().test(unit.copy())) return -1;
+        for (int slot : targets) {
+            if (!node.insert(slot, unit, true).isEmpty()) continue;
+            var moved = source.remove(1);
+            if (moved.isEmpty()) return -1;
+            var left = node.insert(slot, moved, false);
+            if (!left.isEmpty()) {
+                if (!player.getInventory().add(left)) player.drop(left, false);
+                return -1;
             }
+            source.onTake(player, moved);
+            return slot;
         }
         return -1;
     }

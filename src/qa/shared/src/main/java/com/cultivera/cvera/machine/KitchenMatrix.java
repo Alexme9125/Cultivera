@@ -6,6 +6,8 @@ import com.cultivera.cvera.catalog.Catalogs;
 import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.mojang.logging.LogUtils;
+import java.util.Arrays;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -167,7 +169,37 @@ final class KitchenMatrix {
         return checked;
     }
 
+    private static void overlappingIngredients() {
+        var carrot = new ItemStack(Items.CARROT);
+        var potato = new ItemStack(Items.POTATO);
+        var vegetable =
+                new MachinePreset.Part(carrot, s -> s.is(Items.CARROT) || s.is(Items.POTATO));
+        var specific = new MachinePreset.Part(potato, s -> s.is(Items.POTATO));
+        var preset = new MachinePreset(List.of(vegetable, specific), carrot, ItemStack.EMPTY);
+        test(
+                Arrays.equals(preset.matchParts(List.of(potato, carrot), 1), new int[] {1, 0}),
+                "move the carrot and reserve the buffered potato");
+        test(
+                Arrays.equals(
+                        preset.matchParts(List.of(potato, carrot, potato), 2), new int[] {1, 0}),
+                "use the buffer before taking another potato");
+        test(
+                Arrays.equals(
+                        preset.matchParts(List.of(ItemStack.EMPTY, potato, carrot), 1),
+                        new int[] {2, 1}),
+                "reassign overlapping player stacks");
+        test(
+                Arrays.equals(preset.matchParts(List.of(potato), 1), new int[] {0, -1}),
+                "one unit cannot fill two parts");
+        var pair = new ItemStack(Items.POTATO, 2);
+        test(
+                Arrays.equals(preset.matchParts(List.of(pair), 0), new int[] {0, 0})
+                        && pair.getCount() == 2,
+                "plan repeated units without consuming the stack");
+    }
+
     private void runChecks() {
+        overlappingIngredients();
         var mods = Catalogs.modules();
         if (mods.enabled("farmersdelight")) {
             place("board");
