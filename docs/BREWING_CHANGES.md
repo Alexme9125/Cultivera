@@ -54,13 +54,13 @@ Local preview 4.1.0. Use the matching Machinera, Cultivera and Wikiera builds fo
 
 | JAR | SHA-256 |
 |---|---|
-| `mhera-forge-1.19.2-4.1.0.jar` | `d4cf51ad589ff2ef5e276daea013e663ee000571c3fa5a98f91808565e9ad11b` |
+| `mhera-forge-1.19.2-4.1.0.jar` | `5860a52c2523b1eb54196dfe6bcd4612668cac927938cdba450b02d3b085b20e` |
 | `cvera-forge-1.19.2-4.1.0.jar` | `80187c5931b0b667e51eb6a5c7b578de0731c71f4b01266e621f8c1a4b95fa1f` |
 | `wikiera-forge-1.19.2-4.1.0.jar` | `64ab3619117e4f4bd26eed7e4da8bdef1981710ed0149535a4f44995f3cb6195` |
 | `mhera-forge-1.20.1-4.1.0.jar` | `04d9418609ffd1dd53dc339235efb57ea78e30439314850ee8a23bd3592753c0` |
 | `cvera-forge-1.20.1-4.1.0.jar` | `fbeaa83fcf9d380268760a43e817f1245e361a65ca9cbcf651aed45bc7c9a525` |
 | `wikiera-forge-1.20.1-4.1.0.jar` | `feaedede8fc83eb6dec72f1ba2a9d92adeb83fb5db1cfca4a9bf71c2c53ef27d` |
-| `mhera-neoforge-1.21.1-4.1.0.jar` | `065fe5f41721951aa0b7b173023cfa6959a558dea2c53f506365d692637ef95a` |
+| `mhera-neoforge-1.21.1-4.1.0.jar` | `2d8e85f36a304ec9a859302d38b3eda604cc30dd090de7b18adeb449a7664ac1` |
 | `cvera-neoforge-1.21.1-4.1.0.jar` | `9c68a81cb8abcc5fd5c57c20d5cc47721f94a4d56b5edca66595d61ed5d094ec` |
 | `wikiera-neoforge-1.21.1-4.1.0.jar` | `1480b36502a24cab89240cb24b397467f757d1bbc5cc2262b701211a10a8e000` |
 | `mhera-neoforge-26.1.2-4.1.0.jar` | `5596a5126c4a72ca9b4d9f2b7adddc29c0fab83d327cc3bdda252b597271a84c` |

@@ -112,7 +112,7 @@ Forge 1.20.1 和 NeoForge 1.21.1 还支持[森罗物语：厨房](https://modrin
 
 工程使用仓库自带的 Gradle 9.2.1 包装器与 ModDevGradle 2.0.148，需准备 JDK 17、JDK 21 与 JDK 25 及 Python 3.9 以上环境（推荐以 JDK 21 启动 Gradle）。`src/common` 为不依赖游戏与加载器的纯 Java 17 模块，美术与音效资源已随源码提交。
 
-1. 先在相邻的机电纪元 4.1.0 仓库完成五端构建与 Forge 重混淆打包，依赖准备脚本会读取本地成品并校验 SHA-256。
+1. 在相邻的机电纪元仓库中，使用[构建工作流](.github/workflows/build.yml)为 `Alexme9125/Machinera` 指定的提交，构建五端并完成 Forge 重混淆打包。依赖准备脚本会校验 SHA-256。如果此前做过增量编译，调试信息可能影响校验值。可在机电纪元目录执行 `./gradlew --no-build-cache --rerun-tasks :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar` 完整重建。
 2. 在本仓库根目录执行下列命令拉取开发依赖（编译可选接口所需的农夫乐事和森罗厨房 JAR 会自动下载至 `.deps/`，也可通过 `--farmer-dir <目录>` 指定本地缓存；百科接口默认读取相邻 `WikiEra` 仓库或 `-Pwikiera_common_jar`）并完成构建。
 
 ```bash

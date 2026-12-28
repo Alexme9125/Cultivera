@@ -102,7 +102,7 @@ Press `H` by default to open the encyclopedia. Start with Crop breeding in Machi
 
 Building uses the included Gradle 9.2.1 wrapper and ModDevGradle 2.0.148 with JDK 17, 21, and 25 plus Python 3.9+ (running Gradle itself on JDK 21 is recommended). Shared domain logic in `src/common` targets pure Java 17, and art and sound assets are tracked in the repository.
 
-1. Build all five Machinera 4.1.0 targets (including Forge reobfuscation) in the neighboring `Machinera` checkout so the setup script can verify their SHA-256 checksums.
+1. In the neighboring Machinera checkout, build all five targets including Forge reobfuscation from the commit pinned for `Alexme9125/Machinera` in the [build workflow](.github/workflows/build.yml). The setup script verifies SHA-256 checksums. Incremental builds can leave different debug information in the JARs. For a full rebuild, run `./gradlew --no-build-cache --rerun-tasks :forge:1.19.2:reobfJar :forge:1.20.1:reobfJar :neoforge:1.21.1:jar :neoforge:26.1.2:jar :neoforge:26.2:jar` in Machinera.
 2. Run the setup and build commands below from the repository root. For supported targets the setup script downloads Cookery and Farmer's Delight compile dependencies into `.deps/` (or reads a local cache via `--farmer-dir <path>`); Wikiera common interfaces resolve from the neighboring `WikiEra` checkout or `-Pwikiera_common_jar`.
 
 ```bash
