@@ -68,7 +68,7 @@ def check_screens(machines):
         )
         if name == "electric_pot":
             require(
-                counts["ingredient"] == counts["remainder"] == 6
+                counts["ingredient"] == 9 and counts["remainder"] == 6 and counts["base_bucket"] == 1
                 and counts["holding"] == 1,
                 name,
             )

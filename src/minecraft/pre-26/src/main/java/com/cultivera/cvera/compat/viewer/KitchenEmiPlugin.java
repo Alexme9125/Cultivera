@@ -11,10 +11,14 @@ import dev.emi.emi.api.recipe.VanillaEmiRecipeCategories;
 public final class KitchenEmiPlugin implements EmiPlugin {
     @Override
     public void register(EmiRegistry registry) {
-        if (Catalogs.modules().enabled("farmersdelight")) {
+        if (Catalogs.modules().enabled("kaleidoscope_cookery")) {
+            CookeryEmi.register(registry);
+            CultiveraEmi.cookery = com.cultivera.cvera.catalog.CatalogEvents::requestKitchen;
+        }
+        if (Catalogs.modules().kitchen()) {
             CultiveraEmi.kitchen(
                     registry, VanillaEmiRecipeCategories.CAMPFIRE_COOKING, "electric_skillet");
-            EmiKitchen.register(registry);
+            if (Catalogs.modules().enabled("farmersdelight")) EmiKitchen.register(registry);
         }
     }
 }

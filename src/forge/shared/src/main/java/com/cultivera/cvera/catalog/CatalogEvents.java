@@ -28,16 +28,37 @@ import net.minecraftforge.registries.ForgeRegistries;
 public final class CatalogEvents implements RegistryView {
     private CatalogEvents() {}
 
+    private record Fill(int menu, String id) {}
+
+    private static net.minecraftforge.network.simple.SimpleChannel channel;
+
+    /** Requests a single preset by ID; no client stacks are trusted. */
+    public static void requestKitchen(int menu, String id) {
+        channel.sendToServer(new Fill(menu, id));
+    }
+
     /** Attach once from the mod constructor, after the immutable plan has been built. */
     public static void register(IEventBus bus) {
         var lifecycle = new CatalogLifecycle(new CatalogEvents());
         IEventBus game = MinecraftForge.EVENT_BUS;
-        var channel =
+        channel =
                 NetworkRegistry.newSimpleChannel(
                         ResourceLocation.tryParse(Catalogs.channel()),
                         () -> CatalogFrame.VERSION,
                         CatalogFrame.VERSION::equals,
                         CatalogFrame.VERSION::equals);
+        channel.messageBuilder(Fill.class, 1, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(
+                        (request, buf) -> {
+                            buf.writeVarInt(request.menu());
+                            buf.writeUtf(request.id(), 512);
+                        })
+                .decoder(buf -> new Fill(buf.readVarInt(), buf.readUtf(512)))
+                .consumerMainThread(
+                        (request, ctx) ->
+                                com.cultivera.cvera.machine.MachineMenu.fillKitchen(
+                                        ctx.get().getSender(), request.menu(), request.id()))
+                .add();
         channel.messageBuilder(byte[].class, 0, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder((body, buf) -> buf.writeByteArray(body))
                 .decoder(buf -> buf.readByteArray(CatalogFrame.MAX_BYTES))

@@ -7,6 +7,10 @@
     "tavern": {
       "sha512": "485bcee9241e97856bb4bdf52d9752911a12c68d770048bbbb8400a8043ba02b312df94aa98d240abe03a94dc2ad0b627327a0029dd2dfa209d82cd1a6677865",
       "url": "https://cdn.modrinth.com/data/r9RZvhiJ/versions/mUnU2u9e/kaleidoscopetavern-1.2.0-forge%2Bmc1.20.1.jar"
+    },
+    "cookery18": {
+      "sha512": "a9f3d4fe51c1cf9143e2ca3248833c0005b21fe34d0aa35cb4fecd03f6e8e90d2ee8172f36aef88b11b18b7d078570cee38fb793bc9df6d1c1c19040c7067e1a",
+      "url": "https://cdn.modrinth.com/data/v17FatAc/versions/BecN5KQL/kaleidoscopecookery-1.8.0-forge%2Bmc1.20.1.jar"
     }
   },
   "1.21.1": {
@@ -17,6 +21,10 @@
     "tavern": {
       "sha512": "2481f11727ee303004d2e849739651f63bc28493a79d2e6a784f45632fc92e27ce4a43cc3b08b71740aa1f2a1879c15cc097c65d7a95d9d642c4a9958df6c473",
       "url": "https://cdn.modrinth.com/data/r9RZvhiJ/versions/W9ILsQt7/kaleidoscopetavern-1.2.0-neoforge%2Bmc1.21.1.jar"
+    },
+    "cookery18": {
+      "sha512": "5916ee8fe3722d998263f80aaf08a1466e66e0f36846902b94981ac9f72f6c190cb94efa80810816c49977c5e4cdf348321dfc5410686f051ba634e989b5e32e",
+      "url": "https://cdn.modrinth.com/data/v17FatAc/versions/pTm5tO2z/kaleidoscopecookery-1.8.0-neoforge%2Bmc1.21.1.jar"
     }
   }
 }

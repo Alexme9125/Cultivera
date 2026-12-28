@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 104,
   "title": "Electric Pot",
-  "summary": "Runs Farmer's Delight cooking pot recipes automatically, serving finished dishes into containers and keeping leftover items.",
+  "summary": "Cooks Farmer's Delight meals and Kaleidoscope Cookery soups and serves them in portions.",
   "icon": "cvera:electric_pot",
   "tags": [
     "Machines and appliances"
@@ -18,15 +18,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place the pot on a §<link;cvera:kitchen_base#overview;Kitchen Base>. Select a dish on the right, then stock the six buffer slots and the separate container slot. You can stack identical ingredients. For example, one stack of 4 tomatoes and 2 bowls makes 2 servings of tomato sauce in consecutive batches."
+          "text": "Place the pot on a §<link;cvera:kitchen_base#overview;Kitchen Base> and select a recipe on the right. A stack of four tomatoes and two bowls makes two batches of Farmer's Delight tomato sauce. In free cooking, use the first two rows for Farmer's Delight, one unit per slot."
         },
         {
           "type": "paragraph",
-          "text": "By default, feed ingredients from above and containers from the left. Collect meals below the base and remainders on the right. Presets wait for all ingredients, containers, and output space before drawing power. The pot uses the original cooking time and consumes supplies when it serves the batch."
+          "text": "For Cookery soups, supply a bucket from the front or pipe 1,000 mB of the matching fluid into the left side of the pot per batch. Insert fish buckets directly. Empty buckets leave on the right. For syrup, supply one matching skewer per portion in the container slot."
         },
         {
           "type": "paragraph",
-          "text": "Choose Free cooking to place one ingredient per slot again. Finished food waits in the pot if you run out of containers. Finish the current batch and serve any remaining portions before changing recipes."
+          "text": "Feed ingredients from above, bowls or flower pots from the left, and extract meals below the base. Presets wait for supplies and output space. Free cooking holds unserved meals in the pot. Serve them before changing recipes."
+        },
+        {
+          "type": "paragraph",
+          "text": "Gold corners mark flexible recipes. Left-click an ingredient preview to add a unit or right-click to remove one, up to nine total. The pot saves your ratio. Cookery 1.7 stores quality on the meal. In 1.8 higher quality yields more servings, so keep extra bowls ready."
         }
       ]
     },

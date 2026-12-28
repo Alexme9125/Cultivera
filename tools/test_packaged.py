@@ -154,6 +154,10 @@ def inspect(mc):
             cookware = appliance in ("electric_board", "electric_pot", "electric_skillet")
             if cookware:
                 assert machines[appliance]["outline"]
+                assert any(g["role"] == "presets" for g in machines[appliance]["gauges"])
+                count = sum(slot["cols"] * slot["rows"] for slot in machines[appliance]["slots"]
+                            if slot["role"] == "ingredient")
+                assert count == (1 if appliance == "electric_board" else 9)
             for variant in ("", "_active"):
                 model = json.loads(
                     archive.read(f"assets/cvera/models/block/{appliance}{variant}.json")
@@ -183,7 +187,15 @@ def inspect(mc):
             "food_processor": "minecraft:shears",
             "porridge_cooker": "minecraft:cauldron",
         }
+        supported = mc in ("1.20.1", "1.21.1")
+        assert ("com/cultivera/cvera/kitchen/CookeryRecipes.class" in names) == supported
         for machine in machines:
+            if machine in kitchen - {"soil_enricher"}:
+                alt = prefix + machine + "_cookery.json"
+                assert (alt in names) == supported
+                if supported:
+                    rule = json.loads(archive.read(alt))
+                    assert rule["conditions" if loader=="forge" else "neoforge:conditions"][0]["modid"]=="kaleidoscope_cookery"
             path = prefix + machine + ".json"
             if not fd and machine in kitchen:
                 assert path not in names

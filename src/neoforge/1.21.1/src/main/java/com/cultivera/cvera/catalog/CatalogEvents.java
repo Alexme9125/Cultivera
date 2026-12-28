@@ -26,6 +26,20 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 public final class CatalogEvents implements RegistryView {
     private CatalogEvents() {}
 
+    private record Fill(int menu, String id) implements CustomPacketPayload {
+        static final Type<Fill> TYPE = new Type<>(ResourceLocation.parse("cvera:fill_kitchen"));
+
+        @Override
+        public Type<Fill> type() {
+            return TYPE;
+        }
+    }
+
+    /** Requests a single preset by ID; no client stacks are trusted. */
+    public static void requestKitchen(int menu, String id) {
+        PacketDistributor.sendToServer(new Fill(menu, id));
+    }
+
     private record Payload(byte[] bytes) implements CustomPacketPayload {
         static final Type<Payload> TYPE = new Type<>(ResourceLocation.parse(Catalogs.channel()));
 
@@ -43,6 +57,20 @@ public final class CatalogEvents implements RegistryView {
                 RegisterPayloadHandlersEvent.class,
                 event ->
                         event.registrar(CatalogFrame.VERSION)
+                                .playToServer(
+                                        Fill.TYPE,
+                                        StreamCodec.of(
+                                                (buf, request) -> {
+                                                    buf.writeVarInt(request.menu());
+                                                    buf.writeUtf(request.id(), 512);
+                                                },
+                                                buf ->
+                                                        new Fill(
+                                                                buf.readVarInt(),
+                                                                buf.readUtf(512))),
+                                        (request, ctx) ->
+                                                com.cultivera.cvera.machine.MachineMenu.fillKitchen(
+                                                        ctx.player(), request.menu(), request.id()))
                                 .playToClient(
                                         Payload.TYPE,
                                         StreamCodec.of(

@@ -49,7 +49,7 @@ The machine wall shows all fourteen machines available when paired with Farmer's
 
 ## Installation and compatibility
 
-Install matching builds of Cultivera and Machinera 4.x on both the client and the dedicated server. Farmer's Delight is optional; keep optional mod selections and versions identical on both sides in multiplayer. SHA-256 checksums for build dependencies are recorded in [gradle/dependencies.properties](gradle/dependencies.properties).
+Install matching builds of Cultivera and Machinera 4.x on both the client and the dedicated server. Farmer's Delight and Kaleidoscope Cookery are optional. Keep optional mod selections and versions identical on both sides in multiplayer. SHA-256 checksums for build dependencies are recorded in [gradle/dependencies.properties](gradle/dependencies.properties).
 
 | Target | Java | Loader | Farmer's Delight (optional) |
 | --- | ---: | --- | --- |
@@ -59,7 +59,7 @@ Install matching builds of Cultivera and Machinera 4.x on both the client and th
 | NeoForge 26.1.2 | 25 | 26.1.2.128 | Not yet integrated |
 | NeoForge 26.2 | 25 | 26.2.0.95 | Not yet integrated |
 
-Without Farmer's Delight, crop farming, organic cultivation, recyclable canning, juicing, sauces, porridge cooking, and fruit or grain brewing work standalone. Installing Farmer's Delight enables the Soil Enricher, Kitchen Base, Electric Pot, Electric Board, Electric Skillet, rice wine, and integrated dishes.
+Forge 1.20.1 and NeoForge 1.21.1 also support [Kaleidoscope Cookery](https://modrinth.com/mod/kaleidoscope-cookery) 1.7.x and 1.8.x. Install either cooking mod to unlock the Kitchen Base and all three appliances. When both are installed, select recipes from either mod on the same machine. Only Farmer's Delight enables the Soil Enricher. The nine base machines remain available without either mod.
 
 All five targets support JEI, EMI ([EMI Port Forward](https://modrinth.com/mod/TfSvU3a3) on 26.x), Curios, Jade, The One Probe, WTHIT (with matching Bad Packets), Wikiera, and Ecolera. Back up your world and check stored items before adding or removing optional food mods; see [docs/optional.md](docs/optional.md) for details.
 
@@ -68,7 +68,7 @@ All five targets support JEI, EMI ([EMI Port Forward](https://modrinth.com/mod/T
 1. Crops and organic cultivation: Adds grapes, hops, corn, sorghum, and flax, alongside the Organic Chamber for continuous powered crop production using water and optional fertilizer slurry.
 2. Beverages, sauces, and canning: Includes the Juicer, Food Processor, Porridge Cooker, and Can Shaper, with recyclable food cans, bottled drinks, and high-capacity dining bottles compatible with Machinera canning machines and fluid pipes.
 3. Brewing and ethanol rectification: Ages drinks across three quality grades in wooden and iron barrels, and distills brewed beverages into Machinera ethanol (`mhera:ethanol`) in the Rectifier.
-4. Automated kitchen appliances (with Farmer's Delight): Mounts the Electric Pot, Electric Board, or Electric Skillet on a powered Kitchen Base for recipe presets, free-slot cooking, and automated ingredient and tableware routing.
+4. Place the Electric Pot, Electric Board or Electric Skillet on a powered Kitchen Base. Select a preset, supply ingredients from above, tools or containers from the left, and oil or soup buckets from the front. Extract results below the base. Adjust flexible recipes by left- or right-clicking an ingredient preview.
 
 [Addon development and datapacks](docs/catalog.md) · [Optional integrations and save safety](docs/optional.md) · [Testing guide](docs/testing.md)
 
@@ -77,7 +77,7 @@ All five targets support JEI, EMI ([EMI Port Forward](https://modrinth.com/mod/T
 Building uses the included Gradle 9.2.1 wrapper and ModDevGradle 2.0.148 with JDK 17, 21, and 25 plus Python 3.9+ (running Gradle itself on JDK 21 is recommended). Shared domain logic in `src/common` targets pure Java 17, and art and sound assets are tracked in the repository.
 
 1. Build all five Machinera 4.1.0 targets (including Forge reobfuscation) in the neighboring `Machinera` checkout so the setup script can verify their SHA-256 checksums.
-2. Run the setup and build commands below from the repository root. For the three 1.x targets, the setup script downloads Farmer's Delight compile dependencies into `.deps/` (or reads a local cache via `--farmer-dir <path>`); Wikiera common interfaces resolve from the neighboring `WikiEra` checkout or `-Pwikiera_common_jar`.
+2. Run the setup and build commands below from the repository root. For supported targets the setup script downloads Cookery and Farmer's Delight compile dependencies into `.deps/` (or reads a local cache via `--farmer-dir <path>`); Wikiera common interfaces resolve from the neighboring `WikiEra` checkout or `-Pwikiera_common_jar`.
 
 ```bash
 python3 tools/setup_dependencies.py --machinera ../Machinera

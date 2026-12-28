@@ -26,9 +26,9 @@ class MachineKernelTest {
         assertEquals(14, MachineLayout.all().size());
         for (var layout : MachineLayout.all().values()) {
             var slots = layout.slots();
-            assertEquals(layout.path().equals("electric_pot"), layout.hasPresets());
+            assertEquals(layout.kitchen(), layout.hasPresets());
             assertEquals(layout.hasPresets() ? 264 : 176, layout.width());
-            assertEquals(layout.path().equals("electric_pot") ? 216 : 192, layout.height());
+            assertEquals(layout.kitchen() ? 216 : 192, layout.height());
             assertEquals(layout.path().contains("barrel"), layout.passive());
             for (int i = 0; i < slots.size(); i++) {
                 var s = slots.get(i);
@@ -75,6 +75,30 @@ class MachineKernelTest {
         var barrel = new FaceRoutes(MachineLayout.get("barrel"));
         assertTrue(barrel.allows(Channel.FLUID, 5, "wine", false));
         assertFalse(barrel.set(Channel.POWER, 5, 1));
+    }
+
+    @Test
+    void previousSlotAndRouteNumbersSurviveKitchenExpansion() {
+        var pot = MachineLayout.get("electric_pot");
+        var pan = MachineLayout.get("electric_skillet");
+        var board = MachineLayout.get("electric_board");
+        assertEquals(java.util.List.of(0, 1, 2, 3, 4, 5, 15, 16, 17), pot.group("ingredient"));
+        assertEquals(6, pot.group("holding").get(0));
+        assertEquals(7, pot.group("dish").get(0));
+        assertEquals(8, pot.group("output").get(0));
+        assertEquals(java.util.List.of(9, 10, 11, 12, 13, 14), pot.group("remainder"));
+        assertEquals(1, pan.group("output").get(0));
+        assertEquals(2, pan.group("remainder").get(0));
+        assertEquals(java.util.List.of(2, 3, 4, 5), board.group("output"));
+        assertEquals(
+                java.util.List.of("off", "in", "out", "ingredient", "output", "remainder"),
+                new FaceRoutes(pan).options(Channel.ITEM).subList(0, 6));
+        assertEquals(
+                java.util.List.of("off", "in", "out", "ingredient", "dish", "output", "remainder"),
+                new FaceRoutes(pot).options(Channel.ITEM).subList(0, 7));
+        assertEquals(
+                "grain",
+                new FaceRoutes(MachineLayout.get("porridge_cooker")).options(Channel.ITEM).get(2));
     }
 
     @Test

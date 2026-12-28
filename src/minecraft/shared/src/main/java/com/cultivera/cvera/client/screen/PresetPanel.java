@@ -53,18 +53,38 @@ final class PresetPanel {
     }
 
     private Area ingredient(int i) {
-        return new Area("part", zone.x() + 1 + i % 3 * 18, zone.y() + 133 + i / 3 * 18, 18, 18);
+        return new Area("part", zone.x() + 1 + i % 3 * 18, zone.y() + 116 + i / 3 * 18, 18, 18);
     }
 
     private Area dish() {
-        return new Area("dish", zone.x() + 61, zone.y() + 142, 18, 18);
+        return new Area("dish", zone.x() + 61, zone.y() + 152, 18, 18);
+    }
+
+    private Area extra() {
+        return new Area("extra", zone.x() + 61, zone.y() + 116, 18, 18);
+    }
+
+    int ratioAction(int x, int y, int button) {
+        for (int i = 0; i < Math.min(9, menu.value(Field.FLEXIBLE)); i++) {
+            if (ingredient(i).contains(x, y))
+                return (button == 0 ? PresetPage.MORE : PresetPage.LESS) + i;
+        }
+        return -1;
     }
 
     void paint(PanelCanvas c) {
         int x = zone.x(), y = zone.y(), mid = x + 40;
-        c.fittedText(t(selected() == 0 ? "ingredient" : "buffer"), 54, 62, 53, INK);
-        c.fittedText(t("dish"), 93, 66, 41, INK);
-        c.fittedText(t("output"), 137, 58, 30, INK);
+        if (menu.layout().path().equals("electric_board")) {
+            c.fittedText(t("ingredient"), 44, 18, 45, INK);
+            c.fittedText(t("tool"), 44, 75, 45, INK);
+            c.fittedText(t("output"), 122, 75, 45, INK);
+        } else {
+            c.fittedText(t("remainder"), 32, 92, 15, INK);
+            if (menu.layout().path().equals("electric_skillet")) {
+                c.fittedText(t("oil"), 112, 62, 20, INK);
+                c.fittedText(t("holding"), 112, 25, 20, INK);
+            } else c.fittedText(t("soup"), 134, 68, 24, INK);
+        }
         c.fill(x - 5, 6, x - 4, y + zone.h(), 0xff788590);
         c.fill(x - 4, 6, x - 3, y + zone.h(), LIGHT);
         c.fittedText(t("presets"), mid, 6, 78, INK);
@@ -75,7 +95,7 @@ final class PresetPanel {
                 y + 86,
                 40,
                 LCD);
-        lcd(c, x, y + 101, 80, 18);
+        lcd(c, x, y + 99, 80, 15);
         var product = menu.book().icon(PresetPage.RESULT);
         c.fittedText(
                 selected() < 0
@@ -89,12 +109,13 @@ final class PresetPanel {
                                                         ? " ×" + product.getCount()
                                                         : ""),
                 mid,
-                y + 106,
+                y + 103,
                 76,
                 selected() < 0 ? GOLD : LCD);
-        c.fittedText(t("per_batch"), x + 28, y + 122, 52, INK);
-        c.fittedText(t("dish"), x + 70, y + 122, 22, INK);
-        for (int i = 0; i < 6; i++) {
+        c.slot(extra().x() + 1, extra().y() + 1);
+        c.fittedText(
+                t(menu.value(Field.FLEXIBLE) > 0 ? "flex" : "per_batch"), x + 69, y + 139, 22, INK);
+        for (int i = 0; i < 9; i++) {
             var a = ingredient(i);
             c.slot(a.x() + 1, a.y() + 1);
         }
@@ -115,6 +136,9 @@ final class PresetPanel {
                     a.y() + 20,
                     active ? 0xff058c91 : hover ? GOLD : 0xffb2b9c4);
             c.slot(a.x() + 2, a.y() + 2);
+            int kind = menu.book().kind(i);
+            if (kind > 0)
+                c.fill(a.x() + 1, a.y() + 1, a.x() + 5, a.y() + 4, kind == 2 ? GOLD : 0xff05786a);
             return;
         }
         boolean free = a.role().equals("free") && selected() == 0 && menu.value(Field.FILTER) == 0;
@@ -148,6 +172,15 @@ final class PresetPanel {
             return stack.getHoverName()
                     .copy()
                     .append(" ×" + stack.getCount())
+                    .append(
+                            menu.book().kind(i) == 0
+                                    ? Component.empty()
+                                    : Component.literal(" · ")
+                                            .append(
+                                                    t(
+                                                            menu.book().kind(i) == 2
+                                                                    ? "flex"
+                                                                    : "cookery")))
                     .append(" · ")
                     .append(
                             t(
@@ -155,11 +188,25 @@ final class PresetPanel {
                                             ? "finish_first"
                                             : "select"));
         }
-        for (int i = 0; i < 6; i++)
+        for (int i = 0; i < 9; i++)
             if (ingredient(i).contains(x, y)) {
                 var stack = menu.book().icon(PresetPage.SIZE + i);
-                return stack.isEmpty() ? null : stack.getHoverName();
+                if (stack.isEmpty()) return null;
+                var label = stack.getHoverName().copy().append(" ×" + stack.getCount());
+                if (menu.value(Field.FLEXIBLE) > 0) label.append(" · ").append(t("ratio"));
+                return label;
             }
+        if (extra().contains(x, y)) {
+            var stack = menu.book().icon(PresetPage.ACCESSORY);
+            if (stack.isEmpty()) return null;
+            var hint = stack.getHoverName().copy();
+            if (menu.layout().path().equals("electric_pot")
+                    && (stack.is(net.minecraft.world.item.Items.WATER_BUCKET)
+                            || stack.is(net.minecraft.world.item.Items.LAVA_BUCKET)
+                            || stack.is(net.minecraft.world.item.Items.MILK_BUCKET)))
+                hint.append(" · ").append(t("base_hint"));
+            return hint;
+        }
         if (dish().contains(x, y)) {
             var stack = menu.book().icon(PresetPage.VESSEL);
             return stack.isEmpty()
@@ -181,6 +228,8 @@ final class PresetPanel {
     }
 
     void icons(Painter painter) {
+        var supply = menu.book().icon(PresetPage.ACCESSORY);
+        if (!supply.isEmpty()) painter.draw(supply, extra().x() + 1, extra().y() + 1);
         for (int i = 0; i <= PresetPage.VESSEL; i++) {
             var stack = menu.book().icon(i);
             if (stack.isEmpty()) continue;

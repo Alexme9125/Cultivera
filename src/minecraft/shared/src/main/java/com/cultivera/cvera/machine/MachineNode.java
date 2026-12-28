@@ -68,6 +68,7 @@ public final class MachineNode extends MachineHost
     int batches = 1;
     String filter = "";
     boolean preset;
+    int[] ratios = new int[0];
     MachineStatus status = MachineStatus.IDLE;
 
     MachineNode(BlockPos pos, BlockState state) {
@@ -410,7 +411,8 @@ public final class MachineNode extends MachineHost
     }
 
     MachinePreset selectedPreset() {
-        return preset ? presets().get(filter) : null;
+        var recipe = preset ? presets().get(filter) : null;
+        return recipe == null ? null : recipe.portioned(ratios);
     }
 
     /**
@@ -428,6 +430,31 @@ public final class MachineNode extends MachineHost
         if (holdingSlot >= 0 && !inventory.getItem(holdingSlot).isEmpty()) return false;
         filter = id;
         preset = !id.isEmpty();
+        var choice = preset ? presets().get(id) : null;
+        ratios = new int[choice != null && choice.flexible() ? choice.parts().size() : 0];
+        java.util.Arrays.fill(ratios, 1);
+        changed();
+        return true;
+    }
+
+    /** Adjusts a flexible recipe by one portion without changing a paid order. */
+    public boolean adjustIngredient(int index, int delta) {
+        if (!(level instanceof ServerLevel)
+                || isolated()
+                || isRemoved()
+                || batch.busy()
+                || !preset
+                || (delta != 1 && delta != -1)
+                || holdingSlot >= 0 && !inventory.getItem(holdingSlot).isEmpty()) return false;
+        var base = presets().get(filter);
+        if (base == null
+                || !base.flexible()
+                || index < 0
+                || index >= base.parts().size()
+                || ratios.length != base.parts().size()
+                || ratios[index] + delta < 1
+                || java.util.Arrays.stream(ratios).sum() + delta > ingredients.size()) return false;
+        ratios[index] += delta;
         changed();
         return true;
     }
@@ -493,6 +520,7 @@ public final class MachineNode extends MachineHost
                 || batch.sealed()) return false;
         var spec = layout.slots().get(slot);
         if (spec.output() || spec.role().equals("holding")) return false;
+        if (spec.role().equals("base_bucket") && batch.locksTank(0)) return false;
         if (batch.locksItem(slot) && !same(stack, inventory.getItem(slot))) return false;
         if (preset && spec.input()) {
             var selected = selectedPreset();
@@ -519,7 +547,7 @@ public final class MachineNode extends MachineHost
         return ProcessingUpgrades.accepts(key)
                 || key.equals(UpgradeIds.REDSTONE_INVERTER)
                 || key.equals(UpgradeIds.FLUID_PULLING)
-                        && layout.tanks().stream().anyMatch(MachineLayout.Tank::input)
+                        && work().layout.tanks().stream().anyMatch(MachineLayout.Tank::input)
                 || key.equals(UpgradeIds.FLUID_EJECTOR)
                         && layout.tanks().stream().anyMatch(t -> !t.input());
     }
@@ -543,6 +571,26 @@ public final class MachineNode extends MachineHost
                 || tank < 0
                 || tank >= tanks.length) return false;
         var info = layout.tanks().get(tank);
+        if (preset && info.role().equals("soup")) {
+            var order = selectedPreset();
+            if (order == null
+                    || order.accessory() == null
+                    || !order.accessory()
+                            .accepts()
+                            .test(
+                                    new ItemStack(
+                                            switch (id) {
+                                                case "minecraft:water" ->
+                                                        net.minecraft.world.item.Items.WATER_BUCKET;
+                                                case "minecraft:lava" ->
+                                                        net.minecraft.world.item.Items.LAVA_BUCKET;
+                                                case "forge:milk",
+                                                        "neoforge:milk",
+                                                        "minecraft:milk" ->
+                                                        net.minecraft.world.item.Items.MILK_BUCKET;
+                                                default -> net.minecraft.world.item.Items.AIR;
+                                            }))) return false;
+        }
         return info.input()
                 && (amount(tank) == 0 || fluid(tank).equals(id))
                 && MachineRecipes.forLayout(layout).acceptsFluid(info.role(), id);
@@ -643,6 +691,19 @@ public final class MachineNode extends MachineHost
         if (layout.passive() && (batch.sealed() || amount(0) > 0 || amount(1) > 0)) {
             data = saveMachine(this::encode);
             data.remove("inventory");
+        } else if (layout.kitchen() && tanks.length > 0 && amount(0) > 0) {
+            // All other slots drop separately. Keep only the soup and unserved food.
+            data.putInt("version", 2);
+            data.putString("machine", layout.path());
+            data.putLong("fe", 0L);
+            data.putString("fluid0", fluid(0));
+            data.putInt("amount0", amount(0));
+            var carried = new CompoundTag();
+            if (holdingSlot >= 0 && !inventory.getItem(holdingSlot).isEmpty()) {
+                carried.put(Integer.toString(holdingSlot), encode(inventory.getItem(holdingSlot)));
+                if (!batch.dish.isEmpty()) data.put("serving", encode(batch.dish));
+            }
+            data.put("inventory", carried);
         } else if (holdingSlot >= 0 && !inventory.getItem(holdingSlot).isEmpty()) {
             data.put("holding", encode(inventory.getItem(holdingSlot)));
             if (!batch.dish.isEmpty()) data.put("serving", encode(batch.dish));
@@ -675,12 +736,14 @@ public final class MachineNode extends MachineHost
         if (isolated()) return isolated.copy();
         var data = new CompoundTag();
         data.putInt("version", 2);
+        if (layout.path().equals("porridge_cooker")) data.putBoolean("steamSlot", true);
         data.putString("machine", layout.path());
         data.putInt("mode", mode);
         data.putInt("batches", batches);
         data.putInt("redstone", redstone);
         data.putString("filter", filter);
         if (preset) data.putBoolean("preset", true);
+        if (ratios.length > 0) data.putIntArray("ratios", ratios.clone());
         data.putLong("fe", energy.stored());
         for (var channel : Channel.values()) data.putInt(channel.name(), routes.packed(channel));
         var items = new CompoundTag();
@@ -715,6 +778,26 @@ public final class MachineNode extends MachineHost
         // A saved rectifier uses plain IDs for both its output tank and pending batch.
         // Upgrade these before checking for absent optional fluids or resuming the recipe.
         if (layout.path().equals("rectifier")) data = restoreEthanol(data);
+        // Before steam cooking, power and upgrades occupied slots 1..5. Shift only legacy copies.
+        if (layout.path().equals("porridge_cooker")
+                && !data.contains("steamSlot")
+                && "porridge_cooker".equals(SaveTags.getString(data, "machine"))
+                && SaveTags.getInt(data, "version") == 2) {
+            data = data.copy();
+            var old = SaveTags.getCompound(data, "inventory");
+            if (old.contains("6")) {
+                isolated = data;
+                return;
+            }
+            for (int i = 5; i >= 1; i--) {
+                String key = Integer.toString(i);
+                if (old.contains(key)) {
+                    old.put(Integer.toString(i + 1), SaveTags.getCompound(old, key).copy());
+                    old.remove(key);
+                }
+            }
+            data.putBoolean("steamSlot", true);
+        }
         if (!data.contains("machine") && holdingSlot >= 0 && data.contains("holding")) {
             if (Quarantine.unavailable(data)) {
                 isolated = data.copy();
@@ -740,6 +823,13 @@ public final class MachineNode extends MachineHost
         redstone = Math.max(0, Math.min(2, SaveTags.getInt(data, "redstone")));
         filter = SaveTags.getString(data, "filter");
         preset = layout.hasPresets() && !filter.isEmpty() && SaveTags.getBoolean(data, "preset");
+        ratios =
+                preset && data.contains("ratios")
+                        ? SaveTags.getIntArray(data, "ratios")
+                        : new int[0];
+        if (ratios.length > 9
+                || java.util.Arrays.stream(ratios).anyMatch(v -> v < 1 || v > 9)
+                || java.util.Arrays.stream(ratios).sum() > 9) ratios = new int[0];
         energy.restore(SaveTags.getLong(data, "fe"));
         for (var channel : Channel.values())
             if (data.contains(channel.name()))

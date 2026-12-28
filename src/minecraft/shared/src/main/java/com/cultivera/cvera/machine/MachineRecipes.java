@@ -147,6 +147,8 @@ public final class MachineRecipes {
         return switch (name) {
             case "need_water" -> MachineStatus.NEED_WATER;
             case "need_boost" -> MachineStatus.NEED_BOOST;
+            case "need_oil" -> MachineStatus.NEED_OIL;
+            case "need_base" -> MachineStatus.NEED_BASE;
             case "need_tool" -> MachineStatus.NEED_TOOL;
             case "need_dish" -> MachineStatus.NEED_DISH;
             case "no_power" -> MachineStatus.NO_POWER;

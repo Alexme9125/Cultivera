@@ -267,6 +267,10 @@ class CatalogTest {
             var base = compiler(mc, Map.of(COOKERY, "1.7.0", TAVERN, "1.2.0"));
             var patched =
                     compiler(mc, Map.of(COOKERY, "1.7.1" + suffix, TAVERN, "1.2.10" + suffix));
+            var current = compiler(mc, Map.of(COOKERY, "1.8.0" + suffix, TAVERN, "1.2.0"));
+            assertTrue(current.modules.kitchen());
+            assertEquals(base.plan.products(), current.plan.products());
+            assertFalse(new Modules(mc, Map.of(COOKERY, "1.8.0-beta")).kitchen());
             assertTrue(patched.modules.enabled(COOKERY));
             assertTrue(patched.modules.enabled(TAVERN));
             assertEquals(base.plan.products(), patched.plan.products());
@@ -286,7 +290,7 @@ class CatalogTest {
                                 "farmersdelight",
                                 "1.3.4",
                                 COOKERY,
-                                "1.8.0",
+                                "1.9.0",
                                 TAVERN,
                                 "1.2.0",
                                 "curios",

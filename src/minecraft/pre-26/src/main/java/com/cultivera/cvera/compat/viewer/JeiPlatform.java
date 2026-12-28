@@ -46,11 +46,13 @@ abstract class JeiPlatform implements IModPlugin {
 
     @Override
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
+        if (Catalogs.modules().enabled("kaleidoscope_cookery")) CookeryJei.stations(registration);
+        if (Catalogs.modules().kitchen())
+            registration.addRecipeCatalyst(
+                    CultiveraJei.icon("electric_skillet"), RecipeTypes.CAMPFIRE_COOKING);
         if (!Catalogs.modules().enabled("farmersdelight")) return;
         registration.addRecipeCatalyst(CultiveraJei.icon("electric_pot"), FDRecipeTypes.COOKING);
         registration.addRecipeCatalyst(CultiveraJei.icon("electric_board"), FDRecipeTypes.CUTTING);
-        registration.addRecipeCatalyst(
-                CultiveraJei.icon("electric_skillet"), RecipeTypes.CAMPFIRE_COOKING);
         registration.addRecipeCatalyst(
                 CultiveraJei.icon("kitchen_base"),
                 FDRecipeTypes.COOKING,
@@ -60,12 +62,14 @@ abstract class JeiPlatform implements IModPlugin {
 
     @Override
     public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
+        if (Catalogs.modules().enabled("kaleidoscope_cookery")) CookeryJei.transfers(registration);
+        if (Catalogs.modules().kitchen())
+            registration.addRecipeTransferHandler(
+                    new Transfer<>(RecipeTypes.CAMPFIRE_COOKING, "electric_skillet"));
         if (!Catalogs.modules().enabled("farmersdelight")) return;
         registration.addRecipeTransferHandler(
                 new Transfer<>(FDRecipeTypes.COOKING, "electric_pot"));
         registration.addRecipeTransferHandler(
                 new Transfer<>(FDRecipeTypes.CUTTING, "electric_board"));
-        registration.addRecipeTransferHandler(
-                new Transfer<>(RecipeTypes.CAMPFIRE_COOKING, "electric_skillet"));
     }
 }

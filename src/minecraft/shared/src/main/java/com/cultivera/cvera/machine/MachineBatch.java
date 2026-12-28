@@ -377,7 +377,10 @@ final class MachineBatch {
             if (!change.add(out.role(), out.stack())) return null;
         }
         if (commit && plan.roll != null) {
-            String role = node.holdingSlot >= 0 ? "holding" : "output";
+            String role =
+                    plan.outputs.stream().anyMatch(o -> o.role().equals("holding"))
+                            ? "holding"
+                            : "output";
             change.products = new java.util.ArrayList<>();
             for (var out : plan.outputs) if (!out.role().equals(role)) change.products.add(out);
             for (var product : plan.roll.get()) {

@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 106,
   "title": "全自动电煎锅",
-  "summary": "一次煎烤一件食材，支持农夫乐事煎锅可用的全部营火配方。",
+  "summary": "逐件煎烤营火食材，也能加油翻炒森罗厨房的菜肴。",
   "icon": "cvera:electric_skillet",
   "tags": [
     "机器与厨具"
@@ -18,7 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>正上方就能供电运行。它比直接架营火快得多，比如把§<link;cvera:corn#overview;玉米>烤成§<link;cvera:roasted_corn#overview;烤玉米>，在营火上要等 600 刻（30 秒），用电煎锅只要 120 刻（6 秒）。只有烟熏炉才有的专属配方没法在这里加工。"
+          "text": "把煎锅放在§<link;cvera:kitchen_base#overview;厨房机器供电底座>上。自由烹饪时，左上角放一份§<link;cvera:corn#overview;玉米>就能煎成§<link;cvera:roasted_corn#overview;烤玉米>，用时 120 刻。烟熏炉专用配方无法在煎锅里加工。"
+        },
+        {
+          "type": "paragraph",
+          "text": "炒菜时每锅用一份油脂，机器会自动翻炒。选好菜谱后，从上方供料，正面送油脂，左侧补碗，从底座下方取餐。金色角标表示模糊配方，左键和右键点击配料图标可以增减份数。"
         }
       ]
     },

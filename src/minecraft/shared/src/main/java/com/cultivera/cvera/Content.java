@@ -45,11 +45,9 @@ public final class Content {
     // Keep local registry entries for placed machines and stored pre-made ingredients.
     private static boolean visibleItem(String path) {
         return switch (path) {
-            case "kitchen_base",
-                    "electric_pot",
-                    "electric_board",
-                    "electric_skillet",
-                    "soil_enricher",
+            case "kitchen_base", "electric_pot", "electric_board", "electric_skillet" ->
+                    Catalogs.modules().kitchen();
+            case "soil_enricher",
                     "tomato_noodle_mix",
                     "tomato_noodles",
                     "corn_beef_patty_mix",

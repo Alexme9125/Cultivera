@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 109,
   "title": "料理机",
-  "summary": "能在“制酱”和“干磨”两种模式间切换，分别用来打酱液和磨面粉。",
+  "summary": "料理机能制酱和干磨。装有森罗厨房时，切到“石磨”还可以加工面粉、大米和油脂。",
   "icon": "cvera:food_processor",
   "tags": [
     "机器与厨具"

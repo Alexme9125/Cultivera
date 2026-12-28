@@ -3,7 +3,7 @@
   "category": "machines",
   "order": 106,
   "title": "Electric Skillet",
-  "summary": "Cooks one ingredient at a time using the campfire recipes supported by Farmer's Delight skillets.",
+  "summary": "Cooks campfire recipes one item at a time and stir-fries Kaleidoscope Cookery dishes with oil.",
   "icon": "cvera:electric_skillet",
   "tags": [
     "Machines and appliances"
@@ -18,7 +18,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Place it on a §<link;cvera:kitchen_base#overview;Kitchen Base> to run. It cooks much faster than a campfire, turning §<link;cvera:corn#overview;Corn> into §<link;cvera:roasted_corn#overview;Roasted Corn> in 120 ticks (6 seconds) instead of 600 ticks (30 seconds). Recipes limited to smokers do not work in this skillet."
+          "text": "Place the skillet on a §<link;cvera:kitchen_base#overview;Kitchen Base>. In free cooking, put §<link;cvera:corn#overview;Corn> in the top left slot to make §<link;cvera:roasted_corn#overview;Roasted Corn> in 120 ticks. Smoker-only recipes are excluded."
+        },
+        {
+          "type": "paragraph",
+          "text": "The machine stirs automatically and uses one unit of oil per batch. Select a recipe, feed ingredients from above, oil from the front and bowls from the left. Extract meals below the base. For flexible recipes marked in gold, left- or right-click the ingredient previews to adjust the ratio."
         }
       ]
     },

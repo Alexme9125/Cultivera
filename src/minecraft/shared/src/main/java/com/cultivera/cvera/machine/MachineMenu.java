@@ -45,7 +45,8 @@ public final class MachineMenu extends AbstractContainerMenu {
         OPENED,
         PRESET,
         PAGE,
-        PAGES
+        PAGES,
+        FLEXIBLE
     }
 
     private final int[][] words = new int[Field.values().length][4];
@@ -213,6 +214,7 @@ public final class MachineMenu extends AbstractContainerMenu {
             case PRESET -> book == null ? 0 : book.update(node);
             case PAGE -> book == null ? 0 : book.page();
             case PAGES -> book == null ? 0 : book.pages();
+            case FLEXIBLE -> node.ratios.length;
             case ATTACHED -> supply == null ? 0 : 1;
             case ITEM -> node.routes.packed(Channel.ITEM);
             case FLUID -> node.routes.packed(Channel.FLUID);
@@ -269,6 +271,97 @@ public final class MachineMenu extends AbstractContainerMenu {
                 || supply.work() == node
                         && MachineAccess.mayConfigure(supply, player)
                         && MachineAccess.front(supply).ordinal() == powerFacing;
+    }
+
+    /** Validates the current open menu before a viewer can select and supply a batch. */
+    public static void fillKitchen(Player player, int container, String id) {
+        if (player == null
+                || !(player.containerMenu instanceof MachineMenu menu)
+                || menu.containerId != container
+                || menu.node == null
+                || menu.supply == null
+                || menu.book == null
+                || !menu.getCarried().isEmpty()
+                || !menu.stillValid(player)
+                || !menu.node.filter.isEmpty()
+                || id.isEmpty()
+                || !menu.node.selectPreset(id)) return;
+        menu.book.focus(id);
+        menu.fillFromInventory(player);
+        menu.broadcastChanges();
+    }
+
+    private void fillFromInventory(Player player) {
+        var preset = node.selectedPreset();
+        if (preset == null) return;
+        var reserved = new int[layout.materials()];
+        for (var part : preset.parts()) {
+            boolean present = false;
+            for (int slot : node.ingredients) {
+                var stack = node.item(slot);
+                if (stack.getCount() > reserved[slot] && part.accepts().test(stack)) {
+                    reserved[slot]++;
+                    present = true;
+                    break;
+                }
+            }
+            if (!present) {
+                int slot = moveOne(player, part, node.ingredients);
+                if (slot >= 0) reserved[slot]++;
+            }
+        }
+        if (preset.accessory() != null) {
+            for (String role : java.util.List.of("tool", "base_bucket", "oil")) {
+                var group = layout.group(role);
+                if (group.isEmpty() || !node.item(group.get(0)).isEmpty()) continue;
+                if (role.equals("base_bucket")
+                        && node.amount(0) >= 1000
+                        && node.acceptsFluid(0, node.fluid(0))) continue;
+                moveOne(player, preset.accessory(), group);
+            }
+        }
+        if (!preset.vessel().isEmpty()) {
+            int count = preset.result().getCount();
+            if (preset.flexible()) {
+                var plan = preset.resolve(node, MachineRecipes.forLayout(layout));
+                if (plan != null)
+                    count =
+                            plan.outputs.stream()
+                                    .filter(o -> o.role().equals("holding"))
+                                    .mapToInt(o -> o.stack().getCount())
+                                    .sum();
+            }
+            var dish =
+                    new MachinePreset.Part(
+                            preset.vessel(), stack -> MachineHost.same(preset.vessel(), stack));
+            int need = count - node.item(node.vesselSlot).getCount();
+            for (int i = 0; i < need; i++)
+                if (moveOne(player, dish, layout.group("dish")) < 0) break;
+        }
+    }
+
+    // Missing ingredients can arrive later by pipe. Never replace a stack or move from outputs.
+    private int moveOne(Player player, MachinePreset.Part part, java.util.List<Integer> targets) {
+        for (int i = layout.size(); i < slots.size(); i++) {
+            Slot source = slots.get(i);
+            if (!source.hasItem() || !source.mayPickup(player)) continue;
+            var unit = source.getItem().copy();
+            unit.setCount(1);
+            if (!part.accepts().test(unit.copy())) continue;
+            for (int slot : targets) {
+                if (!node.insert(slot, unit, true).isEmpty()) continue;
+                var moved = source.remove(1);
+                if (moved.isEmpty()) return -1;
+                var left = node.insert(slot, moved, false);
+                if (!left.isEmpty()) {
+                    if (!player.getInventory().add(left)) player.drop(left, false);
+                    return -1;
+                }
+                source.onTake(player, moved);
+                return slot;
+            }
+        }
+        return -1;
     }
 
     @Override

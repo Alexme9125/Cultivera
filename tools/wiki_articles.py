@@ -238,11 +238,11 @@ ARTICLES.update(
         "roasted_corn": (
             (
                 "烤熟的玉米，每根恢复 5 点饱食度和 6 点饱和度。",
-                "把{corn}架在营火上烤 600 刻（30 秒）就能得到烤玉米；如果装了农夫乐事，也可以放进{electric_skillet}里快速煎熟。烤玉米还能封装成{can/cvera/roasted_corn}，要是拿去榨汁，由于食材偏干，每份需要额外补 125 mB 水。",
+                "把{corn}架在营火上烤 600 刻（30 秒）就能得到烤玉米；装有农夫乐事或森罗厨房时，也可以放进{electric_skillet}里快速煎熟。烤玉米还能封装成{can/cvera/roasted_corn}，要是拿去榨汁，由于食材偏干，每份需要额外补 125 mB 水。",
             ),
             (
                 "Roasted corn that restores 5 hunger and 6 saturation.",
-                "Roast an ear of {corn} over a campfire for 600 ticks (30 seconds), or cook it faster in an {electric_skillet} when Farmer's Delight is installed. You can also seal it into {can/cvera/roasted_corn}, or press it for juice by adding 125 mB of water per ear.",
+                "Roast an ear of {corn} over a campfire for 600 ticks (30 seconds), or cook it faster in an {electric_skillet} with Farmer's Delight or Cookery installed. You can also seal it into {can/cvera/roasted_corn}, or press it for juice by adding 125 mB of water per ear.",
             ),
         ),
         "sorghum_flatbread": (
@@ -327,36 +327,42 @@ MACHINES = {
     ),
     "electric_pot": (
         (
-            "接在供电底座上使用的自动厨锅，按农夫乐事原配方炖菜、自动盛碗并退回原料残留容器。",
-            "把厨锅放在{kitchen_base}正上方。在右侧预设菜谱中点选菜品，按下方提示把食材放入左边 6 个缓存格，餐具放进餐具格。同种食材可以叠放。做番茄酱时，放入一叠 4 个番茄和 2 只碗就能连续做 2 份。",
-            "默认从厨锅上方送入食材，从左侧送入餐具，从底座下方取出成品，从右侧取回余物。预设模式会等食材、餐具和输出空间都够了再开工。每批完成时统一消耗食材并装盘，烹饪时长沿用原配方。",
-            "点“自由烹饪”可恢复按格配料，同种食材按配方份数分格放。缺少餐具时，煮好的菜先留在锅里，补上餐具就会盛出。切换菜谱前需结束当前批次并盛出余餐。",
+            "把农夫乐事的厨锅菜和森罗厨房的汤菜煮好，按份盛出。",
+            "把厨锅放在{kitchen_base}上，点选右侧的菜谱。同一种食材可以叠放。例如做农夫乐事的番茄酱，放 4 个番茄和 2 只碗就能连续做两锅。自由烹饪时，农夫乐事菜谱使用前两排，每格取一份。",
+            "煮森罗厨房的汤菜时，从正面送入一桶汤底，或从厨锅左侧接入管道，每锅消耗 1,000 mB。鱼桶要放进汤底桶槽，空桶从右侧退回。做糖葫芦时，在餐具格放入对应的串，每份糖浆用一串。",
+            "上方进食材，左侧送碗或花盆，底座下方出餐。预设会等原料、餐具和输出空间都足够再开工。自由烹饪时，未盛出的菜留在锅内。换菜谱前请先盛完。",
+            "金色角标表示模糊配方。左键点用料图标增加一份，右键减少一份，最多九份。配比会随预设保存。森罗厨房 1.7 会把品质记在成品上，1.8 根据品质增加份数。多备几只碗可以避免停机。",
         ),
         (
-            "Runs Farmer's Delight cooking pot recipes automatically, serving finished dishes into containers and keeping leftover items.",
-            "Place the pot on a {kitchen_base}. Select a dish on the right, then stock the six buffer slots and the separate container slot. You can stack identical ingredients. For example, one stack of 4 tomatoes and 2 bowls makes 2 servings of tomato sauce in consecutive batches.",
-            "By default, feed ingredients from above and containers from the left. Collect meals below the base and remainders on the right. Presets wait for all ingredients, containers, and output space before drawing power. The pot uses the original cooking time and consumes supplies when it serves the batch.",
-            "Choose Free cooking to place one ingredient per slot again. Finished food waits in the pot if you run out of containers. Finish the current batch and serve any remaining portions before changing recipes.",
+            "Cooks Farmer's Delight meals and Kaleidoscope Cookery soups and serves them in portions.",
+            "Place the pot on a {kitchen_base} and select a recipe on the right. A stack of four tomatoes and two bowls makes two batches of Farmer's Delight tomato sauce. In free cooking, use the first two rows for Farmer's Delight, one unit per slot.",
+            "For Cookery soups, supply a bucket from the front or pipe 1,000 mB of the matching fluid into the left side of the pot per batch. Insert fish buckets directly. Empty buckets leave on the right. For syrup, supply one matching skewer per portion in the container slot.",
+            "Feed ingredients from above, bowls or flower pots from the left, and extract meals below the base. Presets wait for supplies and output space. Free cooking holds unserved meals in the pot. Serve them before changing recipes.",
+            "Gold corners mark flexible recipes. Left-click an ingredient preview to add a unit or right-click to remove one, up to nine total. The pot saves your ratio. Cookery 1.7 stores quality on the meal. In 1.8 higher quality yields more servings, so keep extra bowls ready.",
         ),
     ),
     "electric_board": (
         (
-            "按农夫乐事砧板配方自动切菜和拆解食材，工具附魔与概率副产物都会照常生效。",
-            "放在{kitchen_base}正上方，再放入待切食材和配方对应的工具就能开始工作。机器只在完成切割时扣除工具耐久，工具上的时运等附魔以及概率掉落的副产物都会完整保留。用刀切{flax}可以得到 2 份{flax_fiber}，处理稻穗时记得给稻草留出输出槽位。",
+            "按农夫乐事砧板或森罗厨房菜板的配方切配食材。",
+            "把切割板放在{kitchen_base}上，先选成品，再从上方送食材、左侧送工具。比如同一块生牛肉，选农夫乐事能得到 2 份牛肉馅，选森罗厨房则得到 3 份生牛杂。自由模式优先沿用农夫乐事的配方。",
+            "农夫乐事配方保留时运和概率副产物。森罗菜刀的快刀附魔可以缩短工时。留足成品和副产物的空间，机器完成本批切割时才会结算耐久。",
         ),
         (
-            "Automates Farmer's Delight cutting board recipes while keeping tool requirements, enchantments, and chance drops.",
-            "Mount the board on a {kitchen_base} and load an ingredient along with the matching tool. Tool durability is spent only when a cut finishes, and enchantments such as Fortune plus chance-based drops work just as they do by hand. Cutting {flax} with a knife yields 2 {flax_fiber|flax fibers}, and cutting rice panicles needs extra output space for straw.",
+            "Cuts ingredients using Farmer's Delight and Kaleidoscope Cookery cutting board recipes.",
+            "Place the board on a {kitchen_base}. Select the result, feed ingredients from above and tools from the left. One raw beef yields two minced beef with Farmer's Delight or three raw cow offal with Cookery. Free cooking prefers Farmer's Delight recipes.",
+            "Farmer's Delight retains Fortune and chance drops. Quick Knife reduces cutting time for Cookery. Leave room for all byproducts. The machine applies durability costs when the batch finishes.",
         ),
     ),
     "electric_skillet": (
         (
-            "一次煎烤一件食材，支持农夫乐事煎锅可用的全部营火配方。",
-            "放在{kitchen_base}正上方就能供电运行。它比直接架营火快得多，比如把{corn}烤成{roasted_corn}，在营火上要等 600 刻（30 秒），用电煎锅只要 120 刻（6 秒）。只有烟熏炉才有的专属配方没法在这里加工。",
+            "逐件煎烤营火食材，也能加油翻炒森罗厨房的菜肴。",
+            "把煎锅放在{kitchen_base}上。自由烹饪时，左上角放一份{corn}就能煎成{roasted_corn}，用时 120 刻。烟熏炉专用配方无法在煎锅里加工。",
+            "炒菜时每锅用一份油脂，机器会自动翻炒。选好菜谱后，从上方供料，正面送油脂，左侧补碗，从底座下方取餐。金色角标表示模糊配方，左键和右键点击配料图标可以增减份数。",
         ),
         (
-            "Cooks one ingredient at a time using the campfire recipes supported by Farmer's Delight skillets.",
-            "Place it on a {kitchen_base} to run. It cooks much faster than a campfire, turning {corn} into {roasted_corn} in 120 ticks (6 seconds) instead of 600 ticks (30 seconds). Recipes limited to smokers do not work in this skillet.",
+            "Cooks campfire recipes one item at a time and stir-fries Kaleidoscope Cookery dishes with oil.",
+            "Place the skillet on a {kitchen_base}. In free cooking, put {corn} in the top left slot to make {roasted_corn} in 120 ticks. Smoker-only recipes are excluded.",
+            "The machine stirs automatically and uses one unit of oil per batch. Select a recipe, feed ingredients from above, oil from the front and bowls from the left. Extract meals below the base. For flexible recipes marked in gold, left- or right-click the ingredient previews to adjust the ratio.",
         ),
     ),
     "can_shaper": (
@@ -383,12 +389,12 @@ MACHINES = {
     ),
     "food_processor": (
         (
-            "能在“制酱”和“干磨”两种模式间切换，分别用来打酱液和磨面粉。",
+            "料理机能制酱和干磨。装有森罗厨房时，切到“石磨”还可以加工面粉、大米和油脂。",
             "切到“制酱”模式后，可以放入植物食材、熟肉或熟鱼来打酱，不需要加水。比如 2 串葡萄能打出 250 mB {bottle/sauce/cvera/grape|葡萄酱}，再送进{mhera:chemical_reaction_pool}就能做{grape_roll_dough}。",
             "切到“干磨”模式后同样不用加水，每份小麦能磨出 1 份{wheat_flour}，每粒{sorghum}能磨出 1 份{sorghum_flour}。磨好的粉料从物品输出格取出，打好的酱料则从流体输出面抽取。",
         ),
         (
-            "Switches between Purée mode for liquid sauces and Mill mode for dry flour.",
+            "Makes purée and grinds flour. With Cookery installed, Stone mill mode also produces Cookery flour, rice and oil.",
             "In Purée mode, load plant foods, cooked meat, or cooked fish with no water needed. For example, 2 grapes blend into 250 mB of {bottle/sauce/cvera/grape|grape purée}, which you can feed into a {mhera:chemical_reaction_pool} to make {grape_roll_dough}.",
             "In Mill mode, each wheat or {sorghum} grinds into 1 {wheat_flour} or {sorghum_flour} without water. Take flour from the item output slot and pipe purée out from the fluid port.",
         ),
@@ -397,12 +403,12 @@ MACHINES = {
         (
             "把 2 份同种谷物和 500 mB 水煮成一锅 500 mB 的粥，正好够盛两碗。",
             "放入 2 份{corn}、{sorghum}或农夫乐事的大米，再通入 500 mB 水，就能煮出 500 mB 粥。拿空碗右键出液面可以每次盛出 250 mB，也可以直接用管道把粥送去灌装{meal_flask}。",
-            "如果装了森罗厨房，它的大米也能用来煮粥，但同一锅里的两份大米必须来自同一个模组，不能混放。",
+            "如果装了森罗厨房，它的大米也能用来煮粥，但同一锅里的两份大米必须来自同一个模组，不能混放。切到“蒸制”模式后，每批用 250 mB 水，成品从下方取出。",
         ),
         (
             "Cooks two matching grains and 500 mB of water into 500 mB of porridge, enough for two bowls.",
             "Add 2 {corn}, {sorghum}, or Farmer's Delight rice along with 500 mB of water to cook 500 mB of porridge. Right-click the fluid outlet with an empty bowl to scoop out 250 mB, or pipe the porridge out to fill a {meal_flask}.",
-            "Rice from Kaleidoscope Cookery also works, as long as both portions in the batch come from the same mod.",
+            "Rice from Kaleidoscope Cookery also works, as long as both portions in the batch come from the same mod. Steam mode uses 250 mB of water per batch. Collect the result below the cooker.",
         ),
     ),
     "barrel": (

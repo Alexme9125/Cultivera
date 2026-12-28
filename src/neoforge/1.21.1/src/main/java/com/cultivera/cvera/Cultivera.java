@@ -39,11 +39,13 @@ public final class Cultivera {
                                                 net.minecraft.resources.ResourceLocation.tryParse(
                                                         "cvera:" + key))));
         sounds.register(bus);
+        if (Catalogs.modules().enabled("kaleidoscope_cookery")
+                && versions.get("kaleidoscope_cookery").startsWith("1.8."))
+            LegacyMealQuality.register(bus);
         Content.define(
                 (path, factory) -> items.register(path, factory),
                 (path, factory) -> blocks.register(path, factory));
-        if (Catalogs.modules().enabled("farmersdelight"))
-            com.cultivera.cvera.kitchen.KitchenRecipes.register();
+        if (Catalogs.modules().kitchen()) com.cultivera.cvera.kitchen.KitchenRecipes.register();
         blocks.register(bus);
         items.register(bus);
         Ingredients.register(bus);

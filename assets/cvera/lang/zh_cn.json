@@ -579,6 +579,7 @@
   "tag.item.cvera.can_casings": "可压罐的金属外壳",
   "tag.item.cvera.soil_nutrients": "育肥机有机料",
   "tag.item.cvera.milling.sorghum": "可磨粉的高粱",
+  "tag.item.cvera.milling.cookery_outputs": "森罗厨房石磨食品",
   "tag.item.cvera.milling.wheat": "可磨粉的小麦",
   "tag.item.cvera.linen_fibers": "亚麻纤维",
   "tag.item.cvera.field_harvest": "田间作物",
@@ -627,5 +628,18 @@
   "tooltip.cvera.teleport": "食用后会随机传送",
   "tooltip.cvera.drink": "瓶装量 250 mB",
   "tooltip.cvera.flask_toggle": "潜行使用切换自动进食",
-  "tooltip.cvera.flask_inactive": "饱食度已满时停止进食"
+  "tooltip.cvera.flask_inactive": "饱食度已满时停止进食",
+  "gui.cvera.machine.oil": "油脂",
+  "gui.cvera.machine.base_bucket": "汤底桶",
+  "gui.cvera.machine.soup": "汤底",
+  "gui.cvera.machine.need_oil": "等待油脂",
+  "gui.cvera.machine.need_base": "等待汤底",
+  "gui.cvera.machine.steam.0": "煮粥",
+  "gui.cvera.machine.steam.1": "蒸制",
+  "gui.cvera.machine.grind.2": "石磨",
+  "gui.cvera.machine.cookery": "森罗厨房",
+  "gui.cvera.machine.flex": "模糊配方",
+  "gui.cvera.machine.ratio": "左键加一份，右键减一份，合计最多九份",
+  "gui.cvera.machine.supply": "辅料",
+  "gui.cvera.machine.base_hint": "每锅一桶，也可从管道供给 1,000 mB 对应液体"
 }

@@ -17,6 +17,8 @@ final class KitchenExtensions {
     static boolean accepts(MachineInput in, int slot, String role, ItemStack stack) {
         if (!role.equals("ingredient") && !role.equals("tool") && !role.equals("dish"))
             return false;
+        if (role.equals("ingredient")
+                && slot >= (in.layout().path().equals("electric_pot") ? 6 : 1)) return false;
         for (var entry : Catalogs.extensions().kitchens().entrySet()) {
             if (!in.filter().isEmpty() && !entry.getKey().equals(in.filter())) continue;
             if (entry.getValue() instanceof ItemStackKitchenAdapter adapter
@@ -33,6 +35,8 @@ final class KitchenExtensions {
         boolean pot = machine.equals("electric_pot");
         boolean board = machine.equals("electric_board");
         int count = pot ? 6 : board ? 2 : 1;
+        for (int slot : in.layout().group("ingredient"))
+            if (slot >= count && !in.item(slot).isEmpty()) return null;
         var inputs = new ArrayList<ItemStack>(count);
         for (int i = 0; i < count; i++) {
             var stack = in.item(i);

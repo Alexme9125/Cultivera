@@ -1,5 +1,6 @@
 package com.cultivera.cvera.machine;
 
+import com.machinera.mhera.access.MachineAccess;
 import com.machinera.mhera.industrial.WorkshopPlatform;
 import com.machinera.mhera.logistics.TransportNode;
 import com.machinera.mhera.power.WorldPowerStorage;
@@ -32,6 +33,8 @@ final class MachineNetworkChecks {
                         test.fail("Network fixture collision");
                         return;
                     }
+        FarmChecks.legacyKitchen(world, pos.above(6));
+        KitchenMatrix.check(world, pos.above(8));
         MachineChecks.testExtension(world, pos);
         var hopperPos = pos.west(2);
         var hopperMachine = powered(world, hopperPos, "can_shaper");
@@ -49,12 +52,12 @@ final class MachineNetworkChecks {
         install(shaper, 1, "pulling_upgrade");
         install(shaper, 2, "ejector_upgrade");
 
-        var cropInput = container(world, pressPos.above(2));
+        // Contemporary pipes are bidirectional. Use a hopper to supply the pipe instead
+        // of setting the removed directional block property on it.
+        world.setBlockAndUpdate(pressPos.above(2), Blocks.HOPPER.defaultBlockState());
+        var cropInput = (Container) world.getBlockEntity(pressPos.above(2));
         cropInput.setItem(0, stack("cvera:grape", 2));
-        var itemPipe =
-                MachineNetworkTest.machine("bronze_item_pipe_small")
-                        .defaultBlockState()
-                        .setValue(BlockStateProperties.FACING, Direction.DOWN);
+        var itemPipe = MachineNetworkTest.machine("bronze_item_pipe_small").defaultBlockState();
         world.setBlockAndUpdate(pressPos.above(), itemPipe);
         world.setBlockAndUpdate(
                 pressPos.west(2), MachineNetworkTest.machine("bronze_tank").defaultBlockState());
@@ -64,6 +67,23 @@ final class MachineNetworkChecks {
         install(press, 1, "fluid_ejector_upgrade");
         var tank = (TransportNode) world.getBlockEntity(pressPos.west(2));
 
+        var dock = pos.south(5);
+        var kitchen = powered(world, dock, "kitchen_base");
+        var pot = FarmChecks.machine(world, dock.above(), "electric_pot");
+        FarmChecks.test(pot.selectPreset("farmersdelight:cooking/tomato_sauce"), "network preset");
+        var left = MachineAccess.worldSide(MachineAccess.front(pot), 2);
+        var bowlPos = dock.above().relative(left);
+        world.setBlockAndUpdate(
+                bowlPos,
+                Blocks.HOPPER
+                        .defaultBlockState()
+                        .setValue(BlockStateProperties.FACING_HOPPER, left.getOpposite()));
+        world.setBlockAndUpdate(dock.above(2), Blocks.HOPPER.defaultBlockState());
+        world.setBlockAndUpdate(dock.below(), Blocks.HOPPER.defaultBlockState());
+        ((Container) world.getBlockEntity(bowlPos)).setItem(0, stack("minecraft:bowl", 1));
+        ((Container) world.getBlockEntity(dock.above(2)))
+                .setItem(0, stack("farmersdelight:tomato", 2));
+        var takeaway = (Container) world.getBlockEntity(dock.below());
         test.runAfterDelay(
                 145,
                 () -> {
@@ -114,6 +134,38 @@ final class MachineNetworkChecks {
                             || !hopperMachine.item(1).isEmpty()) {
                         test.fail("Hopper transfer failed " + details);
                         return;
+                    }
+                    if (!takeaway.getItem(0).is(stack("farmersdelight:tomato_sauce", 1).getItem())
+                            || takeaway.getItem(0).getCount() != 1
+                            || !pot.item(7).isEmpty()
+                            || !pot.item(8).isEmpty()) {
+                        test.fail(
+                                "kitchen hopper path "
+                                        + pot.status()
+                                        + " / "
+                                        + pot.item(0)
+                                        + " / "
+                                        + pot.item(7)
+                                        + " / "
+                                        + pot.item(8)
+                                        + " / "
+                                        + takeaway.getItem(0));
+                        return;
+                    }
+                    LogUtils.getLogger()
+                            .info("CVERA KITCHEN HOPPERS OK sided input, dish and base extraction");
+                    for (var used :
+                            java.util.List.of(
+                                    bowlPos,
+                                    dock.above(2),
+                                    dock.below(),
+                                    dock.above(),
+                                    dock,
+                                    dock.south(),
+                                    dock.south(2))) {
+                        if (world.getBlockEntity(used) instanceof Container container)
+                            container.clearContent();
+                        world.removeBlock(used, false);
                     }
                     for (int dx = -2; dx <= 6; dx++)
                         for (int dz = 0; dz <= 2; dz++)

@@ -10,7 +10,23 @@ import net.minecraft.world.item.ItemStack;
  * unit, including repeated ingredients. The normal resolver receives one matching stack per part in
  * layout order. All output, remainders, costs and component checks still come from its plan.
  */
-public record MachinePreset(List<Part> parts, ItemStack result, ItemStack vessel) {
+public record MachinePreset(
+        List<Part> parts, ItemStack result, ItemStack vessel, Part accessory, boolean flexible) {
+    /** Original three-argument constructor retained for existing providers. */
+    public MachinePreset(List<Part> parts, ItemStack result, ItemStack vessel) {
+        this(parts, result, vessel, null, false);
+    }
+
+    MachinePreset portioned(int[] ratios) {
+        if (!flexible || ratios.length != parts.size()) return this;
+        var expanded = new java.util.ArrayList<Part>();
+        for (int i = 0; i < parts.size(); i++) {
+            if (ratios[i] < 1 || ratios[i] > 9 || expanded.size() + ratios[i] > 9) return this;
+            for (int count = 0; count < ratios[i]; count++) expanded.add(parts.get(i));
+        }
+        return new MachinePreset(expanded, result, vessel, accessory, true);
+    }
+
     /** A representative icon and the authoritative matcher, which may accept tags or components. */
     public record Part(ItemStack example, Predicate<ItemStack> accepts) {
         /** Takes a snapshot of the icon. The predicate must be pure. */
@@ -47,6 +63,10 @@ public record MachinePreset(List<Part> parts, ItemStack result, ItemStack vessel
     boolean accepts(MachineNode node, int slot, ItemStack stack) {
         String role = node.layout.slots().get(slot).role();
         if (role.equals("dish")) return !vessel.isEmpty() && MachineHost.same(vessel, stack);
+        if (role.equals("tool") && accessory == null)
+            return MachineRecipes.forLayout(node.layout).accepts(node.input, slot, role, stack);
+        if (role.equals("tool") || role.equals("oil") || role.equals("base_bucket"))
+            return accessory != null && accessory.accepts.test(stack.copy());
         if (!role.equals("ingredient")) return false;
         // Avoid filling every empty input with the first ingredient arriving from a pipe.
         var unit = stack.copy();
@@ -76,7 +96,10 @@ public record MachinePreset(List<Part> parts, ItemStack result, ItemStack vessel
                 matches[j][i] = parts.get(j).accepts.test(stack.copy());
         }
         int[] source = new int[parts.size()];
-        if (!assign(0, matches, available, source)) return null;
+        java.util.Arrays.fill(source, -1);
+        for (int i = 0; i < source.length; i++) {
+            if (!assign(i, matches, available, source, new boolean[available.length])) return null;
+        }
         for (int i = 0; i < source.length; i++) {
             var stack = node.item(slots.get(source[i]));
             stack.setCount(1);
@@ -85,28 +108,40 @@ public record MachinePreset(List<Part> parts, ItemStack result, ItemStack vessel
         var plan = resolver.resolve(new MachineInput(node, arranged));
         if (plan == null
                 || !plan.id.equals(node.filter)
-                || plan.tool >= 0
+                || (plan.tool >= 0
+                        && (!node.layout.path().equals("electric_board") || plan.tool != 1))
                 || !plan.dish.isEmpty() && node.vesselSlot < 0
                 || (!vessel.isEmpty() || !plan.dish.isEmpty())
-                        && !MachineHost.same(vessel, plan.dish)
-                || plan.inputs.size() != source.length) return null;
-        for (int i = 0; i < source.length; i++)
-            if (plan.inputs.getOrDefault(slots.get(i), 0) != 1) return null;
-        plan.inputs.clear();
+                        && !MachineHost.same(vessel, plan.dish)) return null;
+        // Only remap ingredients. The tool, soup bucket and oil retain their physical slots.
+        for (int i = 0; i < slots.size(); i++) {
+            var taken = plan.inputs.remove(slots.get(i));
+            if (i < source.length ? !Integer.valueOf(1).equals(taken) : taken != null) return null;
+        }
         for (int i : source) plan.inputs.merge(slots.get(i), 1, Integer::sum);
         return plan;
     }
 
-    // Backtrack across overlapping tags, e.g. vegetables + a specific tomato. Pot size bounds
-    // the search, and each slot contributes at most its real quantity.
-    private static boolean assign(int part, boolean[][] matches, int[] available, int[] source) {
-        if (part == source.length) return true;
-        for (int i = 0; i < available.length; i++) {
-            if (available[i] <= 0 || !matches[part][i]) continue;
-            available[i]--;
-            source[part] = i;
-            if (assign(part + 1, matches, available, source)) return true;
-            available[i]++;
+    // A slot has one unit of capacity per available item. Move an earlier, more
+    // flexible match if a later part needs this slot. Visit each slot at most once
+    // per search, even when eight repeated ingredients are waiting for a ninth.
+    private static boolean assign(
+            int part, boolean[][] matches, int[] available, int[] source, boolean[] visited) {
+        for (int slot = 0; slot < available.length; slot++) {
+            if (visited[slot] || !matches[part][slot] || available[slot] == 0) continue;
+            available[slot]--;
+            source[part] = slot;
+            return true;
+        }
+        for (int slot = 0; slot < available.length; slot++) {
+            if (visited[slot] || !matches[part][slot]) continue;
+            visited[slot] = true;
+            for (int other = 0; other < source.length; other++) {
+                if (source[other] == slot && assign(other, matches, available, source, visited)) {
+                    source[part] = slot;
+                    return true;
+                }
+            }
         }
         return false;
     }

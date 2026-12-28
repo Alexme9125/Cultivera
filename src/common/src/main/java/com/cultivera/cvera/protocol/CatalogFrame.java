@@ -14,7 +14,7 @@ import java.util.*;
  */
 public final class CatalogFrame {
     /** Required channel revision. */
-    public static final String VERSION = "5"; // Adds the server-owned preset page to machine menus.
+    public static final String VERSION = "6"; // Kitchen order requests and expanded menu slots.
 
     /** Hard cap below the smallest supported clientbound transport limit. */
     public static final int MAX_BYTES = 768 * 1024;

@@ -43,8 +43,7 @@ public final class Cultivera {
         Content.define(
                 (path, factory) -> items.register(path, factory),
                 (path, factory) -> blocks.register(path, factory));
-        if (Catalogs.modules().enabled("farmersdelight"))
-            com.cultivera.cvera.kitchen.KitchenRecipes.register();
+        if (Catalogs.modules().kitchen()) com.cultivera.cvera.kitchen.KitchenRecipes.register();
         blocks.register(bus);
         items.register(bus);
         Ingredients.register(bus);
