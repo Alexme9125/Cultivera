@@ -67,7 +67,7 @@ The cellar screens were captured on NeoForge 1.21.1 with Ecolera. The machine wa
 
 ## Installation and compatibility
 
-Install matching builds of Cultivera and Machinera 4.x on both the client and the dedicated server. Farmer's Delight and Kaleidoscope Cookery are optional. Keep optional mod selections and versions identical on both sides in multiplayer. SHA-256 checksums for build dependencies are recorded in [gradle/dependencies.properties](gradle/dependencies.properties).
+Install matching builds of Cultivera and Machinera (4.2.0 or later in the 4.x series) on both the client and the dedicated server. Farmer's Delight and Kaleidoscope Cookery are optional. Keep optional mod selections and versions identical on both sides in multiplayer. SHA-256 checksums for build dependencies are recorded in [gradle/dependencies.properties](gradle/dependencies.properties).
 
 | Target | Java | Loader | Farmer's Delight (optional) |
 | --- | ---: | --- | --- |
